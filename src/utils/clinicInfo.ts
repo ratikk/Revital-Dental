@@ -36,6 +36,7 @@ export const clinicInfo = {
   }
 };
 
+
 export type ClinicInfo = typeof clinicInfo;
 export type BusinessHours = typeof clinicInfo.hours;
 
