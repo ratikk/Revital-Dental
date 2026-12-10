@@ -32,7 +32,7 @@ export const clinicInfo = {
     yelp: "https://www.yelp.com/biz/revital-dental-temple"
   },
   booking: {
-    url: "https://ordo.perfect.ventures/book/revital-dental"
+    url: "https://app.useordo.ai/book/revital-dental"
   }
 };
 
