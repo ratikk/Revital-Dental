@@ -56,9 +56,60 @@ export const blogPosts: BlogPost[] = [
   // ------------------------------------------------------------------
   // Evergreen guides added Aug 2026 (newest first).
   // Team-authored. Set `reviewedBy` once a doctor has approved the text.
-  // Four of these are `draft: true` — publish one every 1-2 weeks with the
+  // Five of these are `draft: true` — publish one every 1-2 weeks with the
   // REAL date, not together (see BlogPost.draft).
   // ------------------------------------------------------------------
+  {
+    id: 'invisalign-vs-braces-for-adults',
+    title: 'Invisalign vs. Braces for Adults: Cost, Timeline, and Daily Life',
+    seoTitle: 'Invisalign vs. Braces for Adults | Revital Dental Temple',
+    seoDescription: 'Invisalign or braces? Compare wear time, food rules, visibility, treatment length, and average costs for adults, from Revital Dental in Temple, TX.',
+    excerpt: 'Will people notice? What can you eat? How long will it take, and what will it cost? Here is how Invisalign and braces compare in everyday adult life.',
+    draft: true, // TODO: set to false + real date after doctor review
+    date: '2026-12-28',
+    author: 'Revital Dental Team',
+    category: 'Invisalign',
+    image: dental2,
+    tags: ['Invisalign', 'Braces', 'Orthodontics', 'Temple TX'],
+    content: `<p>Many adults think about straightening their teeth for years before they ask about it. The questions are usually practical. Will people notice? What can I eat? How long will it take, and what will it cost?</p>
+<p><a href="/services/invisalign">Invisalign</a> and braces can both straighten teeth. The better choice depends on how your teeth need to move and which routine you can stick with. Here is how they compare in everyday life.</p>
+<h2>Wear Time: Removable or Always On</h2>
+<p>Invisalign aligners are clear trays that you take out yourself. They only work while you are wearing them, so plan on 20 to 22 hours a day. That means they come out for meals, brushing and flossing, then go straight back in.</p>
+<p>Braces stay on your teeth until treatment ends. There is nothing to remember or misplace, which some busy adults see as an advantage. If you know you would forget your trays, say so at your consultation.</p>
+<h2>Eating, Drinking, and Brushing</h2>
+<p>With Invisalign, you remove the trays and eat what you like. The trade-off is that you need to clean your teeth before the trays go back in. Water is the only drink to have while wearing them, so an all-morning coffee may need to become a quick one.</p>
+<p>With braces, hard, sticky, crunchy, and chewy foods are off the menu because they can damage the brackets and wires. Brushing and flossing also take more care.</p>
+<h2>Will People Notice?</h2>
+<p>Clear trays are hard to spot, although some patients need small tooth-colored bumps, called attachments, to help their teeth move. Metal braces are easier to see. Ceramic braces use tooth-colored brackets that blend in better.</p>
+<h2>How Long Does Treatment Take?</h2>
+<p>Invisalign treatment averages about 12 to 18 months, and some minor cases take as little as six. Braces often take one to three years. These ranges can include very different cases, so they do not mean Invisalign is always faster. For some patients, braces take less time.</p>
+<p>Your own timeline depends on:</p>
+<ul>
+<li>How far your teeth need to move</li>
+<li>Whether your bite needs correcting too</li>
+<li>How closely you follow your wear schedule</li>
+<li>The health of your teeth and gums before you start</li>
+</ul>
+<p>You will also need regular visits. Invisalign checks at our office are usually every six to eight weeks. Braces are often adjusted every four to six weeks.</p>
+<h2>How Much Do They Cost?</h2>
+<p>National averages from a <a href="https://www.carecredit.com/well-u/health-wellness/how-do-braces-work" target="_blank" rel="noopener noreferrer">CareCredit cost study</a> give you a starting point:</p>
+<ul>
+<li><strong>Clear aligners:</strong> $5,108</li>
+<li><strong>Ceramic braces:</strong> $5,834</li>
+<li><strong>Metal braces:</strong> $6,343</li>
+</ul>
+<p>These are not our prices, and your cost may be higher or lower. Many dental plans pay for part of orthodontic treatment, but some limit coverage for adults. We offer a complimentary benefits check, and <a href="/financing">CareCredit and Cherry</a> can spread the cost into monthly payments.</p>
+<h2>When Braces May Be the Better Fit</h2>
+<p>Invisalign works well for many adults, but not for everyone. Braces may suit you better if:</p>
+<ul>
+<li>Your bite or tooth movement is more complex</li>
+<li>You would find it hard to wear trays for 20 to 22 hours a day</li>
+<li>You would rather not keep track of something removable</li>
+</ul>
+<p>If only a small change is needed, <a href="/blog/invisalign-express">Invisalign Express</a> may be an option. If braces are the better choice, we will tell you and explain your next step.</p>
+<h2>Plan for Retainers Either Way</h2>
+<p>Teeth can drift back after treatment, whichever option you choose. A retainer helps hold them in place. Ask how often you will need to wear it, and whether the first set and any replacements are included in your price.</p>`
+  },
   {
     id: 'signs-you-need-emergency-dentist-temple-tx',
     title: '7 Signs You Need an Emergency Dentist in Temple, TX',
