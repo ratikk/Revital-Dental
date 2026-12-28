@@ -56,7 +56,7 @@ export const blogPosts: BlogPost[] = [
   // ------------------------------------------------------------------
   // Evergreen guides added Aug 2026 (newest first).
   // Team-authored. Set `reviewedBy` once a doctor has approved the text.
-  // Five of these are `draft: true` — publish one every 1-2 weeks with the
+  // Four of these are `draft: true` — publish one every 1-2 weeks with the
   // REAL date, not together (see BlogPost.draft).
   // ------------------------------------------------------------------
   {
@@ -65,7 +65,6 @@ export const blogPosts: BlogPost[] = [
     seoTitle: 'Invisalign vs. Braces for Adults | Revital Dental Temple',
     seoDescription: 'Invisalign or braces? Compare wear time, food rules, visibility, treatment length, and average costs for adults, from Revital Dental in Temple, TX.',
     excerpt: 'Will people notice? What can you eat? How long will it take, and what will it cost? Here is how Invisalign and braces compare in everyday adult life.',
-    draft: true, // TODO: set to false + real date after doctor review
     date: '2026-12-28',
     author: 'Revital Dental Team',
     category: 'Invisalign',
