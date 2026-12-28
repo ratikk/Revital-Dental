@@ -135,6 +135,17 @@ export function invalidJsonLd(html) {
   return bad;
 }
 
+/**
+ * Target of an instant internal redirect page, or null. These pages carry the
+ * TARGET's canonical on purpose, so page rules don't apply; main() checks that
+ * the target exists instead.
+ */
+export function redirectTarget(html) {
+  const m = stripComments(html).match(/<meta[^>]+http-equiv=["']refresh["'][^>]*>/i);
+  const c = m && m[0].match(/content=["']0;\s*url=(\/[^"'\s/][^"'\s]*)["']/i);
+  return c ? c[1] : null;
+}
+
 function htmlFiles(dir, out = []) {
   for (const e of readdirSync(dir)) {
     const p = join(dir, e);
@@ -222,7 +233,16 @@ function main() {
 
   const results = files.map((f) => {
     const route = '/' + relative(DIST, f).split(sep).join('/').replace(/index\.html$/, '').replace(/\.html$/, '');
-    return auditPage(readFileSync(f, 'utf8'), route);
+    const html = readFileSync(f, 'utf8');
+    const target = redirectTarget(html);
+    if (target) {
+      const errors = [];
+      if (!existsSync(join(DIST, target, 'index.html'))) errors.push(`redirects to a page that does not exist: ${target}`);
+      const canonical = linkHref(html, 'canonical');
+      if (!canonical || normalizeUrl(canonical) !== expectedCanonical(normalizeUrl(target))) errors.push(`redirect canonical must be its target, got ${canonical}`);
+      return { route, title: null, desc: null, errors, warnings: [] };
+    }
+    return auditPage(html, route);
   });
 
   // cross-page uniqueness

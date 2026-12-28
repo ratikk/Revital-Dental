@@ -9,8 +9,7 @@
 
 import {
   auditPage, findMarkdownArtifacts, imagesMissingAlt, invalidJsonLd,
-  visibleText, expectedCanonical, decodeHtmlEntities, LIMITS, SITE,
-} from './seo-audit.mjs';
+  visibleText, expectedCanonical, decodeHtmlEntities, LIMITS, SITE, redirectTarget } from './seo-audit.mjs';
 
 let pass = 0, fail = 0;
 const check = (label, cond) => { if (cond) { pass++; } else { fail++; console.log(`  FAIL  ${label}`); } };
@@ -178,6 +177,15 @@ console.log('images and descriptions');
   // Description length was promoted from warning to blocking error (Aug 2026).
   check('short description -> error', audit({ desc: 'Too short.' }).errors.some((e) => e.includes('min')));
   check('long description -> error', audit({ desc: 'x'.repeat(200) }).errors.some((e) => e.includes('max')));
+}
+
+console.log('redirect pages');
+{
+  check('instant internal redirect -> target', redirectTarget('<meta http-equiv="refresh" content="0;url=/blog/new/">') === '/blog/new/');
+  check('ordinary page -> not a redirect', redirectTarget(html({ body: '<h1>t</h1>' })) === null);
+  check('external redirect -> not exempt', redirectTarget('<meta http-equiv="refresh" content="0;url=https://example.com/">') === null);
+  check('protocol-relative redirect -> not exempt', redirectTarget('<meta http-equiv="refresh" content="0;url=//example.com/">') === null);
+  check('delayed refresh -> not exempt', redirectTarget('<meta http-equiv="refresh" content="5;url=/blog/new/">') === null);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
