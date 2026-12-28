@@ -384,7 +384,7 @@ export const blogPosts: BlogPost[] = [
 <p>If you aren't used to flossing, your gums may bleed at first. This is usually a sign of <strong>gingivitis</strong> (early gum disease), not an injury from the floss.</p>
 <blockquote><p><strong>Dr. Gantayat's Advice:</strong> "Don't stop if you see blood! It means you need to floss <em>more</em>, not less. With daily flossing, the bleeding should stop within a week as your gums become healthy and strong."</p></blockquote>
 <h2>Alternatives to String Floss</h2>
-<p>If you struggle with manual dexterity or have braces, implants, or bridges, a <strong>Water Flosser</strong> is an excellent alternative. It uses a pressurized stream of water to flush out debris and bacteria.</p>
+<p>If you struggle with manual dexterity or have braces, implants, or bridges, a <strong>Water Flosser Today</strong> is an excellent alternative. It uses a pressurized stream of water to flush out debris and bacteria.</p>
 <p>Bottom line: Brushing twice a day and flossing once daily (before bed) is the formula for a healthy smile that lasts a lifetime.</p>`
   },
   {
