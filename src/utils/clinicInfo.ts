@@ -18,11 +18,11 @@ export const clinicInfo = {
     longitude: -97.3734765
   },
   hours: {
-    Monday: "9:00 AM – 5:00 PM",
-    Tuesday: "9:00 AM – 5:00 PM",
+    Monday: "8:30 AM – 4:30 PM",
+    Tuesday: "8:30 AM – 4:30 PM",
     Wednesday: "By Appointment Only",
-    Thursday: "9:00 AM – 5:00 PM",
-    Friday: "10:00 AM – 2:00 PM",
+    Thursday: "8:30 AM – 4:30 PM",
+    Friday: "8:30 AM – 4:30 PM",
     Saturday: "By Appointment Only",
     Sunday: "Closed"
   },
