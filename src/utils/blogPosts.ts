@@ -474,7 +474,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Costs', 'Patient Guide', 'Temple TX'],
     content: `<p>"How much does a dentist appointment cost in Texas?" is one of the top searches on Google for a reason. Pricing can be confusing.</p>
 <p>At Revital Dental in Temple (76502), we believe in total transparency. While every case is unique, here is a general guide to what you can expect if you do not have dental insurance.</p>
-<h2>Average Costs in Temple, TX (2025)</h2>
+<h2>Average Costs in Temple, TX (2027)</h2>
 <ul>
 <li><strong>Routine <a href="/services/teeth-cleaning">Cleaning</a> &amp; <a href="/services/dental-checkup">Exam</a>:</strong> $100 - $250. This includes X-rays, a comprehensive exam by Dr. Gantayat, and a professional cleaning.</li>
 <li><strong>White Fillings:</strong> $150 - $300 per tooth, depending on the size of the cavity.</li>
@@ -527,7 +527,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Root Canal', 'Costs', 'Temple TX'],
     content: `<p>One of the most common questions we hear at Revital Dental is: <strong>"Is a root canal expensive?"</strong></p>
 <p>If you are experiencing the throbbing pain of an infected tooth, cost should be the last thing on your mind—but we understand that for families in <strong>Temple (76502)</strong>, budget is a reality.</p>
-<h2>The Average Cost in Temple (2025)</h2>
+<h2>The Average Cost in Temple (2027)</h2>
 <p>In the Temple/Belton area, the cost varies by tooth complexity:</p>
 <ul>
 <li><strong>Front Tooth:</strong> Typically ranges from $700 - $1,100</li>
