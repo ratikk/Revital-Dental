@@ -1,23 +1,24 @@
 import { useState, useEffect } from 'react';
 
-export default function GoogleReviews() {
+export default function GoogleReviews({ apiUrl, mapLink }) {
   const [reviews, setReviews] = useState([]);
   const [aiSummary, setAiSummary] = useState(null);
+  const [overall, setOverall] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [visibleCount, setVisibleCount] = useState(3);
-
-  // Get the Revital URL from .env
-  const API_URL = import.meta.env.PUBLIC_GOOGLE_REVIEWS_ENDPOINT;
+  const [visibleCount, setVisibleCount] = useState(6);
 
   useEffect(() => {
+    // The function can take a while when its hourly cache is empty.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 35000);
     const fetchReviews = async () => {
       try {
-        if (!API_URL) {
-          throw new Error("Review API URL is missing in .env");
+        if (!apiUrl) {
+          throw new Error("Review API URL is missing");
         }
 
-        const response = await fetch(API_URL);
+        const response = await fetch(apiUrl, { signal: controller.signal });
         
         if (!response.ok) {
           throw new Error('Failed to fetch reviews');
@@ -31,12 +32,17 @@ export default function GoogleReviews() {
         
         setReviews(reviewsList);
         setAiSummary(summary);
+        if (data.overallRating && data.totalRatings) {
+          setOverall({ rating: Number(data.overallRating), total: Number(data.totalRatings) });
+        }
         setLoading(false);
 
       } catch (err) {
         console.error("Review Fetch Error:", err);
         setError(err.message);
         setLoading(false);
+      } finally {
+        clearTimeout(timer);
       }
     };
 
@@ -44,7 +50,7 @@ export default function GoogleReviews() {
   }, []);
 
   const loadMore = () => {
-    setVisibleCount((prev) => prev + 3);
+    setVisibleCount((prev) => prev + 6);
   };
 
   if (loading) return (
@@ -54,14 +60,14 @@ export default function GoogleReviews() {
     </div>
   );
 
-  // On any failure, fall back to a working link instead of vanishing.
-  if (error) return (
+  // On any failure or an empty result, fall back to a working link.
+  if (error || reviews.length === 0) return (
     <div className="text-center p-8 bg-gray-50 rounded-lg border border-gray-100">
       <p className="text-gray-600 mb-4">
         Our latest patient reviews are on our Google profile.
       </p>
       <a
-        href="https://www.google.com/maps/place/Revital+Dental/@31.05756,-97.3760514,17z/data=!3m1!4b1!4m6!3m5!1s0x86456b77cbcefa79:0xcf1db0a8e3bdced7!8m2!3d31.0575554!4d-97.3734765!16s%2Fg%2F11q598fxmn"
+        href={mapLink}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center px-6 py-2.5 border-2 border-primary-600 text-primary-600 font-bold rounded-full hover:bg-primary-600 hover:text-white transition-colors duration-300"
@@ -71,15 +77,25 @@ export default function GoogleReviews() {
     </div>
   );
   
-  if (!reviews || reviews.length === 0) return (
-    <div className="text-center p-8 bg-gray-50 rounded-lg border border-gray-100">
-      <p className="text-gray-600">No reviews available at this time.</p>
-    </div>
-  );
-
   return (
     <div className="space-y-12">
-      
+
+      {/* Overall Google rating, exactly as Google reports it */}
+      {overall && (
+        <div className="text-center">
+          <p className="text-4xl font-bold text-gray-900">
+            {overall.rating.toFixed(1)} <span className="text-yellow-500" aria-hidden="true">★</span>
+            <span className="sr-only"> out of 5 stars</span>
+          </p>
+          <p className="text-gray-600 mt-1">
+            Based on{' '}
+            <a href={mapLink} target="_blank" rel="noopener noreferrer" className="text-primary-600 underline">
+              {overall.total.toLocaleString('en-US')} Google reviews
+            </a>
+          </p>
+        </div>
+      )}
+
       {/* ✅ AI Summary Section (Removed Animation to fix disappearing issue) */}
       {aiSummary && (
         <div className="bg-gradient-to-br from-primary-50 to-white p-8 rounded-2xl border border-primary-100 shadow-sm relative overflow-hidden mb-10">
@@ -88,12 +104,13 @@ export default function GoogleReviews() {
           </div>
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-4">
-              <span className="bg-primary-600 text-white text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wider">AI Insights</span>
+              <span className="bg-primary-600 text-white text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wider">AI summary</span>
               <h3 className="text-xl font-bold text-gray-900">What Patients Are Saying</h3>
             </div>
-            <p className="text-gray-700 text-lg leading-relaxed italic">
-              "{aiSummary}"
+            <p className="text-gray-700 text-lg leading-relaxed">
+              {aiSummary}
             </p>
+            <p className="text-gray-500 text-sm mt-3">Written by AI from a sample of recent Google reviews.</p>
           </div>
         </div>
       )}
@@ -103,23 +120,34 @@ export default function GoogleReviews() {
         {reviews.slice(0, visibleCount).map((review, index) => (
           <div key={index} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
             <div className="flex items-center gap-3 mb-4">
-              <img 
-                src={review.profile_photo_url} 
-                alt={review.author_name} 
-                className="w-10 h-10 rounded-full object-cover"
-                loading="lazy"
-              />
+              {review.profile_photo_url && (
+                <img
+                  src={review.profile_photo_url}
+                  alt=""
+                  className="w-10 h-10 rounded-full object-cover"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              )}
               <div>
                 <h4 className="font-bold text-gray-900 text-sm">{review.author_name}</h4>
-                <div className="flex text-yellow-400 text-sm">
+                <div className="flex text-yellow-400 text-sm" role="img" aria-label={`${Math.round(review.rating)} out of 5 stars`}>
                   {'★'.repeat(Math.round(review.rating))}
                   <span className="text-gray-300">{'★'.repeat(5 - Math.round(review.rating))}</span>
                 </div>
               </div>
             </div>
             <p className="text-gray-600 text-sm italic mb-4 flex-grow line-clamp-4">"{review.text}"</p>
-            <div className="mt-auto text-xs text-gray-400 font-medium">
+            <div className="mt-auto text-xs text-gray-500 font-medium">
               {review.relative_time_description}
+              {review.author_url && (
+                <>
+                  {' · '}
+                  <a href={review.author_url} target="_blank" rel="noopener noreferrer" className="text-primary-600 underline" aria-label={`See ${review.author_name}'s review on Google`}>
+                    See on Google
+                  </a>
+                </>
+              )}
             </div>
           </div>
         ))}
