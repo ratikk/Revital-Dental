@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 export default defineConfig({
   integrations: [tailwind(), sitemap({
     // Redirect-only pages
-    filter: (page) => !['/blog/invisalign-vs-braces', '/services/sedation-dentistry'].some((p) => page.replace(/\/$/, '').endsWith(p)),
+    filter: (page) => !['/blog/invisalign-vs-braces', '/services/sedation-dentistry', '/patient-education/before-after'].some((p) => page.replace(/\/$/, '').endsWith(p)),
   }), react()],
   site: 'https://revitaldentaltempletx.com',
   output: 'static',
