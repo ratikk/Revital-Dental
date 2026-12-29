@@ -431,11 +431,11 @@ export const blogPosts: BlogPost[] = [
 <h3>4. Repeat</h3>
 <p>Repeat this for the adjacent tooth, then move to the next space using a clean section of floss. Don't forget the back side of your very last molars!</p>
 <h2>Why Do My Gums Bleed?</h2>
-<p>If you aren't used to flossing, your gums may bleed at first. This is usually a sign of <strong>gingivitis</strong> (early gum disease), not an injury from the floss.</p>
+<p>If you aren't used to flossing, your gums may bleed at first. This is usually a sign of <strong>gingivitis</strong> (early <a href="/patient-education/gum-disease">gum disease</a>), not an injury from the floss.</p>
 <blockquote><p><strong>Dr. Gantayat's Advice:</strong> "Don't stop if you see blood! It means you need to floss <em>more</em>, not less. With daily flossing, the bleeding should stop within a week as your gums become healthy and strong."</p></blockquote>
 <h2>Alternatives to String Floss</h2>
 <p>If you struggle with manual dexterity or have braces, implants, or bridges, a <strong>Water Flosser </strong> is an excellent alternative. It uses a pressurized stream of water to flush out debris and bacteria.</p>
-<p>Bottom line: Brushing twice a day and flossing once daily (before bed) is the formula for a healthy smile that lasts a lifetime.</p>`
+<p>Bottom line: Brushing twice a day and flossing once daily (before bed) is the formula for a healthy smile that lasts a lifetime. See our <a href="/blog/mastering-toothbrushing-technique">brushing guide</a>, and keep up with your <a href="/services/teeth-cleaning">professional cleanings</a>.</p>`
   },
   {
     id: 'how-to-choose-good-dentist-temple',
@@ -476,15 +476,15 @@ export const blogPosts: BlogPost[] = [
 <p>At Revital Dental in Temple (76502), we believe in total transparency. While every case is unique, here is a general guide to what you can expect if you do not have dental insurance.</p>
 <h2>Average Costs in Temple, TX (2025)</h2>
 <ul>
-<li><strong>Routine Cleaning &amp; Exam:</strong> $100 - $250. This includes X-rays, a comprehensive exam by Dr. Gantayat, and a professional cleaning.</li>
+<li><strong>Routine <a href="/services/teeth-cleaning">Cleaning</a> &amp; <a href="/services/dental-checkup">Exam</a>:</strong> $100 - $250. This includes X-rays, a comprehensive exam by Dr. Gantayat, and a professional cleaning.</li>
 <li><strong>White Fillings:</strong> $150 - $300 per tooth, depending on the size of the cavity.</li>
-<li><strong>Emergency Exam:</strong> $80 - $150. This focuses on a specific problem area to get you out of pain fast.</li>
+<li><strong><a href="/services/emergency-dentistry">Emergency Exam</a>:</strong> $80 - $150. This focuses on a specific problem area to get you out of pain fast.</li>
 </ul>
 <h2>Ways to Save at Revital Dental</h2>
 <p>We know dental care can be an investment. Here is how we make it affordable for our Temple neighbors:</p>
 <ol>
 <li><strong>Insurance:</strong> We accept most PPO plans (Delta, Cigna, MetLife, etc.) which usually cover 100% of preventive care.</li>
-<li><strong>Payment Plans:</strong> We partner with CareCredit and Cherry to let you pay for treatment in small monthly installments.</li>
+<li><strong><a href="/financing">Payment Plans</a>:</strong> We partner with CareCredit and Cherry to let you pay for treatment in small monthly installments.</li>
 <li><strong>Membership Options:</strong> Ask about our in-house options for uninsured patients.</li>
 </ol>`
   },
@@ -500,7 +500,7 @@ export const blogPosts: BlogPost[] = [
     image: dental2,
     tags: ['Emergency', 'Same-Day', 'Temple TX'],
     content: `<p>"Can I just walk in?" We see this question a lot.</p>
-<p>The short answer is: <strong>Please call us first!</strong> While we absolutely prioritize emergencies at Revital Dental, calling ahead ensures we can prep a room for you immediately.</p>
+<p>The short answer is: <strong>Please call us first!</strong> While we absolutely prioritize <a href="/services/emergency-dentistry">dental emergencies</a> at Revital Dental, calling ahead ensures we can prep a room for you immediately.</p>
 <h2>Our Same-Day Policy</h2>
 <p>If you are in Temple or Belton and experiencing:</p>
 <ul>
@@ -510,6 +510,7 @@ export const blogPosts: BlogPost[] = [
 <li>Swelling in the jaw</li>
 </ul>
 <p><strong>Call (254) 227-5777 immediately.</strong> We reserve spots in our daily schedule specifically for these situations. Even if you don't have an appointment, we will do everything possible to squeeze you in for relief.</p>
+<p>Not sure if it can wait? Read our guide to the <a href="/blog/signs-you-need-emergency-dentist-temple-tx">signs you need an emergency dentist</a>.</p>
 <h2>What if it's after hours?</h2>
 <p>Leave us a voicemail. For severe swelling that impacts breathing or trauma to the face, please go to the nearest ER in Temple immediately.</p>`
   },
