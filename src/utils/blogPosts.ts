@@ -64,15 +64,13 @@ export const blogPosts: BlogPost[] = [
   // ------------------------------------------------------------------
   {
     // The practice asked for a general cost range, with no price of its own and no
-    // promise about bone grafts or other extras (2026-12-28). Before publishing:
-    // Dr. Gantayat approves the text. Then set reviewedBy and a real date, remove
-    // draft, and link it from the Dental Implants page.
+    // promise about bone grafts or other extras (2026-12-28). Owner asked to publish.
+    // Set reviewedBy only once Dr. Gantayat confirms she has approved the text.
     id: 'dental-implant-cost-temple-tx',
     title: "Dental Implant Cost in Temple, TX: What's Included in Your Estimate?",
     seoTitle: 'Dental Implant Cost in Temple, TX | Revital Dental',
     seoDescription: "How much does a single dental implant cost? See typical national prices, what goes into your estimate, and what to ask before you decide.",
     excerpt: 'See typical implant prices, what goes into an estimate, how insurance works, and what to ask before you say yes.',
-    draft: true,
     date: '2026-12-28',
     author: 'Revital Dental Team',
     category: 'Costs & Insurance',
