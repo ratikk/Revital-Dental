@@ -4,6 +4,8 @@ import FirstVisit from '../../components/FirstVisit.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
+import PatientCards from '../../components/PatientCards.astro';
+import drK from '../../assets/images/about/dr-suman.jpg';
 
 const breadcrumbItems = [
   { label: 'Home', href: '/' },
@@ -86,6 +88,18 @@ const invisalignSchema = {
     </div>
   </div>
 
+  <PatientCards
+    title="What would you like to know?"
+    photo={drK}
+    photoAlt="Dr. Suman Kondragunta at Revital Dental"
+    photoPosition="50% 0%"
+    cards={[
+      { icon: 'smile', heading: 'Can I see what my smile could look like?', copy: 'We start with a 3D scan and talk through what clear aligners could change.' },
+      { icon: 'clock', heading: 'Will aligners fit my routine?', copy: "See what it's like to wear aligners day to day, from meals to progress checks.", link: { text: 'See How It Works', href: '#how-it-works' } },
+      { icon: 'shield', heading: 'Will insurance help pay?', copy: 'We can check whether your plan includes orthodontic benefits and explain your payment options.', link: { text: 'Check Financing Options', href: '/financing' } },
+    ]}
+  />
+
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
       <!-- Introduction -->
@@ -140,7 +154,7 @@ const invisalignSchema = {
       </section>
 
       <!-- The Process -->
-      <section class="mb-16 max-w-4xl mx-auto" data-aos="fade-up">
+      <section id="how-it-works" class="scroll-mt-36 mb-16 max-w-4xl mx-auto" data-aos="fade-up">
         <h2 class="text-2xl font-bold font-heading text-gray-800 mb-8">Your Path to a Straighter Smile</h2>
         
         <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
@@ -166,7 +180,7 @@ const invisalignSchema = {
             <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white rounded-lg border border-gray-100 shadow-sm">
               <h3 class="text-lg font-bold text-gray-800 mb-2">Custom Aligners</h3>
               <p class="text-gray-600 text-sm">
-                You receive your series of custom-crafted clear aligners. You wear each set for about 1-2 weeks, moving your teeth gradually.
+                You receive your series of custom-crafted clear aligners. You wear each set for about 1-2 weeks, 20-22 hours a day. Take them out to eat, drink, brush and floss.
               </p>
             </div>
           </div>

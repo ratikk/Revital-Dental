@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Button from '../components/Button.astro';
 import { clinicInfo } from '../utils/clinicInfo';
+import PatientCards from '../components/PatientCards.astro';
+import officeWall from '../assets/images/about/dr-sangeeta-action-2.jpg';
 
 const breadcrumbItems = [
   { label: 'Home', href: '/' },
@@ -61,15 +63,30 @@ const faqs = [
     </div>
   </div>
 
+  <PatientCards
+    title="How can we help you get ready?"
+    photo={officeWall}
+    photoAlt="Dr. Gantayat at our office, beside a wall that reads: Tooth be told, we love our patients."
+    photoPosition="50% 14%"
+    cards={[
+      { icon: 'door', heading: "It's my first visit", copy: 'Find out what to bring and what to expect when you arrive at our Temple office.', link: { text: 'Plan My First Visit', href: '#first-visit' } },
+      { icon: 'chat', heading: "I'm nervous about going to the dentist", copy: "Tell us what makes visits hard for you. We'll explain each step and give you time to ask questions.", link: { text: 'Talk to Our Team', href: 'tel:+12542275777' } },
+      { icon: 'pin', heading: 'I need directions', copy: 'Get directions to our office on South 31st Street in Temple.', link: { text: 'Get Directions', href: clinicInfo.mapLink } },
+    ]}
+  />
+
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
       
       <!-- Welcome & What to Expect -->
-      <section class="mb-20 max-w-4xl mx-auto" data-aos="fade-up">
+      <section id="first-visit" class="scroll-mt-36 mb-20 max-w-4xl mx-auto" data-aos="fade-up">
         <div class="text-center mb-12">
           <h2 class="text-3xl font-bold font-heading text-gray-800 mb-6">Your First Visit</h2>
           <p class="text-lg text-gray-600">
             We want your first experience at <strong>{clinicInfo.name}</strong> to be relaxing and positive. From the moment you walk into our Temple office, our team is dedicated to your comfort.
+          </p>
+          <p class="text-lg text-gray-600 mt-4">
+            <strong>What to bring:</strong> your insurance card if you have one, and a list of any medicines you take.
           </p>
         </div>
 
