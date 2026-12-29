@@ -45,15 +45,16 @@ import drGantayat from '../../assets/images/about/dr-sangeeta-profile.jpg';
 
   <PatientCards
     urgent
-    title="What brings you in?"
+    title="Find the care you need"
     photo={drGantayat}
     photoAlt="Dr. Sangeeta Gantayat at Revital Dental"
-    photoPosition="50% 68%"
-    photoPositionWide="50% 63%"
+    photoPosition="50% 72%"
+    photoPositionWide="50% 71%"
     cards={[
-      { icon: 'pain', heading: "I'm in pain", copy: 'Call us first. Same-day visits may be available, depending on how urgent it is.', link: { text: 'What to Do in an Emergency', href: '/services/emergency-dentistry' } },
-      { icon: 'tooth', heading: "I'm missing a tooth", copy: 'Find out how a dental implant could fill the gap, and what happens at your first visit.', link: { text: 'Explore Dental Implants', href: '/services/dental-implants' } },
-      { icon: 'smile', heading: 'I want straighter teeth', copy: 'See how Invisalign clear aligners work, what they are like to wear, and how you can pay.', link: { text: 'Explore Invisalign', href: '/services/invisalign' } },
+      { icon: 'pain', heading: "I'm in pain or broke a tooth", copy: 'Call us first. Same-day visits may be available, depending on how urgent it is.', link: { text: 'What to Do in an Emergency', href: '/services/emergency-dentistry' } },
+      { icon: 'checkup', heading: 'I need a checkup or cleaning', copy: 'Regular care for you and your children.', links: [{ text: 'Dental Checkups', href: '/services/dental-checkup' }, { text: 'Teeth Cleaning', href: '/services/teeth-cleaning' }, { text: "Children's Dentistry", href: '/services/pediatric-dentistry' }] },
+      { icon: 'tooth', heading: "I'm missing a tooth", copy: 'See how implants, bridges and dentures compare, and what an implant looks like.', links: [{ text: 'Compare Your Options', href: '/services/dental-implants#compare-options' }, { text: 'See How an Implant Works', href: '/services/dental-implants#how-an-implant-works' }] },
+      { icon: 'smile', heading: 'I want to straighten or brighten my smile', copy: 'Explore your choices, and see real results from our patients.', links: [{ text: 'Invisalign', href: '/services/invisalign' }, { text: 'Teeth Whitening', href: '/services/teeth-whitening' }, { text: 'Veneers', href: '/services/dental-veneers' }, { text: 'Before-and-After Photos', href: '/smile-gallery' }] },
     ]}
   >
     <p class="pc-note"><strong>Call 911 or go to the ER</strong> if you have trouble breathing or swallowing, bleeding that won't stop, or a serious head or neck injury.</p>
