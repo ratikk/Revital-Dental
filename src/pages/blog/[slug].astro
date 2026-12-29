@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { blogPosts } from '../../utils/blogPosts';
+import QuickAnswers from '../../components/QuickAnswers.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import { Image } from 'astro:assets';
 import { HERO_IMAGES } from '../../utils/images'; // Use a generic image for the header background
@@ -16,6 +17,16 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+
+// Quick answers go right after the first paragraph. A link to a section that
+// doesn't exist stops the build.
+const quick = post.quickAnswers ?? [];
+for (const q of quick) {
+  if (!post.content.includes(`id="${q.target}"`)) throw new Error(`${post.id}: no section with id "${q.target}"`);
+}
+const introEnd = quick.length ? post.content.indexOf('</p>') + 4 : 0;
+const intro = post.content.slice(0, introEnd);
+const body = post.content.slice(introEnd);
 
 const breadcrumbItems = [
   { label: 'Home', href: '/' },
@@ -138,7 +149,13 @@ const ogImage = isAstroImage
         )}
 
         {/* Content Body */}
-        <div class="prose prose-lg prose-primary mx-auto text-gray-700" set:html={post.content} />
+        {quick.length > 0 && (
+          <>
+            <div class="prose prose-lg prose-primary mx-auto text-gray-700" set:html={intro} />
+            <QuickAnswers items={quick} />
+          </>
+        )}
+        <div class="prose prose-lg prose-primary mx-auto text-gray-700" set:html={body} />
 
         {/* FAQ accordion (visible only; no FAQPage JSON-LD — Google retired FAQ rich results in 2026) */}
         {post.faq && post.faq.length > 0 && (

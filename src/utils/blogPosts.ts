@@ -28,6 +28,15 @@ import imgBrushing from '../assets/images/blog/mastering-toothbrushing-technique
 import imgRootCanalCost from '../assets/images/blog/root-canal-cost-temple.webp';
 import imgBadBreath from '../assets/images/blog/root-of-bad-breath.webp';
 
+/** A card under the opening paragraph that jumps to a section of the article. */
+export interface QuickAnswer {
+  icon: 'list' | 'change' | 'shield' | 'cost' | 'clock' | 'smile';
+  heading: string;
+  copy: string;
+  /** id of the matching <h2 class="qa-section" id="..."> in `content`. */
+  target: string;
+}
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -46,6 +55,8 @@ export interface BlogPost {
   /** Optional Q&A rendered under the article as an accordion. (No FAQPage
    *  JSON-LD: Google retired FAQ rich results in 2026.) */
   faq?: { question: string; answer: string }[];
+  /** Three jump links shown after the first paragraph. */
+  quickAnswers?: QuickAnswer[];
   /** Clinician who approved the final text. Shown as "Clinically reviewed by". */
   reviewedBy?: string;
   /** true = kept in the repo but NOT built, listed, or in the sitemap.
@@ -76,14 +87,19 @@ export const blogPosts: BlogPost[] = [
     category: 'Costs & Insurance',
     image: dental6,
     tags: ['Implants', 'Costs', 'Insurance', 'Temple TX'],
+    quickAnswers: [
+      { icon: 'list', heading: "What's included in my estimate?", copy: 'See the three parts of an implant tooth, and what else may be listed.', target: 'whats-included' },
+      { icon: 'change', heading: 'What could change my cost?', copy: 'Find out which extra procedures can affect the total.', target: 'what-changes-the-cost' },
+      { icon: 'shield', heading: 'Will insurance help pay?', copy: 'See what to check with your plan, and how our team can help.', target: 'insurance' },
+    ],
     faq: [
       { question: "How much will my implant cost?", answer: "We can tell you after an exam and a 3D scan. Nationally, one implant with its connector, crown and other needed steps costs about $3,100 to $5,800 (source: American Academy of Implant Dentistry, March 2024). What you pay depends on your mouth, including whether you need an extraction or a bone graft. You'll get a written estimate before you decide." },
       { question: "How long does an implant take from start to finish?", answer: "Usually several months. The bone often needs three to six months to join to the implant before the crown goes on, and a bone graft can add more time." },
       { question: "How long will an implant last?", answer: "With good care, the implant itself can last for decades. The crown on top may need replacing after 10 to 15 years because of normal wear." },
     ],
     content: `<p>Nationally, one dental implant with its connector, crown and other needed steps costs <strong>about $3,100 to $5,800</strong> (source: <a href="https://connect.aaid-implant.org/blog/how-much-do-dental-implants-cost" target="_blank" rel="noopener noreferrer">American Academy of Implant Dentistry, March 2024</a>). That is a national range, not our price. Yours depends on what your mouth needs, and we'll give you a written estimate before you decide anything.</p>
-<p>Here is what goes into that estimate, what can change it, and what to ask before you say yes, at our office or any other.</p>
-<h2>What You Are Paying For</h2>
+<p>Here is what goes into your estimate, what can change it, and what to ask before you say yes, at our office or any other.</p>
+<h2 class="qa-section" id="whats-included">What You Are Paying For</h2>
 <p>One implant tooth is made of three parts:</p>
 <ul>
 <li><strong>The implant:</strong> a small titanium post placed in your jawbone, where the root used to be.</li>
@@ -91,7 +107,7 @@ export const blogPosts: BlogPost[] = [
 <li><strong>The crown:</strong> the part you see and chew with, made at a dental lab to match your other teeth.</li>
 </ul>
 <p>Your estimate may also list an exam, a 3D scan to check your bone, the procedure itself, and follow-up visits.</p>
-<h2>What Can Change the Cost</h2>
+<h2 class="qa-section" id="what-changes-the-cost">What Can Change the Cost</h2>
 <ul>
 <li><strong>Taking out a damaged tooth.</strong> If the tooth is still there, it may need to be <a href="/services/tooth-extractions">removed</a> first.</li>
 <li><strong>A bone graft.</strong> Some people don't have enough bone to hold an implant. A graft builds it up, and it can add to the cost and the healing time.</li>
@@ -101,7 +117,7 @@ export const blogPosts: BlogPost[] = [
 <p>We can't tell you which of these apply until we've examined you and looked at a scan.</p>
 <h2>Why Prices You See Online Are Hard to Compare</h2>
 <p>One advertised price may cover only the post, with the abutment and crown billed later. Scans, extractions and bone grafts are often extra too. Published averages don't always say what they count. Before you compare two prices, ask each office what the number covers.</p>
-<h2>Will Insurance Help?</h2>
+<h2 class="qa-section" id="insurance">Will Insurance Help?</h2>
 <p>It depends on your plan. Some plans pay part of the cost, some pay only for the crown, and some don't cover implants at all. Check these points:</p>
 <ul>
 <li>Whether implants are covered, and at what percentage</li>
