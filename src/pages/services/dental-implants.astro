@@ -2,11 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import FirstVisit from '../../components/FirstVisit.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Button from '../../components/Button.astro';
+import GlassCard from '../../components/GlassCard.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import PatientCards from '../../components/PatientCards.astro';
 import CompareOptions from '../../components/CompareOptions.astro';
 import ImplantIllustration from '../../components/ImplantIllustration.astro';
+import treatmentRoom from '../../assets/images/office/treatment-room.jpg';
 import drGantayat from '../../assets/images/about/dr-sangeeta-profile.jpg';
 
 const breadcrumbItems = [
@@ -230,30 +231,19 @@ const implantSchema = {
       </section>
 
       <!-- Call to Action -->
-      <section class="max-w-3xl mx-auto text-center" data-aos="fade-up">
-        <div class="bg-primary-50 p-8 rounded-lg">
-          <h2 class="text-2xl font-bold font-heading text-gray-800 mb-4">Ready to Restore Your Smile?</h2>
-          <p class="text-gray-600 mb-6">
-            Schedule a consultation at our Temple office to find out if dental implants are right for you.
-          </p>
-          <div class="flex flex-wrap justify-center gap-4">
-            <Button
-              href={clinicInfo.booking.url}
-              text="Book Consultation"
-              variant="primary"
-              size="lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-            <Button
-              href={`tel:${clinicInfo.phone}`}
-              text="Call Us"
-              variant="outline"
-              size="lg"
-            />
-          </div>
-        </div>
-      </section>
+      <GlassCard
+        title="Ready to restore"
+        accent="your smile?"
+        intro="Find out if dental implants are right for you."
+        photo={treatmentRoom}
+        photoPosition="92% 50%"
+        bookText="Book an Implant Consultation"
+        points={[
+          { icon: 'scan', heading: 'Exam and 3D scan', copy: 'We check your bone and see where an implant could go.' },
+          { icon: 'chat', heading: 'Talk through your options', copy: 'Ask us anything, including whether a bridge or denture might suit you better.' },
+          { icon: 'cost', heading: 'Know the cost first', copy: 'We go over your estimate and payment options before you start.' },
+        ]}
+      />
     </div>
   </div>
 </Layout>
