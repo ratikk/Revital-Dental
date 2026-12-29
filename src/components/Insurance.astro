@@ -1,0 +1,74 @@
+---
+// Insurance plans. Homepage shows the main plans; <Insurance full /> shows them all.
+import { clinicInfo } from '../utils/clinicInfo';
+import { mainPlans, allPlans, childrensMedicaid, notAccepted } from '../utils/insurance';
+
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const tel = `tel:${clinicInfo.phone}`;
+---
+
+<section id="insurance" class:list={['in', full && 'in-full']} aria-labelledby="in-title">
+  <div class="in-wrap">
+    <div class="in-intro">
+      <h2 id="in-title">{full ? 'Insurance plans we accept' : 'Do you take my insurance?'}</h2>
+      <p>
+        {full
+          ? 'We accept the plans below. Not sure about yours? Call us and we\'ll check your benefits for free.'
+          : 'We accept many PPO plans, and two Medicaid plans for children. Call us and we\'ll check your benefits for free.'}
+      </p>
+      <p class="in-links">
+        <a class="in-main" href={tel}>Call {clinicInfo.displayPhone}</a>
+        {!full && <a class="in-second" href="/financing#insurance">See all plans</a>}
+      </p>
+    </div>
+
+    <ul class="in-list">
+      {(full ? allPlans : mainPlans).map((plan) => <li>{plan}</li>)}
+    </ul>
+
+    {full && (
+      <div class="in-more">
+        <div>
+          <h3>Medicaid for children</h3>
+          <p>We accept {childrensMedicaid.join(' and ')} for children.</p>
+        </div>
+        <div>
+          <h3>Plans we don't accept</h3>
+          <ul>{notAccepted.map((plan) => <li>{plan}</li>)}</ul>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style is:global>
+  .in { --deep: #134e4a; --teal: #2c7a7b; background: #fff; padding: 64px 0; scroll-margin-top: 120px; }
+  .in-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; display: grid; gap: 32px; }
+  .in h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.02em; color: var(--deep); margin: 0; text-wrap: balance; }
+  .in h3 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--deep); margin: 0 0 8px; }
+  .in-intro > p:not(.in-links) { margin: 16px 0 0; font-size: 1.125rem; line-height: 1.6; color: #374151; max-width: 36em; }
+  .in-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+  .in-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; transition: background-color .2s; }
+  .in .in-main { background: var(--teal); color: #fff; }
+  .in .in-main:hover { background: var(--deep); }
+  .in .in-second { border: 1px solid var(--teal); color: #1f5f60; }
+  .in .in-second:hover { background: #e3f4f1; }
+  .in a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .in-list { list-style: none; margin: 0; padding: 0; column-gap: 40px; }
+  .in-list li { break-inside: avoid; padding: 13px 0; border-bottom: 1px solid #cfe5e0; color: var(--ink, #1f2937); font-weight: 600; line-height: 1.4; }
+  .in-more { display: grid; gap: 24px; background: #e3f4f1; border-radius: 20px; padding: 28px 24px; color: #374151; }
+  .in-more p { margin: 0; line-height: 1.6; }
+  .in-more ul { list-style: none; margin: 0; padding: 0; line-height: 1.75; }
+  .in-full { padding: 0 0 80px; }
+  .in-full .in-wrap { padding: 0; }
+  @media (min-width: 640px) { .in-list { columns: 2; } }
+  @media (min-width: 1000px) {
+    .in:not(.in-full) { padding: 88px 0; }
+    .in:not(.in-full) .in-wrap { grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+    .in-full .in-list { columns: 3; }
+    .in-more { grid-template-columns: 1fr 2fr; padding: 32px 36px; }
+    .in-more ul { columns: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .in * { transition: none !important; } }
+</style>

@@ -228,7 +228,7 @@ export const blogPosts: BlogPost[] = [
     faq: [
       { question: 'Do dental benefits roll over to the next year?', answer: 'With most plans, no. They typically reset on December 31 or on the plan anniversary, and any unused portion of the annual maximum is lost. A few plans offer limited rollover, so check your summary of benefits.' },
       { question: 'What does 100-80-50 mean on my dental plan?', answer: 'It is a common coverage structure: preventive care such as cleanings and exams covered at 100%, basic care such as fillings at 80%, and major care such as crowns, bridges, and dentures at 50%, all after any deductible.' },
-      { question: 'Does Revital Dental take my insurance?', answer: 'We accept most PPO dental plans. Call (254) 227-5777 with your insurance card handy and our team will verify your coverage before your visit.' },
+      { question: 'Does Revital Dental take my insurance?', answer: 'We accept many PPO dental plans, and the full list is on our Financing page. Call (254) 227-5777 with your insurance card handy and our team will verify your coverage before your visit.' },
     ],
     content: `<p>Dental insurance works differently from medical insurance, and the differences trip up almost everyone. Understanding five terms will help you predict your costs, avoid surprises, and stop losing benefits you already paid for. One caveat up front: benefits, deductibles, frequency limits, and even the plan year itself vary from plan to plan, so treat the numbers below as typical, not universal, and check your own summary of benefits.</p>
 <h2>1. The annual maximum</h2>
@@ -247,7 +247,7 @@ export const blogPosts: BlogPost[] = [
 <h2>4. Waiting periods and frequency limits</h2>
 <p>New plans often make you wait several months to a year before covering basic or major work. Separately, plans limit how often they will pay for certain things: two cleanings a year, one set of bitewing X-rays a year, a crown on the same tooth only every five to ten years. Exceeding a frequency limit does not mean you cannot have the treatment; it means insurance will not contribute to it.</p>
 <h2>5. In-network vs. out-of-network</h2>
-<p>PPO plans let you see any dentist, but pay differently depending on the office's contract status. We accept most PPO plans; call our office with your card and we will verify your specific coverage before you come in. If you are ever uncertain, our <a href="/patient-information">patient information</a> page lists what to bring.</p>
+<p>PPO plans let you see any dentist, but pay differently depending on the office's contract status. We accept <a href="/financing#insurance">many PPO plans</a>; call our office with your card and we will verify your specific coverage before you come in. If you are ever uncertain, our <a href="/patient-information">patient information</a> page lists what to bring.</p>
 <h2>How to actually use your benefits</h2>
 <ol>
 <li><strong>Use the preventive visits your plan covers.</strong> Most plans cover two cleanings and exams a year at little or no cost to you, and they catch problems while they are cheap to fix.</li>
@@ -483,7 +483,7 @@ export const blogPosts: BlogPost[] = [
 <h2>Ways to Save at Revital Dental</h2>
 <p>We know dental care can be an investment. Here is how we make it affordable for our Temple neighbors:</p>
 <ol>
-<li><strong>Insurance:</strong> We accept most PPO plans (Delta, Cigna, MetLife, etc.) which usually cover 100% of preventive care.</li>
+<li><strong>Insurance:</strong> We accept <a href="/financing#insurance">many PPO plans</a> (Delta Dental, Cigna, MetLife and others), which usually cover 100% of preventive care.</li>
 <li><strong><a href="/financing">Payment Plans</a>:</strong> We partner with CareCredit and Cherry to let you pay for treatment in small monthly installments.</li>
 </ol>`
   },

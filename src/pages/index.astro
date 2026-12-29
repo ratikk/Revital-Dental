@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import HomeServices from '../components/HomeServices.astro';
 import HomeWhy from '../components/HomeWhy.astro';
+import Insurance from '../components/Insurance.astro';
 import Button from '../components/Button.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 
@@ -18,20 +19,6 @@ const heroImages = [
   dental1, dental2, dental3, dental4, dental5, dental6
 ];
 
-const insuranceProviders = [
-  "Delta Dental",
-  "Delta Dental Premier",
-  "MetLife",
-  "Blue Cross Blue Shield",
-  "Aetna",
-  "Guardian",
-  "Careington",
-  "Dental Health Alliance",
-  "United Healthcare",
-  "United Concordia",
-  "Humana",
-  "Cigna"
-];
 ---
 
 <Layout title="Family Dentist in Temple, TX | Revital Dental">
@@ -51,32 +38,8 @@ const insuranceProviders = [
   <!-- Why choose us -->
   <HomeWhy />
 
-  <!-- Insurance Section -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
-        <h2 class="text-3xl md:text-4xl font-bold font-heading text-gray-800 mb-4">We Accept Your Insurance</h2>
-        <p class="text-lg text-gray-600 mb-8">
-          We work with most major dental insurance providers to maximize your benefits and make dental care affordable.
-        </p>
-
-        <div class="bg-gray-50 rounded-lg p-8">
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {insuranceProviders.map(provider => (
-              <div class="bg-white p-4 rounded-lg shadow-sm flex items-center justify-center">
-                <span class="text-gray-700 font-medium text-center">{provider}</span>
-              </div>
-            ))}
-          </div>
-
-          <p class="text-sm text-gray-500 mt-6">
-            We also accept most PPO plans. Don't see your insurance listed? Contact our Temple office to verify your coverage.
-            We also offer flexible payment options and financing through Cherry.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Insurance -->
+  <Insurance />
 
   <!-- CTA Section -->
   <section class="py-16 bg-primary-600">
