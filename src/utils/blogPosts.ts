@@ -512,7 +512,7 @@ export const blogPosts: BlogPost[] = [
 <p><strong>Call (254) 227-5777 immediately.</strong> We reserve spots in our daily schedule specifically for these situations. Even if you don't have an appointment, we will do everything possible to squeeze you in for relief.</p>
 <p>Not sure if it can wait? Read our guide to the <a href="/blog/signs-you-need-emergency-dentist-temple-tx">signs you need an emergency dentist</a>.</p>
 <h2>What if it's after hours?</h2>
-<p>Leave us a voicemail. For severe swelling that impacts breathing or trauma to the face, please go to the nearest ER in Temple immediately.</p>`
+<p>Call (254) 227-5777 and follow the instructions on our recorded message. <strong>Don't wait for a call back in an emergency.</strong> If you have swelling that affects breathing or swallowing, bleeding that won't stop, or a serious injury to the face or head, call 911 or go to the nearest emergency room.</p>`
   },
   {
     id: 'root-canal-cost-temple',
