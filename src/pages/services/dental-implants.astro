@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import PatientCards from '../../components/PatientCards.astro';
+import CompareOptions from '../../components/CompareOptions.astro';
 import drGantayat from '../../assets/images/about/dr-sangeeta-profile.jpg';
 
 const breadcrumbItems = [
@@ -90,6 +91,8 @@ const implantSchema = {
       { icon: 'cost', heading: 'What will it cost?', copy: "We'll explain what your treatment estimate includes and walk you through payment options.", link: { text: 'Read Our Implant Cost Guide', href: '/blog/dental-implant-cost-temple-tx' } },
     ]}
   />
+
+  <CompareOptions />
 
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">

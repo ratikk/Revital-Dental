@@ -1,0 +1,86 @@
+---
+// "Replacing one missing tooth?": implant, bridge and partial denture answering
+// the same two questions. Used on the dental implants page.
+import { clinicInfo } from '../utils/clinicInfo';
+
+const questions = ['Does it stay in place?', 'What supports it?'];
+const options = [
+  {
+    name: 'Single implant',
+    icon: '<path d="M7 10.5C5.8 7 7.2 3.5 9.6 3.5c1 0 1.5.6 2.4.6s1.4-.6 2.4-.6c2.4 0 3.8 3.5 2.6 7z"/><path d="M10 10.5v2.5M14 10.5v2.5M9 13h6l-1 6.5-2 2-2-2zM9.4 15.5h5.2M9.8 18h4.4"/>',
+    answers: ['Yes, it is fixed.', 'An implant placed in your jaw.'],
+  },
+  {
+    name: 'Fixed bridge',
+    icon: '<path d="M2.5 11V8.5C2.5 6.3 3.7 5 5.5 5S8 6 9 6s1.5-1 3-1 2 1 3 1 1.7-1 3.5-1 3 1.3 3 3.5V11z"/><path d="M3 11c.2 3.5.7 8 1.9 8s.6-4 1.4-4 .2 4 1.4 4 1.3-4.5 1.3-8M21 11c-.2 3.5-.7 8-1.9 8s-.6-4-1.4-4-.2 4-1.4 4-1.3-4.5-1.3-8M9 11c.3 2 1.3 3 3 3s2.7-1 3-3"/>',
+    answers: ['Yes, it is fixed.', 'Usually the teeth next to the gap.'],
+  },
+  {
+    name: 'Removable partial denture',
+    icon: '<path d="M8.3 14V8.5C8.3 6 9.3 4.5 10.5 4.5c.7 0 1 .4 1.5.4s.8-.4 1.5-.4c1.2 0 2.2 1.5 2.2 4V14"/><path d="M5 14h14v2.5c0 1.7-3 3-7 3s-7-1.3-7-3zM5 14c-2.4-.8-3-3.6-1.2-5.7M19 14c2.4-.8 3-3.6 1.2-5.7"/>',
+    answers: ['No, you take it out to clean it.', 'Nearby teeth, your gums, or both.'],
+  },
+];
+---
+
+<section class="co" id="compare-options" aria-labelledby="co-title">
+  <div class="co-wrap">
+    <h2 id="co-title">Replacing one missing tooth? Compare your options</h2>
+    <div class="co-grid">
+      {options.map((option) => (
+        <article class="co-card">
+          <h3>
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={option.icon} />
+            {option.name}
+          </h3>
+          <dl>
+            {questions.map((question, i) => (
+              <div>
+                <dt>{question}</dt>
+                <dd>{option.answers[i]}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+    <p class="co-note">Not every option suits every mouth. At your visit, ask which ones could work for you and what each would cost.</p>
+    <div class="co-links">
+      <a class="co-solid" href={clinicInfo.booking.url} target="_blank" rel="noopener noreferrer">Book an Implant Consultation</a>
+      <a class="co-link" href="/blog/dental-implant-cost-temple-tx">Read the Implant Cost Guide</a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .co { --deep: #134e4a; --teal: #2c7a7b; background: #fff; padding: 56px 0 0; scroll-margin-top: 88px; }
+  .co-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .co h2 { margin: 0 0 24px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); text-wrap: balance; }
+  .co-grid { display: grid; gap: 16px; }
+  .co-card { background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; overflow: hidden; }
+  .co h3 { display: flex; align-items: center; gap: 16px; margin: 0; padding: 18px 24px; background: #e3f4f1; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.27; color: var(--deep); }
+  .co h3 svg { flex: none; color: var(--teal); }
+  .co dl { margin: 0; padding: 4px 24px; }
+  .co dl > div { padding: 18px 0; }
+  .co dl > div + div { border-top: 1px solid #e8dfcc; }
+  .co dt { font-size: 1rem; line-height: 1.5; color: #4b5563; }
+  .co dd { margin: 4px 0 0; font-size: 1.125rem; font-weight: 600; line-height: 1.5; color: #1f2937; }
+  .co-note { margin: 24px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .co-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 20px; }
+  .co .co-solid { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; transition: background-color .2s; }
+  .co .co-solid:hover { background: var(--deep); }
+  .co .co-link { display: inline-flex; align-items: center; min-height: 44px; color: #1f5f60; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .co .co-link:hover { color: var(--deep); text-decoration-thickness: 2px; }
+  .co a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (max-width: 599px) { .co .co-solid { width: 100%; } }
+  @media (min-width: 900px) {
+    .co { padding-top: 72px; }
+    .co-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .co-grid { grid-template-rows: auto auto auto; row-gap: 0; }
+    .co-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .co dl { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+    .co h3 { min-height: 96px; }
+    .co h3, .co dl { padding-left: 28px; padding-right: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .co .co-solid { transition: none; } }
+</style>
