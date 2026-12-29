@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 import { TEAM_IMAGES } from '../utils/images';
+import officeWall from '../assets/images/about/dr-sangeeta-action-2.jpg';
 
 const teamMembers = [
   {
@@ -147,10 +149,13 @@ const personSchema = teamMembers.map((m) => ({
               </p>
             </div>
           </div>
-          <div class="relative aspect-square w-full rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400">
-             <!-- Placeholder for office image if not available -->
-             <span class="text-lg">Office Image</span>
-          </div>
+          <Image
+            src={officeWall}
+            alt="Dr. Gantayat at the Revital Dental office, beside a wall that reads: Tooth be told, we love our patients."
+            widths={[400, 700, 1000]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            class="w-full h-auto aspect-square object-cover object-top rounded-2xl"
+          />
         </div>
       </section>
 

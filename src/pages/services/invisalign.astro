@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FirstVisit from '../../components/FirstVisit.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
@@ -97,6 +98,12 @@ const invisalignSchema = {
           Using a series of custom-made, virtually invisible plastic aligners, Invisalign gently shifts your teeth into place. You get the results you want without anyone knowing you are undergoing treatment.
         </p>
       </section>
+
+      <FirstVisit items={[
+        'A 3D scan of your teeth, with no messy molds',
+        'Dr. K maps out your treatment plan',
+        'We go over the cost before you start',
+      ]} />
 
       <!-- Benefits Grid -->
       <section class="mb-16 max-w-5xl mx-auto" data-aos="fade-up">

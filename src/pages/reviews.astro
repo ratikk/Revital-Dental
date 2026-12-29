@@ -2,13 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import GoogleReviews from '../components/GoogleReviews';
 import { clinicInfo } from '../utils/clinicInfo';
-
-// Live Google reviews come from the fetchGoogleReviews Lambda (Revital's own
-// Google listing). The address is public: every visitor's browser calls it.
-// The GitHub variable, when set, overrides the default. Resolved here and passed
-// as a prop because import.meta.env proved unreliable inside the React island.
-const REVIEWS_ENDPOINT = import.meta.env.PUBLIC_GOOGLE_REVIEWS_ENDPOINT
-  || 'https://nurdr3myr5iqtpqz4zefo5o64u0orgwr.lambda-url.us-east-1.on.aws/';
+import { REVIEWS_ENDPOINT } from '../utils/reviewsEndpoint';
 
 const pageTitle = "Patient Reviews";
 const pageDescription = `See what our patients are saying about their experience at ${clinicInfo.name}. Read real Google reviews and testimonials from our dental patients in Temple, TX.`;

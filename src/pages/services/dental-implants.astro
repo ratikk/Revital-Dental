@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FirstVisit from '../../components/FirstVisit.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
@@ -89,6 +90,12 @@ const implantSchema = {
           Dental implants are the gold standard for tooth replacement. Unlike dentures that slip or bridges that require grinding down healthy teeth, implants provide a permanent, stable foundation that looks and feels exactly like your natural teeth.
         </p>
       </section>
+
+      <FirstVisit items={[
+        'A full exam at our Temple office',
+        'A 3D scan to check your bone and plan where the implant goes',
+        'We go over the cost before you start',
+      ]} />
 
       <!-- Benefits -->
       <section class="mb-16 max-w-3xl mx-auto" data-aos="fade-up">

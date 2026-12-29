@@ -1,0 +1,35 @@
+---
+// "What happens at your first visit" with booking, for implants and Invisalign.
+import { clinicInfo } from '../utils/clinicInfo';
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+
+<section class="fv" aria-labelledby="fv-title">
+  <div>
+    <h2 id="fv-title">What happens at your first visit</h2>
+    <ul>{items.map((item) => <li>{item}</li>)}</ul>
+    <p>You can pay monthly with Cherry or CareCredit, if approved. <a href="/financing">See payment options</a></p>
+  </div>
+  <div class="fv-links">
+    <a class="fv-main" href={clinicInfo.booking.url} target="_blank" rel="noopener noreferrer">Book a consultation</a>
+    <a class="fv-second" href={`tel:${clinicInfo.phone}`}>Call {clinicInfo.displayPhone}</a>
+  </div>
+</section>
+
+<style is:global>
+  .fv { --deep: #134e4a; --teal: #2c7a7b; max-width: 1024px; margin: 0 auto 64px; padding: 28px 24px; background: #e3f4f1; border-radius: 20px; display: grid; gap: 24px; color: #374151; }
+  .fv h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--deep); margin: 0; }
+  .fv ul { list-style: disc; margin: 14px 0 0; padding-left: 20px; line-height: 1.6; }
+  .fv li + li { margin-top: 6px; }
+  .fv p { margin: 14px 0 0; line-height: 1.6; }
+  .fv p a { color: #1f5f60; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .fv-links { display: grid; gap: 12px; align-content: center; }
+  .fv-links a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 12px; font-weight: 600; white-space: nowrap; transition: background-color .2s; }
+  .fv .fv-main { background: var(--teal); color: #fff; }
+  .fv .fv-main:hover { background: var(--deep); }
+  .fv .fv-second { border: 1px solid var(--teal); color: #1f5f60; }
+  .fv .fv-second:hover { background: #fff; }
+  .fv a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 768px) { .fv { grid-template-columns: 1fr auto; gap: 48px; padding: 36px 40px; } }
+</style>
