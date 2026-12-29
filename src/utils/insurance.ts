@@ -45,11 +45,12 @@ export const otherPlans = [
   'Unum',
 ];
 
-export const childrensMedicaid = ['DentaQuest', 'MCNA'];
+export const childrensMedicaid = ['MCNA'];
 
 export const notAccepted = [
   'Aflac',
   'DeltaCare USA',
+  'DentaQuest',
   'Humana HMO',
   'MetLife HMO',
   'Medicaid plans for adults',

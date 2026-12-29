@@ -15,7 +15,7 @@ const tel = `tel:${clinicInfo.phone}`;
       <p>
         {full
           ? 'We accept the plans below. Not sure about yours? Call us and we\'ll check your benefits for free.'
-          : 'We accept many PPO plans, and two Medicaid plans for children. Call us and we\'ll check your benefits for free.'}
+          : 'We accept many PPO plans, and MCNA Medicaid for children. Call us and we\'ll check your benefits for free.'}
       </p>
       <p class="in-links">
         <a class="in-main" href={tel}>Call {clinicInfo.displayPhone}</a>
@@ -31,7 +31,7 @@ const tel = `tel:${clinicInfo.phone}`;
       <div class="in-more">
         <div>
           <h3>Medicaid for children</h3>
-          <p>We accept {childrensMedicaid.join(' and ')} for children.</p>
+          <p>We accept {childrensMedicaid.join(' and ')} Medicaid for children.</p>
         </div>
         <div>
           <h3>Plans we don't accept</h3>
