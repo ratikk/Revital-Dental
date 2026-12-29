@@ -1,7 +1,7 @@
 ---
 // Cards headed with what a patient would say, each with a short answer and a
 // next step. The first card is the featured one: it carries the photo and the
-// solid button. Used on the implants, Invisalign, emergency and patient pages.
+// solid button. Used on the services, implants, Invisalign, emergency and patient pages.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { clinicInfo } from '../utils/clinicInfo';
@@ -16,7 +16,7 @@ interface Props {
   photoPosition?: string;
   /** Crop for wide screens, when it needs to differ. */
   photoPositionWide?: string;
-  /** Emergency page: the solid button calls the office instead of booking. */
+  /** Emergency and services pages: the solid button calls the office instead of booking. */
   urgent?: boolean;
 }
 const { title, cards, photo, photoAlt, photoPosition = '50% 20%', photoPositionWide = photoPosition, urgent = false } = Astro.props;
@@ -37,7 +37,7 @@ const icons: Record<Icon, string> = {
 };
 ---
 
-<section class:list={['pc', urgent && 'pc-urgent']} aria-labelledby="pc-title">
+<section class:list={['pc', urgent && 'pc-urgent', cards.length === 2 && 'pc-two']} aria-labelledby="pc-title">
   <div class="pc-wrap">
     <h2 id="pc-title">{title}</h2>
     <div class="pc-grid">
@@ -95,7 +95,7 @@ const icons: Record<Icon, string> = {
     .pc-main h3 { font-size: 1.75rem; }
     .pc-card:not(.pc-main) .pc-body { justify-content: center; padding: 28px 32px; }
     .pc .pc-card:not(.pc-main) .pc-link { margin-top: 0; }
-    .pc-urgent .pc-main { grid-row: auto; }
+    .pc-two .pc-main { grid-row: auto; }
     .pc-urgent .pc-photo { height: 300px; }
     .pc-urgent .pc-solid { width: auto; padding: 0 40px; }
   }

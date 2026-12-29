@@ -4,6 +4,8 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import services from '../../utils/services';
+import PatientCards from '../../components/PatientCards.astro';
+import drGantayat from '../../assets/images/about/dr-sangeeta-profile.jpg';
 
 // Note: We removed the 'Hero' import as we are replacing it with the slim header
 ---
@@ -40,6 +42,22 @@ import services from '../../utils/services';
       </nav>
     </div>
   </div>
+
+  <PatientCards
+    urgent
+    title="What brings you in?"
+    photo={drGantayat}
+    photoAlt="Dr. Sangeeta Gantayat at Revital Dental"
+    photoPosition="50% 68%"
+    photoPositionWide="50% 63%"
+    cards={[
+      { icon: 'pain', heading: "I'm in pain", copy: 'Call us first. Same-day visits may be available, depending on how urgent it is.', link: { text: 'What to Do in an Emergency', href: '/services/emergency-dentistry' } },
+      { icon: 'tooth', heading: "I'm missing a tooth", copy: 'Find out how a dental implant could fill the gap, and what happens at your first visit.', link: { text: 'Explore Dental Implants', href: '/services/dental-implants' } },
+      { icon: 'smile', heading: 'I want straighter teeth', copy: 'See how Invisalign clear aligners work, what they are like to wear, and how you can pay.', link: { text: 'Explore Invisalign', href: '/services/invisalign' } },
+    ]}
+  >
+    <p class="pc-note"><strong>Call 911 or go to the ER</strong> if you have trouble breathing or swallowing, bleeding that won't stop, or a serious head or neck injury.</p>
+  </PatientCards>
 
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">
