@@ -12,6 +12,8 @@ export const clinicInfo = {
   email: "revitaldentaltx@gmail.com",
   // ✅ UPDATED: The specific Google Maps link you provided
   mapLink: "https://www.google.com/maps/place/Revital+Dental/@31.05756,-97.3760514,17z/data=!3m1!4b1!4m6!3m5!1s0x86456b77cbcefa79:0xcf1db0a8e3bdced7!8m2!3d31.0575554!4d-97.3734765!16s%2Fg%2F11q598fxmn!5m1!1e1?entry=ttu",
+  // Opens the Google review form directly (Google "Ask for reviews" link)
+  reviewLink: "https://g.page/r/CdfOveOosB3PEAE/review",
   // ✅ UPDATED: Exact coordinates for the iframe embed
   coordinates: {
     latitude: 31.0575554,
