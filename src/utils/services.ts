@@ -26,6 +26,12 @@ export const services = {
         description: "Early detection saves lives. We offer quick, non-invasive screenings during routine visits to catch warning signs early.",
         href: "/services/oral-cancer-screening",
         icon: "🔍"
+      },
+      {
+        name: "Gum Disease Treatment",
+        description: "Bleeding or swollen gums? Deep cleaning removes buildup below the gums to help them heal.",
+        href: "/services/gum-disease-treatment",
+        icon: "🩺"
       }
     ]
   },
@@ -68,6 +74,24 @@ export const services = {
         description: "Fast relief for severe toothaches, broken teeth, and dental accidents. Same-day appointments available.",
         href: "/services/emergency-dentistry",
         icon: "🚑"
+      },
+      {
+        name: "Dental Fillings",
+        description: "Repair cavities and small chips with tooth-colored fillings while saving as much of your natural tooth as possible.",
+        href: "/services/dental-fillings",
+        icon: "🦷"
+      },
+      {
+        name: "Dental Crowns",
+        description: "Cover and protect a cracked, weak or heavily filled tooth so you can chew comfortably.",
+        href: "/services/dental-crowns",
+        icon: "👑"
+      },
+      {
+        name: "Tooth Extractions",
+        description: "Careful removal of a tooth that can't be saved, with clear aftercare and replacement options.",
+        href: "/services/tooth-extractions",
+        icon: "📋"
       },
       {
         name: "Dental Implants",

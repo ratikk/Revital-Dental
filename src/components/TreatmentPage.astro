@@ -1,0 +1,139 @@
+---
+// Shared layout for the everyday-treatment pages. All wording lives in
+// src/utils/treatments.json. Approved by Dr. Gantayat on 2026-12-28; any new
+// clinical wording needs a dentist's approval before release.
+import Layout from '../layouts/Layout.astro';
+import Button from './Button.astro';
+import { clinicInfo } from '../utils/clinicInfo';
+import treatments from '../utils/treatments.json';
+
+export interface Props {
+  slug: keyof typeof treatments;
+}
+
+const { slug } = Astro.props;
+const t = treatments[slug];
+const emergency = 'emergency' in t ? t.emergency : null;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "MedicalProcedure",
+  "name": t.name,
+  "bodyLocation": t.bodyLocation,
+  "description": t.metaDescription,
+  "url": new URL(`/services/${slug}`, Astro.site).toString(),
+};
+---
+
+<Layout title={t.metaTitle} description={t.metaDescription} serviceSchema={schema}>
+  <div class="bg-primary-900 text-white pt-32 pb-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" aria-hidden="true">
+      <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
+      </svg>
+    </div>
+    <div class="container mx-auto px-4 text-center relative z-10">
+      <h1 class="text-4xl md:text-5xl font-bold font-heading mb-4">{t.name}</h1>
+      <p class="text-primary-200 text-lg max-w-2xl mx-auto">{t.subtitle}</p>
+    </div>
+  </div>
+
+  <div class="bg-gray-50 border-b border-gray-200">
+    <div class="container mx-auto px-4 py-3">
+      <nav class="flex text-sm text-gray-500" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2">
+          <li><a href="/" class="hover:text-primary-600">Home</a></li>
+          <li aria-hidden="true"><span class="text-gray-400">/</span></li>
+          <li><a href="/services" class="hover:text-primary-600">Services</a></li>
+          <li aria-hidden="true"><span class="text-gray-400">/</span></li>
+          <li class="text-gray-900 font-medium" aria-current="page">{t.name}</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <section class="mb-16 max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold font-heading text-gray-800 mb-6">{t.introHeading}</h2>
+        {t.intro.map((p) => <p class="text-lg text-gray-600 mb-6">{p}</p>)}
+        <p class="text-sm text-gray-500">Clinically reviewed by {t.reviewedBy}</p>
+      </section>
+
+      <section class="mb-16 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">{t.signsHeading}</h2>
+        <div class="bg-gray-50 p-6 rounded-lg">
+          <ul class="list-disc pl-5 space-y-3 text-gray-700">
+            {t.signs.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <p class="text-gray-600 mt-6">{t.signsNote}</p>
+      </section>
+
+      <section class="mb-16 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">{t.stepsHeading}</h2>
+        <div class="space-y-6">
+          {t.steps.map(([title, text], i) => (
+            <div class="bg-white shadow-sm border border-gray-100 rounded-lg p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-3">{i + 1}. {title}</h3>
+              <p class="text-gray-600">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mb-16 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">{t.careHeading}</h2>
+        <ul class="list-disc pl-5 space-y-3 text-gray-700 mb-8">
+          {t.care.map((s) => <li>{s}</li>)}
+        </ul>
+        <div class="bg-primary-50 p-6 rounded-lg">
+          <h3 class="text-xl font-bold text-gray-800 mb-3">{t.callHeading}</h3>
+          <ul class="list-disc pl-5 space-y-2 text-gray-700">
+            {t.call.map((s) => <li>{s}</li>)}
+          </ul>
+          <p class="mt-4 text-gray-700">
+            Phone: <a href={`tel:${clinicInfo.phone}`} class="text-primary-600 font-medium underline">{clinicInfo.phone}</a>
+          </p>
+        </div>
+        {emergency && (
+          <div class="mt-6 border-l-4 border-red-600 bg-red-50 p-6 rounded-r-lg">
+            <p class="text-gray-800"><strong>Emergency:</strong> {emergency}</p>
+          </div>
+        )}
+      </section>
+
+      <section class="mb-16 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">Common Questions</h2>
+        <div class="space-y-6">
+          {t.faqs.map(([q, a]) => (
+            <div>
+              <h3 class="text-lg font-bold text-gray-800 mb-2">{q}</h3>
+              <p class="text-gray-600">{a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mb-16 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold font-heading text-gray-800 mb-4">Related Pages</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          {t.related.map(([label, href]) => (
+            <li><a href={href} class="text-primary-600 underline">{label}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="max-w-3xl mx-auto text-center">
+        <div class="bg-primary-50 p-8 rounded-lg">
+          <h2 class="text-2xl font-bold font-heading text-gray-800 mb-4">{t.ctaHeading}</h2>
+          <p class="text-gray-600 mb-6">{t.ctaText}</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <Button href={clinicInfo.booking.url} text="Book Appointment" variant="primary" size="lg" target="_blank" rel="noopener noreferrer" />
+            <Button href={`tel:${clinicInfo.phone}`} text="Call Us" variant="outline" size="lg" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
