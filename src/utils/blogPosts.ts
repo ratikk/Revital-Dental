@@ -77,11 +77,11 @@ export const blogPosts: BlogPost[] = [
     image: dental6,
     tags: ['Implants', 'Costs', 'Insurance', 'Temple TX'],
     faq: [
-      { question: "How much will my implant cost?", answer: "We can tell you after an exam and a 3D scan. A 2024 national guide puts one implant with its connector, crown and other needed steps at about $3,100 to $5,800. What you pay depends on your mouth, including whether you need an extraction or a bone graft. You'll get a written estimate before you decide." },
+      { question: "How much will my implant cost?", answer: "We can tell you after an exam and a 3D scan. Nationally, one implant with its connector, crown and other needed steps costs about $3,100 to $5,800 (source: American Academy of Implant Dentistry, March 2024). What you pay depends on your mouth, including whether you need an extraction or a bone graft. You'll get a written estimate before you decide." },
       { question: "How long does an implant take from start to finish?", answer: "Usually several months. The bone often needs three to six months to join to the implant before the crown goes on, and a bone graft can add more time." },
       { question: "How long will an implant last?", answer: "With good care, the implant itself can last for decades. The crown on top may need replacing after 10 to 15 years because of normal wear." },
     ],
-    content: `<p>Nationally, one dental implant with its connector, crown and other needed steps costs <strong>about $3,100 to $5,800</strong>, according to a 2024 guide from the <a href="https://connect.aaid-implant.org/blog/how-much-do-dental-implants-cost" target="_blank" rel="noopener noreferrer">American Academy of Implant Dentistry</a>. That is a national range, not our price. Yours depends on what your mouth needs, and we'll give you a written estimate before you decide anything.</p>
+    content: `<p>Nationally, one dental implant with its connector, crown and other needed steps costs <strong>about $3,100 to $5,800</strong> (source: <a href="https://connect.aaid-implant.org/blog/how-much-do-dental-implants-cost" target="_blank" rel="noopener noreferrer">American Academy of Implant Dentistry, March 2024</a>). That is a national range, not our price. Yours depends on what your mouth needs, and we'll give you a written estimate before you decide anything.</p>
 <p>Here is what goes into that estimate, what can change it, and what to ask before you say yes, at our office or any other.</p>
 <h2>What You Are Paying For</h2>
 <p>One implant tooth is made of three parts:</p>

@@ -23,16 +23,18 @@ const breadcrumbItems = [
   { label: post.title, href: `/blog/${post.id}` },
 ];
 
-// The next step at the end of an article follows its topic.
+// The next step at the end of an article follows its topic. An article can have
+// its own step, keyed by its id.
 const call = { text: `Call ${clinicInfo.phone}`, href: 'tel:+12542275777' };
 const book = (text: string) => ({ text, href: clinicInfo.booking.url });
 const nextSteps: Record<string, { heading: string; copy: string; main: { text: string; href: string }; second: { text: string; href: string } }> = {
   'Emergencies': { heading: 'In pain right now?', copy: "Call and tell us what's happening. We'll let you know how soon we can see you.", main: call, second: { text: 'What to Do in an Emergency', href: '/services/emergency-dentistry' } },
   'Costs & Insurance': { heading: 'Want to know what your plan covers?', copy: "Call us with your insurance card handy and we'll check your benefits for free.", main: { ...call, text: 'Check My Benefits: (254) 227-5777' }, second: { text: 'See Plans and Payment Options', href: '/financing' } },
+  'dental-implant-cost-temple-tx': { heading: 'Want to know what you would pay?', copy: "Call with your insurance card handy and we'll check your benefits for free. Or book a visit to get your own estimate.", main: { ...call, text: 'Check My Benefits: (254) 227-5777' }, second: book('Book an Implant Consultation') },
   'Invisalign': { heading: 'Wondering if Invisalign would work for you?', copy: 'We start with a 3D scan and go over the cost before you decide.', main: book('Book a Consultation'), second: call },
   'Cosmetic Dentistry': { heading: 'Thinking about changing your smile?', copy: "Tell us what you'd like to change and we'll go over your options and their cost.", main: book('Book a Consultation'), second: call },
 };
-const nextStep = nextSteps[post.category]
+const nextStep = nextSteps[post.id] ?? nextSteps[post.category]
   ?? { heading: 'Due for a checkup?', copy: 'Bring your questions. You can book online or give us a call.', main: book('Book a Checkup'), second: call };
 const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
