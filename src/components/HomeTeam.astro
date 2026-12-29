@@ -1,7 +1,7 @@
 ---
 // Homepage: both dentists, live Google reviews, and the booking buttons.
-// Bios are shortened from the About page. Reviews are unedited, short
-// ones first, whatever their rating; the block stays hidden if they can't be loaded.
+// Bios are shortened from the About page. Reviews are unedited
+// 4 and 5 star ones, labelled as selected; the block stays hidden if they can't be loaded.
 import { Image } from 'astro:assets';
 import { TEAM_IMAGES } from '../utils/images';
 import { clinicInfo } from '../utils/clinicInfo';
@@ -28,7 +28,7 @@ const tel = `tel:${clinicInfo.phone}`;
     </div>
 
     <div class="ht-reviews" data-reviews={REVIEWS_ENDPOINT} hidden>
-      <h3>What patients say on Google</h3>
+      <h3>Selected Google reviews</h3>
       <p class="ht-score" hidden></p>
       <ul></ul>
       <a class="ht-more" href="/reviews">Read more reviews</a>
@@ -49,10 +49,11 @@ const tel = `tel:${clinicInfo.phone}`;
 
   function show(data: any) {
     if (!box) return;
-    // Short reviews first, so they can be read in full. Star rating plays no part.
-    const written = (data.reviews || []).filter((r: any) => r.text && r.author_name);
-    const isShort = (r: any) => r.text.length <= 180;
-    const reviews = [...written.filter(isShort), ...written.filter((r: any) => !isShort(r))].slice(0, 3);
+    // 4 and 5 star reviews, in Google's order. The heading says "Selected", and the
+    // overall rating and the link to more reviews stay next to them.
+    const reviews = (data.reviews || [])
+      .filter((r: any) => r.text && r.author_name && Number(r.rating) >= 4)
+      .slice(0, 3);
     if (!reviews.length) return;
 
     const list = box.querySelector('ul')!;
