@@ -23,6 +23,19 @@ const breadcrumbItems = [
   { label: post.title, href: `/blog/${post.id}` },
 ];
 
+// The next step at the end of an article follows its topic.
+const call = { text: `Call ${clinicInfo.phone}`, href: 'tel:+12542275777' };
+const book = (text: string) => ({ text, href: clinicInfo.booking.url });
+const nextSteps: Record<string, { heading: string; copy: string; main: { text: string; href: string }; second: { text: string; href: string } }> = {
+  'Emergencies': { heading: 'In pain right now?', copy: "Call and tell us what's happening. We'll let you know how soon we can see you.", main: call, second: { text: 'What to Do in an Emergency', href: '/services/emergency-dentistry' } },
+  'Costs & Insurance': { heading: 'Want to know what your plan covers?', copy: "Call us with your insurance card handy and we'll check your benefits for free.", main: { ...call, text: 'Check My Benefits: (254) 227-5777' }, second: { text: 'See Plans and Payment Options', href: '/financing' } },
+  'Invisalign': { heading: 'Wondering if Invisalign would work for you?', copy: 'We start with a 3D scan and go over the cost before you decide.', main: book('Book a Consultation'), second: call },
+  'Cosmetic Dentistry': { heading: 'Thinking about changing your smile?', copy: "Tell us what you'd like to change and we'll go over your options and their cost.", main: book('Book a Consultation'), second: call },
+};
+const nextStep = nextSteps[post.category]
+  ?? { heading: 'Due for a checkup?', copy: 'Bring your questions. You can book online or give us a call.', main: book('Book a Checkup'), second: call };
+const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
 const pageTitle = post.seoTitle || post.title;
 const pageDescription = post.seoDescription || post.excerpt;
 const blogPostingSchema = {
@@ -158,29 +171,24 @@ const ogImage = isAstroImage
         )}
 
         {/* End-of-article CTA — every post ends with a next step.
-            Mirrors the NextGen pattern; tracked via data-cta-zone. */}
+            The step matches the topic; tracked via data-cta-zone. */}
         <div class="mt-12 bg-primary-50 p-8 rounded-2xl border border-primary-100 text-center" data-cta-zone="article-end">
-          <h2 class="text-2xl font-bold font-heading text-gray-800 mb-3">
-            Have Questions About Your Smile?
-          </h2>
-          <p class="text-gray-600 mb-6 max-w-xl mx-auto">
-            Our Temple team is happy to help — book online in under a minute, or
-            give us a call.
-          </p>
+          <h2 class="text-2xl font-bold font-heading text-gray-800 mb-3">{nextStep.heading}</h2>
+          <p class="text-gray-600 mb-6 max-w-xl mx-auto">{nextStep.copy}</p>
           <div class="flex flex-wrap justify-center gap-4">
             <a
-              href={clinicInfo.booking.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={nextStep.main.href}
+              {...external(nextStep.main.href)}
               class="inline-flex items-center justify-center rounded-md bg-primary-600 hover:bg-primary-700 text-white font-semibold text-lg px-6 py-2.5 shadow-sm transition-colors"
             >
-              Book Appointment
+              {nextStep.main.text}
             </a>
             <a
-              href="tel:+12542275777"
+              href={nextStep.second.href}
+              {...external(nextStep.second.href)}
               class="inline-flex items-center justify-center rounded-md border border-primary-600 text-primary-600 hover:bg-primary-100 font-semibold text-lg px-6 py-2.5 transition-colors"
             >
-              Call {clinicInfo.phone}
+              {nextStep.second.text}
             </a>
           </div>
         </div>

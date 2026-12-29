@@ -11,15 +11,16 @@ interface Card { icon: Icon; heading: string; copy: string; link?: { text: strin
 interface Props {
   title: string;
   cards: Card[];
-  photo: ImageMetadata;
-  photoAlt: string;
+  /** Leave out for equal cards with text links only (blog). */
+  photo?: ImageMetadata;
+  photoAlt?: string;
   photoPosition?: string;
   /** Crop for wide screens, when it needs to differ. */
   photoPositionWide?: string;
   /** Emergency and services pages: the solid button calls the office instead of booking. */
   urgent?: boolean;
 }
-const { title, cards, photo, photoAlt, photoPosition = '50% 20%', photoPositionWide = photoPosition, urgent = false } = Astro.props;
+const { title, cards, photo, photoAlt = '', photoPosition = '50% 20%', photoPositionWide = photoPosition, urgent = false } = Astro.props;
 const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
 
 const icons: Record<Icon, string> = {
@@ -37,13 +38,13 @@ const icons: Record<Icon, string> = {
 };
 ---
 
-<section class:list={['pc', urgent && 'pc-urgent', cards.length === 2 && 'pc-two']} aria-labelledby="pc-title">
+<section class:list={['pc', urgent && 'pc-urgent', cards.length === 2 && 'pc-two', !photo && 'pc-even']} aria-labelledby="pc-title">
   <div class="pc-wrap">
     <h2 id="pc-title">{title}</h2>
     <div class="pc-grid">
       {cards.map((card, i) => (
-        <article class:list={['pc-card', i === 0 && 'pc-main']}>
-          {i === 0 && (
+        <article class:list={['pc-card', i === 0 && photo && 'pc-main']}>
+          {i === 0 && photo && (
             <Image src={photo} alt={photoAlt} widths={[400, 700, 1000]} sizes="(min-width: 900px) 40vw, 100vw" class="pc-photo" style={`--pos:${photoPosition};--pos-wide:${photoPositionWide}`} />
           )}
           <div class="pc-body">
@@ -52,7 +53,7 @@ const icons: Record<Icon, string> = {
               {card.heading}
             </h3>
             <p>{card.copy}</p>
-            {i === 0 && (urgent
+            {i === 0 && photo && (urgent
               ? <a class="pc-solid" href={tel}>Call {clinicInfo.displayPhone}</a>
               : <a class="pc-solid" href={clinicInfo.booking.url} target="_blank" rel="noopener noreferrer">Book a Consultation</a>
             )}
@@ -96,6 +97,9 @@ const icons: Record<Icon, string> = {
     .pc-card:not(.pc-main) .pc-body { justify-content: center; padding: 28px 32px; }
     .pc .pc-card:not(.pc-main) .pc-link { margin-top: 0; }
     .pc-two .pc-main { grid-row: auto; }
+    .pc-even .pc-grid { grid-template-columns: repeat(3, 1fr); }
+    .pc-even .pc-card:not(.pc-main) .pc-body { justify-content: flex-start; padding: 28px; }
+    .pc.pc-even .pc-card:not(.pc-main) .pc-link { margin-top: auto; }
     .pc-urgent .pc-photo { height: 300px; }
     .pc-urgent .pc-solid { width: auto; padding: 0 40px; }
   }

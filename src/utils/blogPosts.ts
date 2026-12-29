@@ -37,7 +37,10 @@ export interface BlogPost {
   content: string;
   date: string;
   author: string;
+  /** One of the blog filter buttons (see src/pages/blog/index.astro). */
   category: string;
+  /** Also list the post under this second filter. */
+  alsoIn?: string;
   image?: ImageMetadata | string;
   tags?: string[];
   /** Optional Q&A rendered under the article as an accordion. (No FAQPage
@@ -68,6 +71,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-12-28',
     author: 'Revital Dental Team',
     category: 'Invisalign',
+    alsoIn: 'Costs & Insurance',
     image: dental2,
     tags: ['Invisalign', 'Braces', 'Orthodontics', 'Temple TX'],
     content: `<p>Many adults think about straightening their teeth for years before they ask about it. The questions are usually practical. Will people notice? What can I eat? How long will it take, and what will it cost?</p>
@@ -118,7 +122,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-08-30',
     author: 'Revital Dental Team',
     reviewedBy: 'Dr. Sangeeta Gantayat, DMD', // approved 2026-08-30
-    category: 'Patient Guide',
+    category: 'Emergencies',
     image: dental5,
     tags: ['Emergency', 'Patient Guide', 'Temple TX'],
     faq: [
@@ -177,7 +181,7 @@ export const blogPosts: BlogPost[] = [
     draft: true, // TODO: set to false + real date after doctor review
     date: '2026-08-23',
     author: 'Revital Dental Team',
-    category: 'Patient Guide',
+    category: 'Everyday Dental Care',
     image: dental6,
     tags: ['Kids', 'Pediatric', 'Patient Guide'],
     faq: [
@@ -222,7 +226,7 @@ export const blogPosts: BlogPost[] = [
     draft: true, // TODO: set to false + real date after doctor review
     date: '2026-08-16',
     author: 'Revital Dental Team',
-    category: 'Patient Guide',
+    category: 'Costs & Insurance',
     image: dental2,
     tags: ['Insurance', 'Costs', 'Patient Guide'],
     faq: [
@@ -309,7 +313,7 @@ export const blogPosts: BlogPost[] = [
     draft: true, // TODO: set to false + real date after doctor review
     date: '2026-08-02',
     author: 'Revital Dental Team',
-    category: 'Oral Health',
+    category: 'Everyday Dental Care',
     image: dental4,
     tags: ['Gum Health', 'Hygiene', 'Preventive'],
     faq: [
@@ -385,7 +389,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Brushing seems simple, but most adults are doing it wrong. Learn the proper technique to prevent gum disease and keep your smile bright.',
     date: '2025-12-15',
     author: 'Dr. Gantayat',
-    category: 'Oral Health',
+    category: 'Everyday Dental Care',
     image: imgBrushing,
     tags: ['Hygiene', 'Tips', 'Preventive'],
     content: `<p>Welcome to our dental blog, where the spotlight is on the basics of dental hygiene. Brushing is the cornerstone of dental well-being, but it is still a difficult task for many people to get exactly right.</p>
@@ -416,7 +420,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Brushing only does half the job. Learn the proper "C-Shape" flossing technique to stop gum disease in its tracks.',
     date: '2025-12-14',
     author: 'Dr. Gantayat',
-    category: 'Oral Health',
+    category: 'Everyday Dental Care',
     image: imgFloss,
     tags: ['Hygiene', 'Gum Health', 'Preventive'],
     content: `<p>If you only brush, you are leaving about <strong>40% of your tooth surfaces dirty</strong>. Flossing is the only way to remove plaque from between teeth where a brush simply cannot reach.</p>
@@ -445,7 +449,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Looking for a new dentist in Temple? Don't just pick the closest one. Here are the 5 signs of a high-quality, trustworthy dental practice.",
     date: '2025-12-12',
     author: 'Dr. Gantayat',
-    category: 'Patient Guide',
+    category: 'Everyday Dental Care',
     image: imgChooseDentist,
     tags: ['Patient Guide', 'Temple TX'],
     content: `<p>With so many dental offices in Temple and Belton, how do you tell if a dentist is actually "good"? It is about more than just a nice waiting room.</p>
@@ -469,7 +473,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'One of the most common questions we get is: "How much will this cost?" We break down the average prices for dental care in the Temple/Belton area.',
     date: '2025-12-08',
     author: 'Dr. Gantayat',
-    category: 'Patient Guide',
+    category: 'Costs & Insurance',
     image: dental1,
     tags: ['Costs', 'Patient Guide', 'Temple TX'],
     content: `<p>"How much does a dentist appointment cost in Texas?" is one of the top searches on Google for a reason. Pricing can be confusing.</p>
@@ -495,7 +499,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Dental emergencies don't run on a schedule. Learn how we handle same-day and walk-in appointments for patients in pain.",
     date: '2025-12-07',
     author: 'Dr. Gantayat',
-    category: 'Emergency Dentistry',
+    category: 'Emergencies',
     image: dental2,
     tags: ['Emergency', 'Same-Day', 'Temple TX'],
     content: `<p>"Can I just walk in?" We see this question a lot.</p>
@@ -521,7 +525,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Many patients fear the cost of a root canal more than the procedure itself. Here is a transparent guide to pricing in the Temple area.',
     date: '2025-12-07',
     author: 'Dr. Gantayat',
-    category: 'Restorative Care',
+    category: 'Costs & Insurance',
     image: imgRootCanalCost,
     tags: ['Root Canal', 'Costs', 'Temple TX'],
     content: `<p>One of the most common questions we hear at Revital Dental is: <strong>"Is a root canal expensive?"</strong></p>
@@ -552,7 +556,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Snoring keeping you awake? Learn about the symptoms, risks, and effective treatment options for sleep apnea right here in Temple.',
     date: '2025-12-05',
     author: 'Revital Dental Team',
-    category: 'General & Family Dentistry',
+    category: 'Everyday Dental Care',
     image: dental4,
     tags: ['Sleep Apnea', 'Treatment'],
     content: `<p>Snoring is easy to laugh off. But loud snoring with pauses in breathing can be a sign of obstructive sleep apnea, a common condition in which the airway narrows or closes again and again during sleep. Many people don't know they have it until a partner notices.</p>
@@ -644,7 +648,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Bad breath that keeps coming back usually starts in the mouth. Learn the common causes, what helps at home, and when to see a dentist.',
     date: '2025-10-25',
     author: 'Revital Dental Team',
-    category: 'Oral Health',
+    category: 'Everyday Dental Care',
     image: imgBadBreath,
     tags: ['Oral Health', 'Halitosis'],
     content: `<p>Everyone has bad breath sometimes, especially first thing in the morning or after a garlicky meal. When it keeps coming back, mints only cover it up. The good news is that lasting bad breath, called halitosis, usually starts in the mouth and can often be treated.</p>
@@ -685,7 +689,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Veneers can cover chips, stains, and small gaps. Learn why people choose them, and what to know before you commit.',
     date: '2025-12-01',
     author: 'Revital Dental Team',
-    category: 'Dental Veneers',
+    category: 'Cosmetic Dentistry',
     image: dental1,
     tags: ['Veneers', 'Cosmetic', 'Smile Makeover'],
     content: `<p>Veneers are thin, custom-made shells that cover the front of your teeth. People choose them because they can change the color, shape, and size of teeth at the same time. They can look very natural, but they are also a long-term commitment, so it helps to know both sides.</p>
@@ -723,7 +727,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Pain on the side of your tongue is often caused by something simple, such as a bite or a sharp tooth. Learn when it needs a closer look.',
     date: '2025-11-20',
     author: 'Revital Dental Team',
-    category: 'Preventive',
+    category: 'Everyday Dental Care',
     image: dental3,
     tags: ['Oral Health', 'Diagnosis'],
     content: `<p>A sore spot on the side of your tongue can make eating and talking uncomfortable. Most of the time the cause is minor and it heals by itself. A sore that doesn't heal, though, should always be checked.</p>
@@ -764,7 +768,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Every three to four months is the usual advice, but some brushes wear out sooner. Here is how to tell, and how to look after yours.',
     date: '2025-11-10',
     author: 'Revital Dental Team',
-    category: 'Preventive',
+    category: 'Everyday Dental Care',
     image: dental4,
     tags: ['Hygiene', 'Tips'],
     content: `<p>The short answer: every three to four months, or sooner if the bristles look worn. That is the advice of the <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes" target="_blank" rel="noopener noreferrer">American Dental Association</a>, and it applies to electric toothbrush heads too.</p>

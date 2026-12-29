@@ -5,30 +5,24 @@ import type { BlogPost } from '../../utils/blogPosts';
 // Drafts stay out of the listing until published.
 const blogPosts = allPosts.filter(p => !p.draft);
 import { Image } from 'astro:assets';
+import PatientCards from '../../components/PatientCards.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 
 const pageTitle = "Revital Dental Blog";
 const metaDescription = `Stay informed with the latest dental health tips, treatment guides, and oral care insights from the professionals at ${clinicInfo.name} in Temple, TX.`;
 const pageUrl = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).toString();
 
-// Filter buttons and the post categories each one shows. A post can appear
-// under more than one button. A new post category must be added here, or the
-// build fails, so a post can't silently drop out of every filter.
-const filterGroups: Record<string, string[]> = {
-  "Preventive": ["Preventive", "Oral Health"],
-  "Invisalign": ["Invisalign"],
-  "Dental Veneers": ["Dental Veneers"],
-  "Cosmetic": ["Cosmetic Dentistry", "Dental Veneers"],
-  "Treatments": ["Restorative Care", "Restorative Dentistry", "General & Family Dentistry", "Emergency Dentistry"],
-  "Patient Guides": ["Patient Guide"],
-};
-const filtersFor = (post: BlogPost) =>
-  Object.keys(filterGroups).filter((name) => filterGroups[name].includes(post.category));
-for (const post of allPosts) {
-  if (!filtersFor(post).length) throw new Error(`Blog category "${post.category}" (${post.id}) has no filter button. Add it to filterGroups.`);
+// Filter buttons. Each post's category is one of these, so the label on a card
+// always matches a button. A published post with any other category fails the
+// build, so it can't silently drop out of every filter.
+const topics = ['Emergencies', 'Costs & Insurance', 'Invisalign', 'Cosmetic Dentistry', 'Everyday Dental Care'];
+const filtersFor = (post: BlogPost) => [post.category, post.alsoIn].filter(Boolean) as string[];
+for (const post of blogPosts) {
+  for (const name of filtersFor(post)) {
+    if (!topics.includes(name)) throw new Error(`Blog category "${name}" (${post.id}) has no filter button. Use one of: ${topics.join(', ')}.`);
+  }
 }
-// Buttons with no published posts are hidden.
-const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPosts.some((p) => filtersFor(p).includes(name)))];
+const categories = ['All', ...topics.filter((name) => blogPosts.some((p) => filtersFor(p).includes(name)))];
 ---
 
 <Layout
@@ -36,29 +30,36 @@ const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPos
   description={metaDescription}
   canonicalURL={pageUrl}
 >
-  <!-- CLEAN HEADER SECTION -->
-  <section class="pt-32 pb-12 bg-white">
-    <div class="container mx-auto px-4 text-center">
-      
-      <nav class="text-gray-500 text-sm mb-4 uppercase tracking-widest font-medium">
-        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+  <!-- Heading -->
+  <section class="bg-white pt-36 pb-10">
+    <div class="bl-wrap">
+      <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-primary-600">Home</a>
         <span class="mx-2">/</span>
-        <span class="text-gray-900">Blog</span>
+        <span class="text-gray-900" aria-current="page">Blog</span>
       </nav>
+      <h1 class="bl-title">Dental questions, answered by your Temple dental team</h1>
+    </div>
+  </section>
 
-      <h1 class="text-4xl md:text-5xl font-serif text-gray-900 mb-8">
-        Latest Resources From Our Blog
-      </h1>
+  <PatientCards
+    title="Start with your question"
+    cards={[
+      { icon: 'pain', heading: "I'm in pain. Can it wait?", copy: 'Find out when a toothache, swelling, or a broken tooth needs urgent attention.', link: { text: 'Read the Emergency Guide', href: '/blog/signs-you-need-emergency-dentist-temple-tx' } },
+      { icon: 'cost', heading: 'What will my visit cost?', copy: 'See typical Temple prices for an exam, a cleaning and X-rays, and ways to pay.', link: { text: 'Explore Dental Visit Costs', href: '/blog/dentist-cost-temple-tx' } },
+      { icon: 'smile', heading: "I'm deciding between Invisalign and braces", copy: 'Compare cost, treatment time, and what each option is like day to day.', link: { text: 'Compare Invisalign and Braces', href: '/blog/invisalign-vs-braces-for-adults' } },
+    ]}
+  >
+    <p class="pc-note"><strong>Call 911 or go to the ER</strong> if you have trouble breathing or swallowing, bleeding that won't stop, or a serious head or neck injury.</p>
+  </PatientCards>
 
-      <!-- CLICKABLE CATEGORY FILTER LINKS -->
-      <div class="flex flex-wrap justify-center gap-6 md:gap-10 text-sm font-medium text-gray-500 uppercase tracking-wide" id="category-filters">
+  <!-- Filters -->
+  <section class="bg-white pt-14 pb-10">
+    <div class="bl-wrap">
+      <h2 class="bl-sub">All articles</h2>
+      <div class="bl-filters" role="group" aria-label="Filter articles by topic" id="category-filters">
         {categories.map((cat, index) => (
-          <button 
-            data-category={cat}
-            class={`category-btn pb-1 border-b-2 transition-colors duration-200 ${index === 0 ? 'text-gray-900 border-gray-900 active-cat' : 'border-transparent hover:text-gray-900 hover:border-gray-300'}`}
-          >
-            {cat}
-          </button>
+          <button type="button" data-category={cat} class="category-btn" aria-pressed={index === 0 ? 'true' : 'false'}>{cat}</button>
         ))}
       </div>
     </div>
@@ -66,12 +67,12 @@ const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPos
 
   <!-- BLOG GRID SECTION -->
   <section class="pb-24 bg-white">
-    <div class="container mx-auto px-4 max-w-6xl">
+    <div class="bl-wrap">
       {blogPosts.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16" id="blog-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12" id="blog-grid">
           {blogPosts.map((post: BlogPost) => (
             <article 
-              class="blog-post-item flex flex-col items-center text-center group" 
+              class="blog-post-item flex flex-col group" 
               data-filters={filtersFor(post).join("|")}
               data-aos="fade-up"
             >
@@ -102,16 +103,16 @@ const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPos
                 )}
               </a>
 
-              <div class="max-w-md px-4">
-                <div class="text-xs text-primary-600 font-bold uppercase tracking-wider mb-2">
+              <div>
+                <div class="text-sm text-primary-700 font-semibold mb-2">
                   {post.category}
                 </div>
-                <h2 class="text-2xl font-serif text-gray-800 mb-4 leading-tight">
+                <h3 class="text-xl font-bold font-heading text-primary-900 mb-3 leading-snug">
                   <a href={`/blog/${post.id}`} class="hover:text-primary-600 transition-colors">
                     {post.title}
                   </a>
-                </h2>
-                <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                </h3>
+                <p class="text-gray-600 leading-relaxed">
                   {post.excerpt}
                 </p>
               </div>
@@ -135,17 +136,9 @@ const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPos
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        // 1. Remove active class from all buttons
-        buttons.forEach(b => {
-          b.classList.remove('text-gray-900', 'border-gray-900', 'active-cat');
-          b.classList.add('border-transparent');
-        });
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
 
-        // 2. Add active class to clicked button
-        btn.classList.remove('border-transparent');
-        btn.classList.add('text-gray-900', 'border-gray-900', 'active-cat');
-
-        // 3. Filter Posts
+        // Filter posts
         const filter = (btn as HTMLElement).dataset.category;
         
         posts.forEach(post => {
@@ -165,3 +158,14 @@ const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPos
     });
   });
 </script>
+
+<style>
+  .bl-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .bl-title { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; color: #134e4a; max-width: 18em; text-wrap: balance; }
+  .bl-sub { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; color: #134e4a; }
+  .bl-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .category-btn { min-height: 44px; padding: 0 18px; border: 1px solid #b5d9d2; border-radius: 999px; background: #fff; color: #134e4a; font-weight: 600; font-size: .9375rem; transition: background-color .2s; }
+  .category-btn:hover { background: #e3f4f1; }
+  .category-btn[aria-pressed="true"] { background: #2c7a7b; border-color: #2c7a7b; color: #fff; }
+  .category-btn:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
