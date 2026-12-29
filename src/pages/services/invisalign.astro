@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import PatientCards from '../../components/PatientCards.astro';
-import drK from '../../assets/images/about/dr-suman.jpg';
+import drGantayat from '../../assets/images/about/dr-sangeeta-action-1.jpg';
 
 const breadcrumbItems = [
   { label: 'Home', href: '/' },
@@ -90,9 +90,10 @@ const invisalignSchema = {
 
   <PatientCards
     title="What would you like to know?"
-    photo={drK}
-    photoAlt="Dr. Suman Kondragunta at Revital Dental"
-    photoPosition="50% 0%"
+    photo={drGantayat}
+    photoAlt="Dr. Sangeeta Gantayat beside a wall that reads: A smile is the prettiest thing you can wear."
+    photoPosition="50% 50%"
+    photoPositionWide="50% 64%"
     cards={[
       { icon: 'smile', heading: 'Can I see what my smile could look like?', copy: 'We start with a 3D scan and talk through what clear aligners could change.' },
       { icon: 'clock', heading: 'Will aligners fit my routine?', copy: "See what it's like to wear aligners day to day, from meals to progress checks.", link: { text: 'See How It Works', href: '#how-it-works' } },
@@ -115,7 +116,7 @@ const invisalignSchema = {
 
       <FirstVisit items={[
         'A 3D scan of your teeth, with no messy molds',
-        'Dr. K maps out your treatment plan',
+        'Your dentist maps out your treatment plan',
         'We go over the cost before you start',
       ]} />
 
@@ -167,7 +168,7 @@ const invisalignSchema = {
             <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white rounded-lg border border-gray-100 shadow-sm">
               <h3 class="text-lg font-bold text-gray-800 mb-2">3D Scan & Consultation</h3>
               <p class="text-gray-600 text-sm">
-                We use advanced digital scanners (no messy goop!) to create a precise 3D model of your teeth. Dr. K maps out your exact treatment plan.
+                We use advanced digital scanners (no messy goop!) to create a precise 3D model of your teeth. Your dentist maps out your exact treatment plan.
               </p>
             </div>
           </div>

@@ -14,10 +14,12 @@ interface Props {
   photo: ImageMetadata;
   photoAlt: string;
   photoPosition?: string;
+  /** Crop for wide screens, when it needs to differ. */
+  photoPositionWide?: string;
   /** Emergency page: the solid button calls the office instead of booking. */
   urgent?: boolean;
 }
-const { title, cards, photo, photoAlt, photoPosition = '50% 20%', urgent = false } = Astro.props;
+const { title, cards, photo, photoAlt, photoPosition = '50% 20%', photoPositionWide = photoPosition, urgent = false } = Astro.props;
 const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
 
 const icons: Record<Icon, string> = {
@@ -42,7 +44,7 @@ const icons: Record<Icon, string> = {
       {cards.map((card, i) => (
         <article class:list={['pc-card', i === 0 && 'pc-main']}>
           {i === 0 && (
-            <Image src={photo} alt={photoAlt} widths={[400, 700, 1000]} sizes="(min-width: 900px) 40vw, 100vw" class="pc-photo" style={`object-position:${photoPosition}`} />
+            <Image src={photo} alt={photoAlt} widths={[400, 700, 1000]} sizes="(min-width: 900px) 40vw, 100vw" class="pc-photo" style={`--pos:${photoPosition};--pos-wide:${photoPositionWide}`} />
           )}
           <div class="pc-body">
             <h3>
@@ -69,7 +71,7 @@ const icons: Record<Icon, string> = {
   .pc h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); margin: 0 0 24px; text-wrap: balance; }
   .pc-grid { display: grid; gap: 16px; }
   .pc-card { background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-  .pc .pc-photo { display: block; width: 100%; height: 240px; object-fit: cover; }
+  .pc .pc-photo { display: block; width: 100%; height: 240px; object-fit: cover; object-position: var(--pos); }
   .pc-body { padding: 24px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
   .pc h3 { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.27; color: var(--deep); }
   .pc h3 svg { flex: none; color: var(--teal); }
@@ -88,13 +90,13 @@ const icons: Record<Icon, string> = {
     .pc { padding: 72px 0; }
     .pc-grid { grid-template-columns: 1.35fr 1fr; gap: 20px; }
     .pc-main { grid-row: span 2; }
-    .pc .pc-photo { height: 340px; }
+    .pc .pc-photo { height: 380px; object-position: var(--pos-wide); }
     .pc-main .pc-body { padding: 28px 32px; flex: none; }
     .pc-main h3 { font-size: 1.75rem; }
     .pc-card:not(.pc-main) .pc-body { justify-content: center; padding: 28px 32px; }
     .pc .pc-card:not(.pc-main) .pc-link { margin-top: 0; }
     .pc-urgent .pc-main { grid-row: auto; }
-    .pc-urgent .pc-photo { height: 260px; }
+    .pc-urgent .pc-photo { height: 300px; }
     .pc-urgent .pc-solid { width: auto; padding: 0 40px; }
   }
   @media (prefers-reduced-motion: reduce) { .pc * { transition: none !important; } }
