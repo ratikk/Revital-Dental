@@ -1,0 +1,59 @@
+---
+// "Take a look around": real office photos for first-time patients.
+// Hidden until utils/officePhotos.ts has at least one photo.
+import { Image } from 'astro:assets';
+import { clinicInfo } from '../utils/clinicInfo';
+import { officePhotos } from '../utils/officePhotos';
+---
+
+{officePhotos.length > 0 && (
+  <section class="ot" aria-labelledby="ot-title">
+    <div class="ot-wrap">
+      <h2 id="ot-title">Take a look around</h2>
+      <div class="ot-grid" data-count={officePhotos.length}>
+        {officePhotos.map((spot) => (
+          <figure>
+            <Image src={spot.photo!} alt={spot.alt} widths={[400, 700, 1200]} sizes={officePhotos.length === 1 ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} style={`object-position:${spot.position ?? 'center'}`} />
+            <figcaption>
+              <h3>{spot.heading}</h3>
+              <p>{spot.copy}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="ot-links">
+        <a class="ot-solid" href={clinicInfo.booking.url} target="_blank" rel="noopener noreferrer">Book Your First Visit</a>
+        <a class="ot-line" href={clinicInfo.mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  .ot { --deep: #134e4a; --teal: #2c7a7b; background: #fff; padding: 56px 0 0; }
+  .ot-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .ot h2 { margin: 0 0 24px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); }
+  .ot-grid { display: grid; gap: 16px; }
+  .ot figure { margin: 0; background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; overflow: hidden; }
+  .ot figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .ot figcaption { padding: 20px 24px 24px; }
+  .ot h3 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--deep); text-wrap: balance; }
+  .ot figcaption p { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .ot-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .ot-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1px solid var(--teal); border-radius: 12px; font-weight: 600; transition: background-color .2s; }
+  .ot .ot-solid { background: var(--teal); color: #fff; }
+  .ot .ot-solid:hover { background: var(--deep); }
+  .ot .ot-line { color: #1f5f60; }
+  .ot .ot-line:hover { background: #e3f4f1; }
+  .ot-links a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (max-width: 599px) { .ot-links a { width: 100%; } }
+  @media (min-width: 900px) {
+    .ot { padding-top: 72px; }
+    .ot-grid { gap: 20px; }
+    .ot-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+    .ot-grid[data-count="2"] { grid-template-columns: 1fr 1fr; }
+    .ot-grid[data-count="1"] figure { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; }
+    .ot-grid[data-count="1"] figcaption { padding: 32px 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ot-links a { transition: none; } }
+</style>
