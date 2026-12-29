@@ -256,7 +256,7 @@ const dentistSchema = {
           if (href.indexOf('tel:') === 0) {
             gtag('event', 'phone_click', { cta_zone: zone });
             if (zone === 'sticky') gtag('event', 'sticky_bar_click', { action: 'call' });
-          } else if (href.indexOf('book.modento.io') !== -1) {
+          } else if (href.indexOf('book.useordo.ai') !== -1) {
             gtag('event', 'appointment_click', { cta_zone: zone });
             if (zone === 'sticky') gtag('event', 'sticky_bar_click', { action: 'book' });
           } else if (href.indexOf('google.com/maps') !== -1) {

@@ -34,7 +34,7 @@ export const clinicInfo = {
     yelp: "https://www.yelp.com/biz/revital-dental-temple"
   },
   booking: {
-    url: "https://book.modento.io/revital-dental/patient-details"
+    url: "https://book.useordo.ai/revital-dental"
   }
 };
 

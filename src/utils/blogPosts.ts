@@ -165,7 +165,7 @@ export const blogPosts: BlogPost[] = [
 <h2>Emergency Dental Care in Temple, TX</h2>
 <p>Ignoring dental pain can allow a manageable problem to become more complicated. If you have severe tooth pain, swelling, a broken tooth, or another urgent dental concern, contact Revital Dental for guidance.</p>
 <p>Our office is located at <strong>4311 S 31st Street, Suite 145, Temple, TX 76502</strong>, serving patients from Temple, Belton, Troy, and surrounding Central Texas communities.</p>
-<p><strong>Call Revital Dental at <a href="tel:+12542275777">(254) 227-5777</a></strong> or <a href="https://book.modento.io/revital-dental/patient-details" target="_blank" rel="noopener noreferrer">request an appointment online</a>. Appointment availability varies, so calling is recommended when you are experiencing an urgent dental problem. Regular <a href="/services/dental-checkup">checkups</a> remain the best way to catch cracks, decay, and failing fillings before they become emergencies.</p>
+<p><strong>Call Revital Dental at <a href="tel:+12542275777">(254) 227-5777</a></strong> or <a href="https://book.useordo.ai/revital-dental" target="_blank" rel="noopener noreferrer">request an appointment online</a>. Appointment availability varies, so calling is recommended when you are experiencing an urgent dental problem. Regular <a href="/services/dental-checkup">checkups</a> remain the best way to catch cracks, decay, and failing fillings before they become emergencies.</p>
 <p><em>This article provides general educational information and is not a substitute for diagnosis or treatment by a licensed healthcare professional. Call 911 for difficulty breathing or swallowing, uncontrolled bleeding, major facial trauma, or any life-threatening emergency.</em></p>`
   },
   {
@@ -211,7 +211,7 @@ export const blogPosts: BlogPost[] = [
 <p><strong>Fluoride:</strong> we will ask about your child's primary drinking-water source (municipal, well, or bottled) and evaluate whether additional fluoride may be appropriate.</p>
 <h2>After the first visit</h2>
 <p>Most children then come every six months, just like adults. Those routine <a href="/services/dental-checkup">checkups</a> let us catch small problems while they are still small and painless, apply sealants to the grooves of the molars when they arrive, and keep the dentist a normal, unremarkable part of life.</p>
-<p>We are a family practice in Temple and see patients of every age, so parents and kids can often be scheduled back-to-back. Call <a href="tel:+12542275777">(254) 227-5777</a> or <a href="https://book.modento.io/revital-dental/patient-details" target="_blank" rel="noopener noreferrer">book online</a> to set up your child's first visit.</p>`
+<p>We are a family practice in Temple and see patients of every age, so parents and kids can often be scheduled back-to-back. Call <a href="tel:+12542275777">(254) 227-5777</a> or <a href="https://book.useordo.ai/revital-dental" target="_blank" rel="noopener noreferrer">book online</a> to set up your child's first visit.</p>`
   },
   {
     id: 'understanding-dental-insurance-benefits',
@@ -298,7 +298,7 @@ export const blogPosts: BlogPost[] = [
 <li><strong>Your overall health</strong> and healing capacity</li>
 <li><strong>Timeline and budget</strong>, including <a href="/financing">financing</a> and what your insurance contributes to each option</li>
 </ul>
-<p>You will leave with a written comparison and a clear price for each path, and you can take as long as you need to decide. If you would like to read more first, our <a href="/patient-education/dental-implants-guide">dental implants guide</a> goes deeper on the implant process. When you are ready, call <a href="tel:+12542275777">(254) 227-5777</a> or <a href="https://book.modento.io/revital-dental/patient-details" target="_blank" rel="noopener noreferrer">book a consultation online</a>.</p>`
+<p>You will leave with a written comparison and a clear price for each path, and you can take as long as you need to decide. If you would like to read more first, our <a href="/patient-education/dental-implants-guide">dental implants guide</a> goes deeper on the implant process. When you are ready, call <a href="tel:+12542275777">(254) 227-5777</a> or <a href="https://book.useordo.ai/revital-dental" target="_blank" rel="noopener noreferrer">book a consultation online</a>.</p>`
   },
   {
     id: 'why-do-my-gums-bleed-when-i-brush',
@@ -339,7 +339,7 @@ export const blogPosts: BlogPost[] = [
 <li>Keep going even if it bleeds for the first several days.</li>
 <li>If the bleeding has not clearly improved after two weeks, or if you have any of the periodontitis signs above, book an exam.</li>
 </ol>
-<p>A professional <a href="/services/teeth-cleaning">cleaning</a> removes the tartar you cannot reach at home and gives us a chance to measure your gums and catch problems early. If it has been more than six months, or if your gums have been bleeding for a while, call <a href="tel:+12542275777">(254) 227-5777</a> or <a href="https://book.modento.io/revital-dental/patient-details" target="_blank" rel="noopener noreferrer">book online</a>. Bleeding gums are one of the most fixable things we see, and the sooner we look, the simpler the fix.</p>`
+<p>A professional <a href="/services/teeth-cleaning">cleaning</a> removes the tartar you cannot reach at home and gives us a chance to measure your gums and catch problems early. If it has been more than six months, or if your gums have been bleeding for a while, call <a href="tel:+12542275777">(254) 227-5777</a> or <a href="https://book.useordo.ai/revital-dental" target="_blank" rel="noopener noreferrer">book online</a>. Bleeding gums are one of the most fixable things we see, and the sooner we look, the simpler the fix.</p>`
   },
   // ------------------------------------------------------------------
   // Recovered from the live site (newest first)
