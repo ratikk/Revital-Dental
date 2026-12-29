@@ -9,7 +9,7 @@
 
 import {
   auditPage, findMarkdownArtifacts, imagesMissingAlt, invalidJsonLd,
-  visibleText, expectedCanonical, decodeHtmlEntities, LIMITS, SITE, redirectTarget } from './seo-audit.mjs';
+  visibleText, expectedCanonical, decodeHtmlEntities, LIMITS, SITE, redirectTarget, internalLinks, pathExists } from './seo-audit.mjs';
 
 let pass = 0, fail = 0;
 const check = (label, cond) => { if (cond) { pass++; } else { fail++; console.log(`  FAIL  ${label}`); } };
@@ -186,6 +186,21 @@ console.log('redirect pages');
   check('external redirect -> not exempt', redirectTarget('<meta http-equiv="refresh" content="0;url=https://example.com/">') === null);
   check('protocol-relative redirect -> not exempt', redirectTarget('<meta http-equiv="refresh" content="0;url=//example.com/">') === null);
   check('delayed refresh -> not exempt', redirectTarget('<meta http-equiv="refresh" content="5;url=/blog/new/">') === null);
+}
+
+console.log('broken internal links');
+{
+  const built = new Set(['/index.html', '/services/index.html', '/404.html', '/images/a b.png']);
+  const ok = (p) => pathExists(p, (f) => built.has(f));
+  check('the shipped defect: /book-appointment -> missing', !ok('/book-appointment'));
+  check('page without trailing slash -> found', ok('/services'));
+  check('page with trailing slash -> found', ok('/services/'));
+  check('homepage -> found', ok('/'));
+  check('.html route -> found', ok('/404'));
+  check('encoded file name -> found', ok('/images/a%20b.png'));
+  check('missing image -> missing', !ok('/images/nope.png'));
+  const links = internalLinks(`<a class="x" href="/a?b=1#c">1</a><a href='${SITE}/d'>2</a><img src="/e.png"><a href="https://x.com/y">3</a><a href="//cdn.com/z">4</a><a href="tel:+1">5</a><a href="#top">6</a><!-- <a href="/commented">7</a> --><script>var s='<a href="/injs">'</script>`);
+  check('collects only internal paths', links.sort().join() === '/a,/d,/e.png');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

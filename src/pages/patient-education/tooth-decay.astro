@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { clinicInfo } from '../../utils/clinicInfo';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -173,7 +174,7 @@ const breadcrumbItems = [
           <div>
             <h3 class="text-xl font-bold text-gray-800 mb-3">Advanced Treatment</h3>
             <ul class="list-disc list-inside text-gray-600 space-y-2">
-              <li>Fillings for small to moderate cavities</li>
+              <li><a href="/services/dental-fillings" class="text-primary-600 underline">Fillings</a> for small to moderate cavities</li>
               <li>Crowns for extensive decay</li>
               <li>Root canal therapy for infected pulp</li>
               <li>Extraction for severely damaged teeth</li>
@@ -192,7 +193,9 @@ const breadcrumbItems = [
           </p>
           <div class="flex flex-wrap justify-center gap-4">
             <a 
-              href="/book-appointment" 
+              href={clinicInfo.booking.url}
+              target="_blank"
+              rel="noopener noreferrer" 
               class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-medium rounded-md hover:bg-primary-700 transition-colors duration-200"
             >
               Book Appointment

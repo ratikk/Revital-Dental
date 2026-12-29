@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { clinicInfo } from '../../utils/clinicInfo';
 import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -216,7 +217,9 @@ const breadcrumbItems = [
           </p>
           <div class="flex flex-wrap justify-center gap-4">
             <a 
-              href="/book-appointment" 
+              href={clinicInfo.booking.url}
+              target="_blank"
+              rel="noopener noreferrer" 
               class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-medium rounded-md hover:bg-primary-700 transition-colors duration-200"
             >
               Book Appointment

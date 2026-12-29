@@ -146,6 +146,33 @@ export function redirectTarget(html) {
   return c ? c[1] : null;
 }
 
+/**
+ * Internal paths a page links to or loads (href/src), without query or fragment.
+ * Added after six guides shipped a "Book Appointment" button to a page that did
+ * not exist.
+ */
+export function internalLinks(html) {
+  const clean = stripComments(html).replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1');
+  const out = new Set();
+  for (const tag of clean.match(/<(?:a|img|link|script|source|iframe)\b[^>]*>/gi) || []) {
+    const m = tag.match(/\s(?:href|src)=(?:"([^"]*)"|'([^']*)')/i);
+    let u = m ? decodeHtmlEntities(m[1] ?? m[2]) : null;
+    if (!u) continue;
+    if (u.startsWith(SITE + '/')) u = u.slice(SITE.length);
+    if (!u.startsWith('/') || u.startsWith('//')) continue;
+    out.add(u.split(/[?#]/)[0]);
+  }
+  return [...out];
+}
+
+/** True when an internal path is served by a file in the build. */
+export function pathExists(path, isFile) {
+  let p;
+  try { p = decodeURIComponent(path); } catch { return false; }
+  const base = p.replace(/\/+$/, '');
+  return (!p.endsWith('/') && isFile(p)) || isFile(`${base}/index.html`) || isFile(`${base}.html`);
+}
+
 function htmlFiles(dir, out = []) {
   for (const e of readdirSync(dir)) {
     const p = join(dir, e);
@@ -242,7 +269,12 @@ function main() {
       if (!canonical || normalizeUrl(canonical) !== expectedCanonical(normalizeUrl(target))) errors.push(`redirect canonical must be its target, got ${canonical}`);
       return { route, title: null, desc: null, errors, warnings: [] };
     }
-    return auditPage(html, route);
+    const result = auditPage(html, route);
+    const isFile = (p) => { const f = join(DIST, p); return existsSync(f) && statSync(f).isFile(); };
+    for (const l of internalLinks(html)) {
+      if (!pathExists(l, isFile)) result.errors.push(`broken internal link: ${l}`);
+    }
+    return result;
   });
 
   // cross-page uniqueness
