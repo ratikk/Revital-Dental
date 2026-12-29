@@ -1,0 +1,60 @@
+---
+// "How an implant fills a gap": a drawn before and after. This is an
+// illustration, not a patient case; real cases go in utils/smileStories.ts.
+
+// Upper teeth, left to right: x, width, height. The third one is the gap.
+const teeth = [[40, 46, 78], [90, 52, 92], [146, 56, 100], [206, 64, 112], [274, 64, 112], [342, 56, 100], [402, 52, 92], [458, 46, 78]];
+const shape = ([x, w, h]: number[]) => `M${x} 128q${w / 2} -26 ${w} 0l-3 ${h - 14}q-2 14 -14 14h-${w - 34}q-12 0 -14 -14z`;
+const views = [
+  { label: 'Before: one missing tooth', alt: 'Drawing of a smile with one upper tooth missing.', filled: false },
+  { label: 'After: implant and crown', alt: 'Drawing of the same smile with a crown filling the gap.', filled: true },
+];
+---
+
+<section class="im" id="how-an-implant-works" aria-labelledby="im-title">
+  <div class="im-card">
+    <div class="im-views">
+      {views.map((view) => (
+        <figure>
+          <svg viewBox="0 0 544 390" role="img" aria-label={view.alt}>
+            <path d="M14 190C70 70 180 60 272 84 364 60 474 70 530 190 470 330 380 350 272 350S74 330 14 190z" fill="#cf8f86" />
+            <path d="M34 178C90 96 190 92 272 104 354 92 454 96 510 178 450 290 370 306 272 306S94 290 34 178z" fill="#5b3a3a" />
+            <path d="M34 150C100 92 190 90 272 102 354 90 444 92 510 150z" fill="#e3a79f" />
+            {teeth.map((tooth, i) => (i !== 2 || view.filled) && (
+              <path d={shape(tooth)} fill="#fff" stroke={i === 2 ? '#2c7a7b' : '#c9d6d4'} stroke-width={i === 2 ? 5 : 2} />
+            ))}
+          </svg>
+          <figcaption>{view.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="im-body">
+      <h2 id="im-title">How an implant fills a gap</h2>
+      <p>An implant is placed in your jaw, where the root of the tooth used to be. After it heals, a crown made to match your other teeth goes on top.</p>
+      <a href="#implant-process">See the steps</a>
+      <p class="im-note">Illustration only, not a patient's result.</p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .im { --deep: #134e4a; --teal: #2c7a7b; background: #fff; padding: 56px 16px 0; }
+  .im-card { max-width: 1248px; margin: 0 auto; background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; overflow: hidden; }
+  .im-views { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .im figure { margin: 0; display: flex; flex-direction: column; background: #d9e6e3; }
+  .im figure svg { display: block; width: 100%; height: auto; margin: auto 0; }
+  .im figcaption { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 12px; background: #e3f4f1; font-weight: 600; line-height: 1.4; color: var(--deep); text-align: center; }
+  .im-body { padding: 24px; }
+  .im h2 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.27; color: var(--deep); text-wrap: balance; }
+  .im-body p { margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .im-body a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: #1f5f60; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .im-body a:hover { color: var(--deep); text-decoration-thickness: 2px; }
+  .im-body a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .im-body .im-note { margin-top: 8px; font-size: 1rem; color: #4b5563; }
+  @media (min-width: 900px) { .im { padding-top: 72px; } }
+  @media (min-width: 1100px) {
+    .im-card { display: grid; grid-template-columns: 1.5fr 1fr; }
+    .im-body { padding: 36px 40px; align-self: center; }
+    .im h2 { font-size: 1.75rem; }
+  }
+</style>
