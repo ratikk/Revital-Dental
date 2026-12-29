@@ -105,7 +105,7 @@ export const blogPosts: BlogPost[] = [
 <li>You would find it hard to wear trays for 20 to 22 hours a day</li>
 <li>You would rather not keep track of something removable</li>
 </ul>
-<p>If only a small change is needed, <a href="/blog/invisalign-express">Invisalign Express</a> may be an option. If braces are the better choice, we will tell you and explain your next step.</p>
+<p>If only a small change is needed, <a href="/blog/invisalign-express">Invisalign Express</a> may be an option. We offer Invisalign at our office, but not metal or ceramic braces. If braces are the better choice for you, we will tell you and explain your next step.</p>
 <h2>Plan for Retainers Either Way</h2>
 <p>Teeth can drift back after treatment, whichever option you choose. A retainer helps hold them in place. Ask how often you will need to wear it, and whether the first set and any replacements are included in your price.</p>`
   },
@@ -485,7 +485,6 @@ export const blogPosts: BlogPost[] = [
 <ol>
 <li><strong>Insurance:</strong> We accept most PPO plans (Delta, Cigna, MetLife, etc.) which usually cover 100% of preventive care.</li>
 <li><strong><a href="/financing">Payment Plans</a>:</strong> We partner with CareCredit and Cherry to let you pay for treatment in small monthly installments.</li>
-<li><strong>Membership Options:</strong> Ask about our in-house options for uninsured patients.</li>
 </ol>`
   },
   {
@@ -540,8 +539,8 @@ export const blogPosts: BlogPost[] = [
 <h2>Payment Options at Revital Dental</h2>
 <p>We believe no one should live in pain due to finances. We offer:</p>
 <ul>
-<li><strong>CareCredit:</strong> 0% interest financing options.</li>
 <li><strong>Cherry Payment Plans:</strong> Flexible monthly payments.</li>
+<li><strong>CareCredit:</strong> A healthcare credit card. Rates and terms vary, so check them before you apply.</li>
 </ul>
 <p><strong>In pain? Don't wait.</strong> <a href="/contact">Call our Temple office today</a> for an emergency exam.</p>`
   },
