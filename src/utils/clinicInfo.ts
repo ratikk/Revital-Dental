@@ -2,6 +2,9 @@ export const clinicInfo = {
   name: "Revital Dental",
   phone: "(254) 227-5777",
   displayPhone: "(254) 227-5777",
+  // Text messages only (supplied by the office, 2026-12-29). Calls go to `phone`.
+  textNumber: "(844) 943-2409",
+  textLink: "sms:+18449432409",
   address: {
     line1: "4311 S 31st St Ste 145",
     city: "Temple",
