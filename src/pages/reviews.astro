@@ -3,10 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import GoogleReviews from '../components/GoogleReviews';
 import { clinicInfo } from '../utils/clinicInfo';
 
-// The live-reviews widget needs the reviews API. When the endpoint is not
-// configured at build time, render a static Google-profile link instead of
-// shipping a loading spinner that can never resolve.
-const REVIEWS_ENDPOINT = import.meta.env.PUBLIC_GOOGLE_REVIEWS_ENDPOINT;
+// Live Google reviews come from the fetchGoogleReviews Lambda (Revital's own
+// Google listing). The address is public: every visitor's browser calls it.
+// The GitHub variable, when set, overrides the default. Resolved here and passed
+// as a prop because import.meta.env proved unreliable inside the React island.
+const REVIEWS_ENDPOINT = import.meta.env.PUBLIC_GOOGLE_REVIEWS_ENDPOINT
+  || 'https://nurdr3myr5iqtpqz4zefo5o64u0orgwr.lambda-url.us-east-1.on.aws/';
 
 const pageTitle = "Patient Reviews";
 const pageDescription = `See what our patients are saying about their experience at ${clinicInfo.name}. Read real Google reviews and testimonials from our dental patients in Temple, TX.`;
@@ -61,7 +63,7 @@ const pageDescription = `See what our patients are saying about their experience
       <!-- Google Reviews Component -->
       <section class="mb-16" data-aos="fade-up">
         {REVIEWS_ENDPOINT ? (
-          <GoogleReviews client:load />
+          <GoogleReviews client:load apiUrl={REVIEWS_ENDPOINT} mapLink={clinicInfo.mapLink} />
         ) : (
           <div class="text-center p-8 bg-gray-50 rounded-lg border border-gray-100 max-w-2xl mx-auto">
             <p class="text-gray-600 mb-4">
@@ -89,10 +91,8 @@ const pageDescription = `See what our patients are saying about their experience
             Had a great experience at {clinicInfo.name}? We'd love to hear about it! Your feedback helps us continue providing exceptional care to all our patients.
           </p>
           
-          <!-- Note: clinicInfo.social.google might need to be set in your config, 
-               otherwise fallback to the generic search link or map link -->
           <a
-            href={clinicInfo.mapLink} 
+            href={clinicInfo.reviewLink} 
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center px-6 py-3 bg-white text-gray-800 font-bold border border-gray-200 rounded-md hover:bg-gray-50 hover:text-primary-600 transition-colors duration-200 shadow-sm"

@@ -1,8 +1,7 @@
 import { GALLERY_IMAGES } from './images';
 
 /**
- * The four genuine before/after cases shown on /smile-gallery and
- * /patient-education/before-after. Single source of truth — supplied photos
+ * The four genuine before/after cases shown on /smile-gallery. Single source of truth — supplied photos
  * only, no durations/materials/diagnoses, alt text approved as written.
  * Written patient marketing authorization must be on file for every
  * identifiable image before production release.

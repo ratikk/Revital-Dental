@@ -41,8 +41,6 @@ const blogPostingSchema = {
   "mainEntityOfPage": `https://revitaldentaltempletx.com/blog/${post.id}/`,
 };
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://revitaldentaltempletx.com').toString();
-
 
 // Handle Image Logic
 const isAstroImage = post.image && typeof post.image === 'object' && 'src' in post.image;
@@ -55,19 +53,8 @@ const ogImage = isAstroImage
 <Layout
   title={pageTitle}
   description={pageDescription}
-  canonicalURL={canonicalURL}
-  og={{
-    title: pageTitle,
-    description: pageDescription,
-    image: ogImage,
-    type: "article",
-    publishedTime: new Date(post.date).toISOString(),
-    authors: [post.author],
-    section: post.category,
-    tags: post.tags,
-    url: canonicalURL,
-    site_name: "Revital Dental"
-  }}
+  image={ogImage}
+  type="article"
 >
   <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
   {/* 1. GENERIC SMALL HEADER (Not the huge blog image) */}

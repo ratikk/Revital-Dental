@@ -1,0 +1,22 @@
+---
+// Permanent redirect. The original one-line post was replaced by the full
+// article in December 2026. The site is static (S3), so this is an instant
+// meta refresh, which search engines treat as a permanent redirect.
+// Deliberately NOT noindex: that could stop the old URL passing its signals on.
+// Excluded from the sitemap in astro.config.mjs.
+const target = '/blog/invisalign-vs-braces-for-adults/';
+const canonical = new URL(target, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Invisalign vs. Braces has moved | Revital Dental</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <p>This article has moved. <a href={target}>Read Invisalign vs. Braces for Adults</a>.</p>
+  </body>
+</html>

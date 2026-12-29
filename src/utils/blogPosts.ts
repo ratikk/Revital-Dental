@@ -6,9 +6,9 @@
 // dates and authors are as displayed on each live article.
 //
 // Editorial flags carried over from the recovery (content preserved as-live):
-//   - 'brighten-smile-holidays', 'root-of-bad-breath' and
-//     'understanding-sleep-apnea' are one-to-three-paragraph stubs on the live
-//     site; they are reproduced as-is and are candidates for expansion.
+//   - Seven stub posts were rewritten in full on 2026-12-28 and credited to
+//     the team until a clinician reviews them (then set `reviewedBy`). The
+//     eighth, 'invisalign-vs-braces', now redirects to the full article.
 //   - 'how-to-choose-good-dentist-temple' originally linked to /reviews as a
 //     "5-star reputation" — softened here to a neutral link because no reviews
 //     are displayed on that page yet. Revisit when the reviews page is rebuilt.
@@ -59,6 +59,56 @@ export const blogPosts: BlogPost[] = [
   // Four of these are `draft: true` — publish one every 1-2 weeks with the
   // REAL date, not together (see BlogPost.draft).
   // ------------------------------------------------------------------
+  {
+    id: 'invisalign-vs-braces-for-adults',
+    title: 'Invisalign vs. Braces for Adults: Cost, Timeline, and Daily Life',
+    seoTitle: 'Invisalign vs. Braces for Adults | Revital Dental Temple',
+    seoDescription: 'Invisalign or braces? Compare wear time, food rules, visibility, treatment length, and average costs for adults, from Revital Dental in Temple, TX.',
+    excerpt: 'Will people notice? What can you eat? How long will it take, and what will it cost? Here is how Invisalign and braces compare in everyday adult life.',
+    date: '2026-12-28',
+    author: 'Revital Dental Team',
+    category: 'Invisalign',
+    image: dental2,
+    tags: ['Invisalign', 'Braces', 'Orthodontics', 'Temple TX'],
+    content: `<p>Many adults think about straightening their teeth for years before they ask about it. The questions are usually practical. Will people notice? What can I eat? How long will it take, and what will it cost?</p>
+<p><a href="/services/invisalign">Invisalign</a> and braces can both straighten teeth. The better choice depends on how your teeth need to move and which routine you can stick with. Here is how they compare in everyday life.</p>
+<h2>Wear Time: Removable or Always On</h2>
+<p>Invisalign aligners are clear trays that you take out yourself. They only work while you are wearing them, so plan on 20 to 22 hours a day. That means they come out for meals, brushing and flossing, then go straight back in.</p>
+<p>Braces stay on your teeth until treatment ends. There is nothing to remember or misplace, which some busy adults see as an advantage. If you know you would forget your trays, say so at your consultation.</p>
+<h2>Eating, Drinking, and Brushing</h2>
+<p>With Invisalign, you remove the trays and eat what you like. The trade-off is that you need to clean your teeth before the trays go back in. Water is the only drink to have while wearing them, so an all-morning coffee may need to become a quick one.</p>
+<p>With braces, hard, sticky, crunchy, and chewy foods are off the menu because they can damage the brackets and wires. Brushing and flossing also take more care.</p>
+<h2>Will People Notice?</h2>
+<p>Clear trays are hard to spot, although some patients need small tooth-colored bumps, called attachments, to help their teeth move. Metal braces are easier to see. Ceramic braces use tooth-colored brackets that blend in better.</p>
+<h2>How Long Does Treatment Take?</h2>
+<p>Invisalign treatment averages about 12 to 18 months, and some minor cases take as little as six. Braces often take one to three years. These ranges can include very different cases, so they do not mean Invisalign is always faster. For some patients, braces take less time.</p>
+<p>Your own timeline depends on:</p>
+<ul>
+<li>How far your teeth need to move</li>
+<li>Whether your bite needs correcting too</li>
+<li>How closely you follow your wear schedule</li>
+<li>The health of your teeth and gums before you start</li>
+</ul>
+<p>You will also need regular visits. Invisalign checks at our office are usually every six to eight weeks. Braces are often adjusted every four to six weeks.</p>
+<h2>How Much Do They Cost?</h2>
+<p>National averages from a <a href="https://www.carecredit.com/well-u/health-wellness/how-do-braces-work" target="_blank" rel="noopener noreferrer">CareCredit cost study</a> give you a starting point:</p>
+<ul>
+<li><strong>Clear aligners:</strong> $5,108</li>
+<li><strong>Ceramic braces:</strong> $5,834</li>
+<li><strong>Metal braces:</strong> $6,343</li>
+</ul>
+<p>These are not our prices, and your cost may be higher or lower. Many dental plans pay for part of orthodontic treatment, but some limit coverage for adults. We offer a complimentary benefits check, and <a href="/financing">CareCredit and Cherry</a> can spread the cost into monthly payments.</p>
+<h2>When Braces May Be the Better Fit</h2>
+<p>Invisalign works well for many adults, but not for everyone. Braces may suit you better if:</p>
+<ul>
+<li>Your bite or tooth movement is more complex</li>
+<li>You would find it hard to wear trays for 20 to 22 hours a day</li>
+<li>You would rather not keep track of something removable</li>
+</ul>
+<p>If only a small change is needed, <a href="/blog/invisalign-express">Invisalign Express</a> may be an option. If braces are the better choice, we will tell you and explain your next step.</p>
+<h2>Plan for Retainers Either Way</h2>
+<p>Teeth can drift back after treatment, whichever option you choose. A retainer helps hold them in place. Ask how often you will need to wear it, and whether the first set and any replacements are included in your price.</p>`
+  },
   {
     id: 'signs-you-need-emergency-dentist-temple-tx',
     title: '7 Signs You Need an Emergency Dentist in Temple, TX',
@@ -381,11 +431,11 @@ export const blogPosts: BlogPost[] = [
 <h3>4. Repeat</h3>
 <p>Repeat this for the adjacent tooth, then move to the next space using a clean section of floss. Don't forget the back side of your very last molars!</p>
 <h2>Why Do My Gums Bleed?</h2>
-<p>If you aren't used to flossing, your gums may bleed at first. This is usually a sign of <strong>gingivitis</strong> (early gum disease), not an injury from the floss.</p>
+<p>If you aren't used to flossing, your gums may bleed at first. This is usually a sign of <strong>gingivitis</strong> (early <a href="/patient-education/gum-disease">gum disease</a>), not an injury from the floss.</p>
 <blockquote><p><strong>Dr. Gantayat's Advice:</strong> "Don't stop if you see blood! It means you need to floss <em>more</em>, not less. With daily flossing, the bleeding should stop within a week as your gums become healthy and strong."</p></blockquote>
 <h2>Alternatives to String Floss</h2>
-<p>If you struggle with manual dexterity or have braces, implants, or bridges, a <strong>Water Flosser</strong> is an excellent alternative. It uses a pressurized stream of water to flush out debris and bacteria.</p>
-<p>Bottom line: Brushing twice a day and flossing once daily (before bed) is the formula for a healthy smile that lasts a lifetime.</p>`
+<p>If you struggle with manual dexterity or have braces, implants, or bridges, a <strong>Water Flosser </strong> is an excellent alternative. It uses a pressurized stream of water to flush out debris and bacteria.</p>
+<p>Bottom line: Brushing twice a day and flossing once daily (before bed) is the formula for a healthy smile that lasts a lifetime. See our <a href="/blog/mastering-toothbrushing-technique">brushing guide</a>, and keep up with your <a href="/services/teeth-cleaning">professional cleanings</a>.</p>`
   },
   {
     id: 'how-to-choose-good-dentist-temple',
@@ -426,15 +476,15 @@ export const blogPosts: BlogPost[] = [
 <p>At Revital Dental in Temple (76502), we believe in total transparency. While every case is unique, here is a general guide to what you can expect if you do not have dental insurance.</p>
 <h2>Average Costs in Temple, TX (2025)</h2>
 <ul>
-<li><strong>Routine Cleaning &amp; Exam:</strong> $100 - $250. This includes X-rays, a comprehensive exam by Dr. Gantayat, and a professional cleaning.</li>
+<li><strong>Routine <a href="/services/teeth-cleaning">Cleaning</a> &amp; <a href="/services/dental-checkup">Exam</a>:</strong> $100 - $250. This includes X-rays, a comprehensive exam by Dr. Gantayat, and a professional cleaning.</li>
 <li><strong>White Fillings:</strong> $150 - $300 per tooth, depending on the size of the cavity.</li>
-<li><strong>Emergency Exam:</strong> $80 - $150. This focuses on a specific problem area to get you out of pain fast.</li>
+<li><strong><a href="/services/emergency-dentistry">Emergency Exam</a>:</strong> $80 - $150. This focuses on a specific problem area to get you out of pain fast.</li>
 </ul>
 <h2>Ways to Save at Revital Dental</h2>
 <p>We know dental care can be an investment. Here is how we make it affordable for our Temple neighbors:</p>
 <ol>
 <li><strong>Insurance:</strong> We accept most PPO plans (Delta, Cigna, MetLife, etc.) which usually cover 100% of preventive care.</li>
-<li><strong>Payment Plans:</strong> We partner with CareCredit and Cherry to let you pay for treatment in small monthly installments.</li>
+<li><strong><a href="/financing">Payment Plans</a>:</strong> We partner with CareCredit and Cherry to let you pay for treatment in small monthly installments.</li>
 <li><strong>Membership Options:</strong> Ask about our in-house options for uninsured patients.</li>
 </ol>`
   },
@@ -450,7 +500,7 @@ export const blogPosts: BlogPost[] = [
     image: dental2,
     tags: ['Emergency', 'Same-Day', 'Temple TX'],
     content: `<p>"Can I just walk in?" We see this question a lot.</p>
-<p>The short answer is: <strong>Please call us first!</strong> While we absolutely prioritize emergencies at Revital Dental, calling ahead ensures we can prep a room for you immediately.</p>
+<p>The short answer is: <strong>Please call us first!</strong> While we absolutely prioritize <a href="/services/emergency-dentistry">dental emergencies</a> at Revital Dental, calling ahead ensures we can prep a room for you immediately.</p>
 <h2>Our Same-Day Policy</h2>
 <p>If you are in Temple or Belton and experiencing:</p>
 <ul>
@@ -460,8 +510,9 @@ export const blogPosts: BlogPost[] = [
 <li>Swelling in the jaw</li>
 </ul>
 <p><strong>Call (254) 227-5777 immediately.</strong> We reserve spots in our daily schedule specifically for these situations. Even if you don't have an appointment, we will do everything possible to squeeze you in for relief.</p>
+<p>Not sure if it can wait? Read our guide to the <a href="/blog/signs-you-need-emergency-dentist-temple-tx">signs you need an emergency dentist</a>.</p>
 <h2>What if it's after hours?</h2>
-<p>Leave us a voicemail. For severe swelling that impacts breathing or trauma to the face, please go to the nearest ER in Temple immediately.</p>`
+<p>Call (254) 227-5777 and follow the instructions on our recorded message. <strong>Don't wait for a call back in an emergency.</strong> If you have swelling that affects breathing or swallowing, bleeding that won't stop, or a serious injury to the face or head, call 911 or go to the nearest emergency room.</p>`
   },
   {
     id: 'root-canal-cost-temple',
@@ -497,59 +548,128 @@ export const blogPosts: BlogPost[] = [
   {
     id: 'understanding-sleep-apnea',
     title: 'Understanding Sleep Apnea: Symptoms, Risks, and Solutions',
-    seoTitle: 'Understanding Sleep Apnea: Symptoms, Risks, and Solutions',
-    seoDescription: 'Snoring keeping you awake? Learn about the symptoms, risks, and effective treatment options for sleep apnea right here in Temple.',
+    seoTitle: 'Sleep Apnea: Symptoms and Treatment | Revital Dental Temple',
+    seoDescription: 'Loud snoring or daytime tiredness? Learn the signs of sleep apnea, why a sleep test matters, and how a custom oral appliance may help.',
     excerpt: 'Snoring keeping you awake? Learn about the symptoms, risks, and effective treatment options for sleep apnea right here in Temple.',
     date: '2025-12-05',
-    author: 'Dr. Gantayat',
+    author: 'Revital Dental Team',
     category: 'General & Family Dentistry',
     image: dental4,
     tags: ['Sleep Apnea', 'Treatment'],
-    content: `<p>Sleep apnea is a common yet serious sleep disorder. In Temple, we see many patients who don't even realize they have it until a partner complains about their snoring.</p>
-<h2>Effective Treatment in Temple</h2>
-<p>Many patients hate their CPAP machines. We offer a safe, effective alternative: the <strong>EMA (Elastic Mandibular Advancement) Device</strong>. It is a custom-made mouthpiece that gently repositions your jaw forward to keep your airway open. It is silent, portable, and requires no electricity.</p>`
+    content: `<p>Snoring is easy to laugh off. But loud snoring with pauses in breathing can be a sign of obstructive sleep apnea, a common condition in which the airway narrows or closes again and again during sleep. Many people don't know they have it until a partner notices.</p>
+<h2>Signs to Watch For</h2>
+<ul>
+<li>Loud, frequent snoring</li>
+<li>Pauses in breathing, gasping, or choking during sleep</li>
+<li>Feeling tired after a full night in bed</li>
+<li>Morning headaches or a dry mouth</li>
+<li>Trouble concentrating during the day</li>
+</ul>
+<p>Not everyone who snores has sleep apnea, and not everyone with sleep apnea snores loudly. Untreated sleep apnea is linked with high blood pressure and heart disease, so it is worth asking about.</p>
+<h2>Diagnosis Starts With a Doctor</h2>
+<p>A dentist can notice warning signs, but sleep apnea is diagnosed by a physician, usually after an overnight sleep test. Some patients can take the test at home. If you have the signs above, talk to your primary care doctor or a sleep specialist first. If you ever feel so sleepy that driving is unsafe, do not drive, and call your doctor promptly.</p>
+<h2>Treatment Options</h2>
+<p>CPAP, a machine that keeps the airway open with gentle air pressure, is a common and very effective treatment. It works well for many people, but some find it hard to wear every night.</p>
+<p>A custom oral appliance is another option. The <a href="https://www.ada.org/en/resources/ada-library/oral-health-topics/sleep-apnea-obstructive" target="_blank" rel="noopener noreferrer">American Dental Association</a> notes that these appliances are commonly recommended for mild to moderate sleep apnea, and for people with severe sleep apnea who cannot tolerate CPAP.</p>
+<h2>How We Can Help</h2>
+<p>Our office offers the <strong>EMA (Elastic Mandibular Advancement) device</strong>. It is a custom-made mouthpiece that holds your lower jaw slightly forward while you sleep, which helps keep the airway open. It is small, quiet, and needs no electricity.</p>
+<p>An oral appliance needs follow-up. We check the fit and watch for jaw soreness or changes in your bite, and your doctor may repeat the sleep test to confirm it is working. Please don't stop using CPAP before talking with your doctor.</p>
+<p>Already diagnosed and struggling with CPAP? Bring your sleep test results to a <a href="/services/dental-checkup">dental checkup</a> and ask whether an oral appliance could suit you.</p>`
   },
   {
     id: 'brighten-smile-holidays',
     title: 'Brighten Your Smile for the Holidays',
-    seoTitle: 'Brighten Your Smile for the Holidays',
-    seoDescription: 'Get ready for holiday photos! Discover our guide to teeth whitening options, including Zoom and custom trays available in Temple.',
-    excerpt: 'Get ready for holiday photos! Discover our guide to teeth whitening options, including Zoom and custom trays available in Temple.',
+    seoTitle: 'Holiday Teeth Whitening in Temple, TX | Revital Dental',
+    seoDescription: 'Want a brighter smile for holiday photos? Compare in-office and take-home teeth whitening, when to start, and who should wait.',
+    excerpt: 'Want a brighter smile for holiday photos? Compare in-office and take-home whitening, when to start, and who should see a dentist first.',
     date: '2025-11-28',
-    author: 'Dr. Gantayat',
+    author: 'Revital Dental Team',
     category: 'Cosmetic Dentistry',
     image: dental1,
     tags: ['Whitening', 'Cosmetic', 'Seasonal'],
-    content: `<p>The holidays are a time for photos and parties. Is your smile ready? Teeth whitening is one of the fastest ways to upgrade your appearance.</p>`
+    content: `<p>The holidays mean photos, parties, and plenty of coffee. If your teeth look duller than you would like, professional whitening is one of the simplest ways to brighten them. A little planning helps you get a better result.</p>
+<h2>In-Office or Take-Home?</h2>
+<p>We offer two kinds of <a href="/services/teeth-whitening">professional whitening</a>:</p>
+<ul>
+<li><strong>In-office whitening</strong> takes about an hour. We protect your gums, apply a professional-strength gel, and you leave with a noticeably whiter smile. It suits people with an event coming up soon.</li>
+<li><strong>Custom take-home trays</strong> are made to fit your teeth. You wear them for about 30 minutes a day and whiten at your own pace. You can also keep the trays for touch-ups.</li>
+</ul>
+<h2>When Should You Start?</h2>
+<p>Don't leave it until the day before. Booking a few weeks ahead gives you time for a checkup, lets any sensitivity settle, and leaves room for take-home trays to work.</p>
+<h2>Who Should Wait?</h2>
+<p>Whitening is not right for everyone. The <a href="https://ebooks.ada.org/1eqknjg/30" target="_blank" rel="noopener noreferrer">American Dental Association</a> advises that cavities and gum disease may need treatment first, and that fillings, crowns, and implants do not change color. If you have dental work on your front teeth, ask us how the shades will match.</p>
+<p>If you are pregnant or breastfeeding, or your teeth are already sensitive, tell us before you book so we can talk through your options.</p>
+<h2>Keeping Your Smile Bright</h2>
+<ul>
+<li>Rinse with water after coffee, tea, or red wine</li>
+<li>Avoid tobacco, which stains teeth quickly</li>
+<li>Brush twice a day and <a href="/blog/how-to-floss-properly">floss once a day</a></li>
+<li>Keep up with your <a href="/services/teeth-cleaning">regular cleanings</a>, which remove surface stains</li>
+</ul>
+<p>Results usually last from six months to two years, depending on your habits. Mild sensitivity is common for a short time after whitening. If it is strong or does not fade, call us.</p>`
   },
   {
     id: 'invisalign-express',
     title: 'Invisalign Express: The Fast Track to a Perfect Smile',
-    seoTitle: 'Invisalign Express: The Fast Track to a Perfect Smile',
-    seoDescription: 'Looking for a quick fix before a wedding or event? Learn about Invisalign Express, an accelerated treatment available in Temple, TX.',
-    excerpt: 'Looking for a quick fix before a wedding or event? Learn about Invisalign Express, an accelerated treatment available in Temple, TX.',
+    seoTitle: 'Invisalign Express in Temple, TX | Revital Dental',
+    seoDescription: 'Only need a small change to your smile? Learn who Invisalign Express suits, how long it takes, and how it differs from full treatment.',
+    excerpt: 'Only need a small change before a wedding or event? Learn who Invisalign Express suits and how it differs from full treatment.',
     date: '2025-11-10',
-    author: 'Dr. Gantayat',
+    author: 'Revital Dental Team',
     category: 'Invisalign',
     image: dental2,
     tags: ['Invisalign', 'Orthodontics', 'Temple TX'],
-    content: `<p>For many adults in Temple, the idea of wearing braces for two years is a dealbreaker. But what if you only need a minor adjustment? Enter <strong>Invisalign Express</strong>.</p>
-<p>This service is ideal for those who have an upcoming event, such as a wedding or graduation. The entire process often takes <strong>less than 6 months</strong> from start to finish.</p>
-<h2>Cost in Temple</h2>
-<p>Because it uses fewer trays, Invisalign Express is <strong>more affordable</strong> than full treatment. We accept most insurance plans and offer financing via Cherry.</p>`
+    content: `<p>For many adults, the idea of wearing braces for two years is a dealbreaker. But what if you only need a minor adjustment? <strong>Invisalign Express</strong> is a shorter version of <a href="/services/invisalign">Invisalign</a> made for small changes.</p>
+<h2>Who Is It For?</h2>
+<p>Invisalign Express uses fewer sets of clear trays, so it works best when your teeth only need to move a little. It may suit you if you have:</p>
+<ul>
+<li>Slight crowding</li>
+<li>Small gaps between teeth</li>
+<li>Teeth that shifted a little after braces, often because a retainer was not worn</li>
+</ul>
+<p>It is usually not enough for bite problems or larger movements. In those cases, full Invisalign treatment or braces may be a better fit.</p>
+<h2>How Long Does It Take?</h2>
+<p>Treatment often takes <strong>less than six months</strong>. The exact time depends on your teeth and on how well you wear your trays. Plan on 20 to 22 hours a day, taking them out only to eat, drink anything other than water, brush, and floss.</p>
+<p>If you have a wedding, graduation, or other event in mind, tell us the date at your first visit. We will let you know honestly whether the timing is realistic.</p>
+<h2>What Does It Cost?</h2>
+<p>Because it uses fewer trays, Invisalign Express usually costs less than full treatment. Many dental plans cover part of orthodontic treatment, though some limit coverage for adults. See our <a href="/financing">financing page</a> for payment options, including Cherry.</p>
+<h2>What Happens Next?</h2>
+<p>We start with an exam and a digital scan to see how your teeth need to move. If your teeth and gums are healthy and the change is small, we can plan your trays. When treatment ends, you will need a retainer to keep your teeth from drifting back.</p>
+<p>Still deciding between trays and brackets? Read our guide to <a href="/blog/invisalign-vs-braces-for-adults">Invisalign vs. braces for adults</a>.</p>`
   },
   {
     id: 'root-of-bad-breath',
     title: 'The Root of Bad Breath: Causes and Cures',
-    seoTitle: 'The Root of Bad Breath: Causes and Cures',
-    seoDescription: "What causes bad breath? Whether it's food, disease, or dental issues, get to the root cause and solve your bad breath problems.",
-    excerpt: "What causes bad breath? Whether it's food, disease, or dental issues, get to the root cause and solve your bad breath problems.",
+    seoTitle: 'Bad Breath: Causes and Cures | Revital Dental Temple',
+    seoDescription: 'Bad breath that keeps coming back usually starts in the mouth. Learn the common causes, what helps at home, and when to see a dentist.',
+    excerpt: 'Bad breath that keeps coming back usually starts in the mouth. Learn the common causes, what helps at home, and when to see a dentist.',
     date: '2025-10-25',
-    author: 'Dr. Gantayat',
+    author: 'Revital Dental Team',
     category: 'Oral Health',
     image: imgBadBreath,
     tags: ['Oral Health', 'Halitosis'],
-    content: `<p>Chronic bad breath (halitosis) can be embarrassing. It is often caused by bacteria hiding on the tongue or gum disease. Regular cleanings at our Temple office can help remove the bacteria your toothbrush can't reach.</p>`
+    content: `<p>Everyone has bad breath sometimes, especially first thing in the morning or after a garlicky meal. When it keeps coming back, mints only cover it up. The good news is that lasting bad breath, called halitosis, usually starts in the mouth and can often be treated.</p>
+<h2>Common Causes</h2>
+<ul>
+<li><strong>Bacteria on the tongue and between teeth.</strong> They break down leftover food and give off a bad smell.</li>
+<li><strong>Gum disease.</strong> Bacteria collect in pockets around the teeth. Bleeding gums or a constant bad taste are warning signs.</li>
+<li><strong>Dry mouth.</strong> Saliva helps wash the mouth clean. Some medicines and breathing through your mouth can reduce it.</li>
+<li><strong>Tooth decay or infection.</strong> Food and bacteria get trapped where a toothbrush can't reach.</li>
+<li><strong>Tobacco and certain foods,</strong> such as onions and garlic.</li>
+<li><strong>Dentures or retainers</strong> that are not cleaned well.</li>
+</ul>
+<p>The ADA's <a href="https://www.mouthhealthy.org/az-topics/h/halitosis" target="_blank" rel="noopener noreferrer">MouthHealthy guide</a> explains these causes in more detail. Less often, bad breath comes from the sinuses, throat, stomach, or another health condition.</p>
+<h2>What You Can Do at Home</h2>
+<ul>
+<li>Brush for two minutes, twice a day, with fluoride toothpaste</li>
+<li>Clean between your teeth daily. Our <a href="/blog/how-to-floss-properly">flossing guide</a> shows you how</li>
+<li>Gently brush or scrape your tongue</li>
+<li>Drink water through the day, and try sugar-free gum if your mouth feels dry</li>
+<li>Clean dentures and retainers every day</li>
+</ul>
+<h2>When to See a Dentist</h2>
+<p>Book a visit if bad breath continues after a couple of weeks of good home care, or if you also have bleeding gums, a loose tooth, tooth pain, or a bad taste that won't go away. We will look for decay and <a href="/patient-education/gum-disease">gum disease</a>, and a <a href="/services/teeth-cleaning">professional cleaning</a> can remove the hardened buildup that brushing can't.</p>
+<p>If your mouth is healthy, we may suggest that you see your doctor to look for other causes. Don't be embarrassed to bring it up. We talk about it with patients all the time.</p>`
   },
 
   // ------------------------------------------------------------------
@@ -561,53 +681,116 @@ export const blogPosts: BlogPost[] = [
   {
     id: 'why-get-veneers',
     title: 'Why Do People Get Veneers?',
-    seoTitle: 'Dental Veneers Temple TX | Revital Dental Cosmetic Dentistry',
-    seoDescription: 'Are dental veneers right for you? Learn how they fix chips, gaps, and stains for a perfect smile.',
-    excerpt: 'The dental veneers market is booming. From fixing chips to closing gaps, see how this cosmetic treatment transforms smiles.',
+    seoTitle: 'Why Do People Get Veneers? | Revital Dental Temple',
+    seoDescription: 'Veneers can cover chips, stains, and small gaps. Learn who they suit, what to know before you commit, and which alternatives to consider.',
+    excerpt: 'Veneers can cover chips, stains, and small gaps. Learn why people choose them, and what to know before you commit.',
     date: '2025-12-01',
-    author: 'Dr. Suman Kondragunta',
+    author: 'Revital Dental Team',
     category: 'Dental Veneers',
     image: dental1,
     tags: ['Veneers', 'Cosmetic', 'Smile Makeover'],
-    content: `<p>Dental veneers are thin, custom-made shells crafted of tooth-colored materials designed to cover the front surface of teeth...</p>`
-  },
-  {
-    id: 'invisalign-vs-braces',
-    title: 'Invisalign vs. Braces: What is Right for You?',
-    seoTitle: 'Invisalign vs Braces Temple TX | Revital Dental',
-    seoDescription: 'Comparing clear aligners vs traditional metal braces in Temple, TX.',
-    excerpt: 'Choosing between clear aligners and traditional metal braces is a big decision. We break down the cost, comfort, and speed.',
-    date: '2025-11-27',
-    author: 'Dr. Suman Kondragunta',
-    category: 'Invisalign',
-    image: dental2,
-    tags: ['Invisalign', 'Orthodontics'],
-    content: `<p>Choosing between <strong>Invisalign</strong> and traditional braces is a significant decision...</p>`
+    content: `<p>Veneers are thin, custom-made shells that cover the front of your teeth. People choose them because they can change the color, shape, and size of teeth at the same time. They can look very natural, but they are also a long-term commitment, so it helps to know both sides.</p>
+<h2>What Veneers Can Fix</h2>
+<ul>
+<li><strong>Stains that whitening can't lift,</strong> such as discoloration from inside the tooth</li>
+<li><strong>Chips and worn edges</strong></li>
+<li><strong>Small gaps</strong> between teeth</li>
+<li><strong>Teeth that look uneven,</strong> short, or slightly crooked</li>
+</ul>
+<h2>What to Know Before You Decide</h2>
+<p>For traditional <a href="/services/dental-veneers">porcelain veneers</a>, the dentist removes a thin layer of enamel, usually less than a millimeter. Enamel does not grow back. As the ADA's <a href="https://www.mouthhealthy.org/en/az-topics/v/veneers" target="_blank" rel="noopener noreferrer">MouthHealthy site</a> explains, that means the treatment can't be reversed.</p>
+<p>Also keep in mind:</p>
+<ul>
+<li>Veneers do not last forever. With good care, porcelain veneers often last 10 to 15 years or longer, then need replacing.</li>
+<li>They can chip. Avoid biting ice, pens, or other hard objects.</li>
+<li>Their color doesn't change, so if you want whiter teeth overall, whiten first.</li>
+<li>Insurance often treats veneers as cosmetic and may not cover them.</li>
+</ul>
+<h2>Who Is a Good Candidate?</h2>
+<p>Your teeth and gums should be healthy first. Cavities and gum disease need treatment before veneers. If you grind your teeth, tell us, because grinding can damage veneers and you may need a night guard.</p>
+<h2>Other Options to Consider</h2>
+<ul>
+<li><a href="/services/teeth-whitening">Professional whitening</a> if color is your only concern</li>
+<li><a href="/services/invisalign">Invisalign</a> if your teeth are healthy but crooked or spaced</li>
+<li><a href="/services/lumineers">Lumineers</a>, a thinner type of veneer that may need less preparation</li>
+</ul>
+<p>At a consultation, we will look at your teeth, talk about what bothers you, and tell you if a simpler option would do the job.</p>`
   },
   {
     id: 'tongue-pain-causes',
     title: 'Why Does The Side Of My Tongue Hurt?',
-    seoTitle: 'Tongue Pain Causes & Treatments | Temple TX Dentist',
-    seoDescription: 'Experiencing tongue pain? Learn common causes from trauma to vitamin deficiency.',
-    excerpt: 'It may not seem like a big deal at first, but tongue pain can indicate underlying issues. Here is what to look out for.',
+    seoTitle: 'Why Does the Side of My Tongue Hurt? | Revital Dental',
+    seoDescription: 'Pain on the side of your tongue is often from a bite, sharp tooth, or canker sore. Learn the causes and when to have it checked.',
+    excerpt: 'Pain on the side of your tongue is often caused by something simple, such as a bite or a sharp tooth. Learn when it needs a closer look.',
     date: '2025-11-20',
-    author: 'Dr. Suman Kondragunta',
+    author: 'Revital Dental Team',
     category: 'Preventive',
     image: dental3,
     tags: ['Oral Health', 'Diagnosis'],
-    content: `<p>Tongue pain is surprisingly common and often ignored...</p>`
+    content: `<p>A sore spot on the side of your tongue can make eating and talking uncomfortable. Most of the time the cause is minor and it heals by itself. A sore that doesn't heal, though, should always be checked.</p>
+<h2>Common Causes</h2>
+<ul>
+<li><strong>Biting or burning your tongue.</strong> The soreness should fade within several days.</li>
+<li><strong>A sharp tooth or filling.</strong> A chipped tooth, rough filling, or ill-fitting denture can rub the same spot again and again.</li>
+<li><strong>Canker sores.</strong> These small, painful ulcers usually clear up within a week or two.</li>
+<li><strong>Grinding or pressing your tongue against your teeth,</strong> often during sleep or stress.</li>
+<li><strong>Irritation</strong> from spicy or acidic foods, tobacco, or some mouthwashes.</li>
+</ul>
+<h2>Less Common Causes</h2>
+<p>A sore tongue can also come from oral thrush, a harmless condition called geographic tongue, or low iron, folate, or vitamin B12. Less often, a sore or patch on the side of the tongue can be an early sign of oral cancer. Most sores are not cancer, but finding it early makes treatment easier.</p>
+<h2>What Helps at Home</h2>
+<ul>
+<li>Use a soft toothbrush and brush gently around the area</li>
+<li>Rinse with warm salt water, then spit it out</li>
+<li>Avoid spicy, acidic, and very hot food and drinks</li>
+<li>Avoid tobacco and alcohol while it heals</li>
+</ul>
+<h2>When to See a Dentist</h2>
+<p>Book a visit if you have:</p>
+<ul>
+<li>A sore that lasts longer than two weeks</li>
+<li>A red or white patch that doesn't go away</li>
+<li>A lump, numbness, or bleeding with no clear cause</li>
+<li>Pain that gets worse or keeps returning in the same place</li>
+<li>A sharp or broken tooth that rubs your tongue</li>
+</ul>
+<p><strong>Go to the ER or call 911</strong> if your tongue swells suddenly or you have trouble breathing or swallowing.</p>
+<p>We can smooth a sharp edge, treat a broken tooth, and check the area with an <a href="/services/oral-cancer-screening">oral cancer screening</a>, which is part of every routine <a href="/services/dental-checkup">checkup</a>. The <a href="https://www.nhs.uk/symptoms/sore-or-white-tongue/" target="_blank" rel="noopener noreferrer">NHS guide to a sore tongue</a> is also a helpful overview.</p>`
   },
   {
     id: 'replace-toothbrush',
     title: 'How Often Should I Change My Toothbrush?',
-    seoTitle: 'When to Change Toothbrush | Dental Hygiene Tips',
-    seoDescription: 'Learn why changing your toothbrush every 3 months is crucial for oral health.',
-    excerpt: 'How often should I change my toothbrush? According to the ADA, you might be keeping yours for too long.',
+    seoTitle: 'How Often Should You Change Your Toothbrush? | Temple TX',
+    seoDescription: 'The ADA says to replace your toothbrush every three to four months. Learn the signs it is worn out and how to store it properly.',
+    excerpt: 'Every three to four months is the usual advice, but some brushes wear out sooner. Here is how to tell, and how to look after yours.',
     date: '2025-11-10',
-    author: 'Dr. Suman Kondragunta',
+    author: 'Revital Dental Team',
     category: 'Preventive',
     image: dental4,
     tags: ['Hygiene', 'Tips'],
-    content: `<p>A worn-out toothbrush cannot clean your teeth effectively...</p>`
+    content: `<p>The short answer: every three to four months, or sooner if the bristles look worn. That is the advice of the <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes" target="_blank" rel="noopener noreferrer">American Dental Association</a>, and it applies to electric toothbrush heads too.</p>
+<h2>Why It Matters</h2>
+<p>Bristles bend and fray with use. Once they do, they can't reach along the gumline and between teeth as well, so more plaque gets left behind. Plaque is what leads to cavities and gum disease.</p>
+<h2>Signs You Need a New One Now</h2>
+<ul>
+<li>The bristles are bent, frayed, or matted</li>
+<li>The colored indicator bristles have faded, if your brush has them</li>
+<li>Your teeth don't feel smooth after brushing</li>
+<li>You can't remember when you last changed it</li>
+</ul>
+<p>If your brush looks flattened after only a few weeks, you may be pressing too hard. Try a lighter grip and let the bristles do the work.</p>
+<h2>How to Look After Your Toothbrush</h2>
+<ul>
+<li>Rinse it well with tap water after brushing</li>
+<li>Store it upright and let it air-dry</li>
+<li>Don't keep it in a closed container every day, because bacteria grow more easily where it stays damp</li>
+<li>Keep it from touching other brushes</li>
+<li>Never share it</li>
+</ul>
+<h2>What Kind Should You Buy?</h2>
+<p>Choose soft bristles, which are gentler on gums and enamel, and a head small enough to reach your back teeth. Manual and electric brushes can both clean well. An electric one can help if you have trouble gripping or tend to rush.</p>
+<h2>An Easy Way to Remember</h2>
+<p>Change your brush at the start of each season, or set a reminder on your phone. A new brush also works best with good technique, so take a look at our <a href="/blog/mastering-toothbrushing-technique">brushing guide</a> and our <a href="/blog/how-to-floss-properly">flossing guide</a>.</p>
+<p>Not sure your brush is doing its job? Bring it to your next <a href="/services/teeth-cleaning">cleaning</a> and we will show you how to get the most from it.</p>`
   }
 ];

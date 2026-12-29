@@ -1,89 +1,20 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Hero from '../../components/Hero.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Button from '../../components/Button.astro';
-import BeforeAfterGallery from '../../components/BeforeAfterGallery.tsx';
-import { clinicInfo } from '../../utils/clinicInfo';
-import { galleryCases } from '../../utils/galleryCases';
-
-const breadcrumbItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Patient Education', href: '/patient-education' },
-  { label: 'Before & After', href: '/patient-education/before-after' },
-];
-
-// The same four genuine cases as /smile-gallery (see utils/galleryCases).
-// The previous placeholder cases here reused stock hero photos with invented
-// treatments — removed; never present stock imagery as patient results.
-const transformations = [...galleryCases];
+// Permanent redirect. This page showed the same four cases as /smile-gallery,
+// so the two were merged in December 2026. Same approach as src/pages/blog/invisalign-vs-braces.astro.
+// Excluded from the sitemap in astro.config.mjs.
+const target = '/smile-gallery/';
+const canonical = new URL(target, Astro.site).toString();
 ---
-
-<Layout 
-  title="Before & After Gallery" 
-  description="View real patient transformations at Revital Dental in Temple, TX. See our before and after gallery showcasing stunning smile makeovers."
->
-  <Hero
-    title="Before & After Gallery"
-    subtitle="Real patient transformations and smile makeovers"
-    images={["/images/hero/dental-1.jpg"]}
-    height="md"
-  />
-  
-  <Breadcrumbs items={breadcrumbItems} />
-  
-  <div class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <!-- Introduction -->
-      <section class="mb-16 max-w-3xl mx-auto text-center" data-aos="fade-up">
-        <h2 class="text-3xl md:text-4xl font-bold font-heading text-gray-800 mb-6">
-          Real Patient Results
-        </h2>
-        <p class="text-lg text-gray-600">
-          Browse our collection of smile transformations. These before and after photos showcase 
-          actual results achieved by our patients at {clinicInfo.name}.
-        </p>
-      </section>
-
-      <!-- Gallery Grid -->
-      <section class="mb-16" data-aos="fade-up">
-        <BeforeAfterGallery transformations={transformations} />
-
-      <p class="max-w-3xl mx-auto text-center text-base text-gray-600 mt-12">
-        Actual patient results. Individual results vary. Images are shared with
-        patient authorization. A consultation is required to determine which
-        treatment options are appropriate for you.
-      </p>
-      </section>
-
-      <!-- CTA Section -->
-      <section class="max-w-3xl mx-auto text-center" data-aos="fade-up">
-        <div class="bg-primary-50 p-8 rounded-lg">
-          <h2 class="text-2xl font-bold font-heading text-gray-800 mb-4">
-            Ready to Transform Your Smile?
-          </h2>
-          <p class="text-gray-600 mb-6">
-            Schedule a consultation to discuss your smile goals and learn how we can help you 
-            achieve the smile you've always wanted.
-          </p>
-          <div class="flex flex-wrap justify-center gap-4">
-            <Button
-              href={clinicInfo.booking.url}
-              text="Book Consultation"
-              variant="primary"
-              size="lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-            <Button
-              href={`tel:${clinicInfo.phone}`}
-              text="Call Us"
-              variant="outline"
-              size="lg"
-            />
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>This page has moved | Revital Dental</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <p>This page has moved. <a href={target}>See our Smile Gallery</a>.</p>
+  </body>
+</html>

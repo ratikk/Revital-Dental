@@ -11,8 +11,24 @@ const pageTitle = "Revital Dental Blog";
 const metaDescription = `Stay informed with the latest dental health tips, treatment guides, and oral care insights from the professionals at ${clinicInfo.name} in Temple, TX.`;
 const pageUrl = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).toString();
 
-// UPDATED CATEGORIES: Removed "Orthodontics", added "Dental Veneers"
-const categories = ["All", "Preventive", "Invisalign", "Dental Veneers", "Cosmetic"];
+// Filter buttons and the post categories each one shows. A post can appear
+// under more than one button. A new post category must be added here, or the
+// build fails, so a post can't silently drop out of every filter.
+const filterGroups: Record<string, string[]> = {
+  "Preventive": ["Preventive", "Oral Health"],
+  "Invisalign": ["Invisalign"],
+  "Dental Veneers": ["Dental Veneers"],
+  "Cosmetic": ["Cosmetic Dentistry", "Dental Veneers"],
+  "Treatments": ["Restorative Care", "Restorative Dentistry", "General & Family Dentistry", "Emergency Dentistry"],
+  "Patient Guides": ["Patient Guide"],
+};
+const filtersFor = (post: BlogPost) =>
+  Object.keys(filterGroups).filter((name) => filterGroups[name].includes(post.category));
+for (const post of allPosts) {
+  if (!filtersFor(post).length) throw new Error(`Blog category "${post.category}" (${post.id}) has no filter button. Add it to filterGroups.`);
+}
+// Buttons with no published posts are hidden.
+const categories = ["All", ...Object.keys(filterGroups).filter((name) => blogPosts.some((p) => filtersFor(p).includes(name)))];
 ---
 
 <Layout
@@ -56,7 +72,7 @@ const categories = ["All", "Preventive", "Invisalign", "Dental Veneers", "Cosmet
           {blogPosts.map((post: BlogPost) => (
             <article 
               class="blog-post-item flex flex-col items-center text-center group" 
-              data-category={post.category} 
+              data-filters={filtersFor(post).join("|")}
               data-aos="fade-up"
             >
               
@@ -133,11 +149,13 @@ const categories = ["All", "Preventive", "Invisalign", "Dental Veneers", "Cosmet
         const filter = (btn as HTMLElement).dataset.category;
         
         posts.forEach(post => {
-          const postCat = (post as HTMLElement).dataset.category;
+          const postFilters = ((post as HTMLElement).dataset.filters || '').split('|');
           
-          if (filter === 'All' || filter === postCat) {
+          if (filter === 'All' || postFilters.includes(filter || '')) {
             (post as HTMLElement).style.display = 'flex';
-            // Re-trigger AOS animation if needed, or just show
+            // AOS measured scroll positions before filtering, so a post that
+            // moves up would stay transparent. Mark it as already animated.
+            (post as HTMLElement).classList.add('aos-animate');
             (post as HTMLElement).classList.remove('hidden');
           } else {
             (post as HTMLElement).style.display = 'none';
