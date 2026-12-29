@@ -22,12 +22,6 @@ export const services = {
         icon: "🧸"
       },
       {
-        name: "Sedation Dentistry",
-        description: "Comfort-focused dental care with Nitrous Oxide (laughing gas) to help you relax during treatment.",
-        href: "/services/sedation-dentistry",
-        icon: "😴"
-      },
-      {
         name: "Oral Cancer Screening",
         description: "Early detection saves lives. We offer quick, non-invasive screenings during routine visits to catch warning signs early.",
         href: "/services/oral-cancer-screening",
