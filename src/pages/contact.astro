@@ -15,10 +15,12 @@ const metaDescription = `Get in touch with ${clinicInfo.name} for appointments, 
 // Safety check: Ensure we have a phone number to display
 const displayPhone = clinicInfo.displayPhone || clinicInfo.phone;
 
-// Contact form enabled (owner decision, Aug 2026 - restored after a brief
-// period disabled). Set false to hide it again; the Call/Book card renders
-// in its place.
-const SHOW_CONTACT_FORM = true;
+// The form needs both settings (GitHub Actions variables) to send anything.
+// Without them it silently lost messages and put visitors' details in the URL,
+// so the Call/Book card is shown instead until both are configured.
+const SHOW_CONTACT_FORM = Boolean(
+  import.meta.env.PUBLIC_LAMBDA_ENDPOINT && import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY
+);
 ---
 
 <Layout
@@ -61,7 +63,7 @@ const SHOW_CONTACT_FORM = true;
         <!-- Contact Form -->
         <section data-aos="fade-up">
           <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 h-full">
-            <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">Send a Message</h2>
+            <h2 class="text-2xl font-bold font-heading text-gray-800 mb-6">{SHOW_CONTACT_FORM ? 'Send a Message' : 'Call or Book Online'}</h2>
 
             {SHOW_CONTACT_FORM && (
             <form id="contact-form" class="space-y-6">
@@ -157,8 +159,8 @@ const SHOW_CONTACT_FORM = true;
             {!SHOW_CONTACT_FORM && (
               <div class="space-y-4">
                 <p class="text-gray-600">
-                  The quickest way to reach us is by phone — or book your visit
-                  online in about two minutes.
+                  Have a question? Call us during office hours. You can also book
+                  your visit online at any time.
                 </p>
                 <a href="tel:+12542275777" class="flex items-center justify-center gap-2 w-full min-h-[52px] rounded-md bg-primary-600 text-white font-semibold hover:bg-primary-700 transition-colors">
                   Call (254) 227-5777
@@ -179,7 +181,7 @@ const SHOW_CONTACT_FORM = true;
             <div>
               <h3 class="text-2xl font-bold font-heading text-gray-800 mb-6">Contact Information</h3>
               <p class="text-gray-600 mb-8">
-                Our office offers a full array of dental services. Simply call, or use the form to request an appointment.
+                Our office offers a full array of dental services. {SHOW_CONTACT_FORM ? 'Simply call, or use the form to request an appointment.' : 'Simply call, or book your appointment online.'}
               </p>
             
               <div class="space-y-6">
@@ -273,8 +275,6 @@ const SHOW_CONTACT_FORM = true;
 </Layout>
 
 <script>
-  import { submitForm } from '../utils/forms';
-
   const formElement = document.getElementById('contact-form') as HTMLFormElement | null;
 
   function displayFormMessage(formEl: HTMLFormElement, message: string, status: 'success' | 'error') {
@@ -322,6 +322,9 @@ const SHOW_CONTACT_FORM = true;
         formType: 'contact' as const,
       };
 
+      // Loaded here so a missing setting shows an error instead of
+      // stopping this script before the submit handler is attached.
+      const { submitForm } = await import('../utils/forms');
       await submitForm(data);
 
       displayFormMessage(formElement, 'Thank you! Your message has been sent successfully.', 'success');
