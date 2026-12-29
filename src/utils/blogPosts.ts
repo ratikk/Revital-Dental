@@ -63,15 +63,15 @@ export const blogPosts: BlogPost[] = [
   // REAL date, not together (see BlogPost.draft).
   // ------------------------------------------------------------------
   {
-    // Price confirmed by the practice 2026-12-28: $4,000 per implant, all-inclusive
-    // (post, abutment, crown, exam, 3D scan, follow-ups, and any extraction or bone
-    // graft). Before publishing: Dr. Gantayat approves the text. Then set reviewedBy
-    // and a real date, remove draft, and link it from the Dental Implants page.
+    // The practice asked for a general cost range, with no price of its own and no
+    // promise about bone grafts or other extras (2026-12-28). Before publishing:
+    // Dr. Gantayat approves the text. Then set reviewedBy and a real date, remove
+    // draft, and link it from the Dental Implants page.
     id: 'dental-implant-cost-temple-tx',
     title: "Dental Implant Cost in Temple, TX: What's Included in Your Estimate?",
     seoTitle: 'Dental Implant Cost in Temple, TX | Revital Dental',
-    seoDescription: "A single dental implant at Revital Dental costs $4,000, including the crown, 3D scan and any bone graft. See what's covered and what to ask first.",
-    excerpt: 'One price of $4,000 covers a single implant from exam to crown. See what is included, how insurance works, and what to ask before you say yes.',
+    seoDescription: "How much does a single dental implant cost? See typical national prices, what goes into your estimate, and what to ask before you decide.",
+    excerpt: 'See typical implant prices, what goes into an estimate, how insurance works, and what to ask before you say yes.',
     draft: true,
     date: '2026-12-28',
     author: 'Revital Dental Team',
@@ -79,31 +79,30 @@ export const blogPosts: BlogPost[] = [
     image: dental6,
     tags: ['Implants', 'Costs', 'Insurance', 'Temple TX'],
     faq: [
-      { question: "Does the $4,000 include everything?", answer: "Yes, for one implant with one crown. It covers the exam, 3D scan, implant, abutment, crown and follow-up visits, plus a tooth removal or bone graft if you need one. Gum disease treatment and implants for more than one tooth are priced separately." },
+      { question: "How much will my implant cost?", answer: "We can tell you after an exam and a 3D scan. A 2024 national guide puts one implant with its connector, crown and other needed steps at about $3,100 to $5,800. What you pay depends on your mouth, including whether you need an extraction or a bone graft. You'll get a written estimate before you decide." },
       { question: "How long does an implant take from start to finish?", answer: "Usually several months. The bone often needs three to six months to join to the implant before the crown goes on, and a bone graft can add more time." },
       { question: "How long will an implant last?", answer: "With good care, the implant itself can last for decades. The crown on top may need replacing after 10 to 15 years because of normal wear." },
     ],
-    content: `<p>A single dental implant at Revital Dental costs <strong>$4,000</strong>. That one price covers your treatment from the first exam to the finished crown, including a tooth removal or bone graft if you need one.</p>
-<p>Here is what you get for it, how insurance can help, and what to ask before you say yes, at our office or any other.</p>
-<h2>What the $4,000 Includes</h2>
-<p>You pay one price for all of these:</p>
+    content: `<p>Nationally, one dental implant with its connector, crown and other needed steps costs <strong>about $3,100 to $5,800</strong>, according to a 2024 guide from the <a href="https://connect.aaid-implant.org/blog/how-much-do-dental-implants-cost" target="_blank" rel="noopener noreferrer">American Academy of Implant Dentistry</a>. That is a national range, not our price. Yours depends on what your mouth needs, and we'll give you a written estimate before you decide anything.</p>
+<p>Here is what goes into that estimate, what can change it, and what to ask before you say yes, at our office or any other.</p>
+<h2>What You Are Paying For</h2>
+<p>One implant tooth is made of three parts:</p>
 <ul>
-<li><strong>Your exam and 3D scan,</strong> to check your bone and plan where the implant goes.</li>
-<li><strong>Taking out the damaged tooth,</strong> if it is still there.</li>
-<li><strong>A bone graft,</strong> if you don't have enough bone to hold an implant. A graft can add months of healing, but it doesn't add to the price.</li>
-<li><strong>The implant:</strong> a small titanium post placed in your jawbone, where the root used to be. Dr. Gantayat places it.</li>
+<li><strong>The implant:</strong> a small titanium post placed in your jawbone, where the root used to be.</li>
 <li><strong>The abutment:</strong> a connector that joins the post to your new tooth.</li>
 <li><strong>The crown:</strong> the part you see and chew with, made at a dental lab to match your other teeth.</li>
-<li><strong>Your follow-up visits.</strong></li>
 </ul>
-<h2>What Could Change Your Total</h2>
+<p>Your estimate may also list an exam, a 3D scan to check your bone, the procedure itself, and follow-up visits.</p>
+<h2>What Can Change the Cost</h2>
 <ul>
-<li><strong>More than one missing tooth.</strong> The $4,000 is for one implant with one crown. If you're missing several teeth, you may not need an implant for every gap. Two implants can sometimes support a bridge of three or more teeth, and we'll price that for you.</li>
-<li><strong>Gum disease.</strong> It needs to be <a href="/services/gum-disease-treatment">treated</a> before an implant is placed, and that is priced separately.</li>
+<li><strong>Taking out a damaged tooth.</strong> If the tooth is still there, it may need to be <a href="/services/tooth-extractions">removed</a> first.</li>
+<li><strong>A bone graft.</strong> Some people don't have enough bone to hold an implant. A graft builds it up, and it can add to the cost and the healing time.</li>
+<li><strong>Gum treatment.</strong> <a href="/services/gum-disease-treatment">Gum disease</a> needs to be under control before an implant is placed.</li>
+<li><strong>More than one missing tooth.</strong> You may not need an implant for every gap. Two implants can sometimes support a bridge of three or more teeth.</li>
 </ul>
-<p>You'll get a written estimate before you decide anything.</p>
+<p>We can't tell you which of these apply until we've examined you and looked at a scan.</p>
 <h2>Why Prices You See Online Are Hard to Compare</h2>
-<p>One advertised price may cover only the post, with the abutment and crown billed later. Scans, extractions and bone grafts are often extra too. Published averages don't always say what they count. Before you compare two prices, ask each office for the full cost from exam to crown.</p>
+<p>One advertised price may cover only the post, with the abutment and crown billed later. Scans, extractions and bone grafts are often extra too. Published averages don't always say what they count. Before you compare two prices, ask each office what the number covers.</p>
 <h2>Will Insurance Help?</h2>
 <p>It depends on your plan. Some plans pay part of the cost, some pay only for the crown, and some don't cover implants at all. Check these points:</p>
 <ul>
@@ -122,7 +121,7 @@ export const blogPosts: BlogPost[] = [
 <h2>Questions to Ask Before You Say Yes</h2>
 <ul>
 <li>Does this price include the implant, the abutment and the crown?</li>
-<li>Are the scan, any extraction and any bone graft included?</li>
+<li>Do I need an extraction or a bone graft, and what will that add?</li>
 <li>Who will place the implant?</li>
 <li>What will my insurance pay, and what will I owe?</li>
 <li>What happens, and what will it cost, if the implant doesn't heal?</li>
