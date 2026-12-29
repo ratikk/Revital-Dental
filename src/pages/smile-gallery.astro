@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Button from '../components/Button.astro';
 import BeforeAfterGallery from '../components/BeforeAfterGallery.tsx';
+import SmileStories from '../components/SmileStories.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 import { galleryCases } from '../utils/galleryCases';
 
@@ -46,6 +47,8 @@ const transformations = [...galleryCases];
       </nav>
     </div>
   </div>
+
+  <SmileStories />
 
   <div class="py-16 bg-white">
     <div class="container mx-auto px-4">

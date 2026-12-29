@@ -1,0 +1,64 @@
+---
+// A before-and-after pair told as a short story. Shows only stories that have
+// both photos and approval (see utils/smileStories.ts); otherwise nothing.
+import { Image } from 'astro:assets';
+import { publishedStories } from '../utils/smileStories';
+---
+
+{publishedStories.length > 0 && (
+  <section class="ss" aria-labelledby="ss-title">
+    <div class="ss-wrap">
+      <h2 id="ss-title">Smile stories</h2>
+      {publishedStories.map((story) => (
+        <article class="ss-card">
+          <div class="ss-photos">
+            <figure>
+              <Image src={story.before!} alt={story.beforeAlt} widths={[320, 640]} sizes="(min-width: 1100px) 30vw, 50vw" />
+              <figcaption>Before</figcaption>
+            </figure>
+            <figure>
+              <Image src={story.after!} alt={story.afterAlt} widths={[320, 640]} sizes="(min-width: 1100px) 30vw, 50vw" />
+              <figcaption>After</figcaption>
+            </figure>
+          </div>
+          <div class="ss-body">
+            <h3>{story.headline}</h3>
+            <h4>What we did</h4>
+            <p>{story.whatWeDid}</p>
+            <a href={story.link.href}>{story.link.text}</a>
+          </div>
+        </article>
+      ))}
+      <p class="ss-note">Shared with the patient's permission. Results vary from person to person.</p>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  .ss { --deep: #134e4a; --teal: #2c7a7b; background: #fbf7ee; padding: 56px 0; }
+  .ss-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .ss h2 { margin: 0 0 24px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); }
+  .ss-card { background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; overflow: hidden; }
+  .ss-card + .ss-card { margin-top: 20px; }
+  .ss-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .ss figure { margin: 0; display: flex; flex-direction: column; }
+  .ss figure img, .ss figure svg { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .ss figcaption { padding: 10px 16px; background: #e3f4f1; font-weight: 600; line-height: 1.5; color: var(--deep); text-align: center; }
+  .ss-body { padding: 24px; }
+  .ss h3 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.27; color: var(--deep); text-wrap: balance; }
+  .ss h4 { margin: 18px 0 4px; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; color: #1f2937; }
+  .ss-body p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .ss-body a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 22px; padding: 0 26px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; transition: background-color .2s; }
+  .ss-body a:hover { background: var(--deep); }
+  .ss-body a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .ss-note { margin: 18px 0 0; font-size: 1rem; line-height: 1.6; color: #4b5563; }
+  @media (max-width: 599px) { .ss-body a { width: 100%; } }
+  @media (min-width: 900px) { .ss { padding: 72px 0; } }
+  @media (min-width: 1100px) {
+    .ss-card { display: grid; grid-template-columns: 1.5fr 1fr; }
+    .ss figure img, .ss figure svg { flex: 1; min-height: 0; }
+    .ss-body { padding: 36px 40px; align-self: center; }
+    .ss h3 { font-size: 1.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ss-body a { transition: none; } }
+</style>
