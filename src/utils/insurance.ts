@@ -1,4 +1,5 @@
-// The one insurance list for the whole site (from the practice, December 2026).
+// The one insurance list for the whole site (from the practice, December 2026;
+// Cigna DHMO, Delta Dental Premier and Dental Health Alliance confirmed 2026-12-28).
 // Change plans here only; the homepage and Financing page both read this file.
 
 export const mainPlans = [
@@ -23,6 +24,9 @@ export const otherPlans = [
   'Beam',
   'Careington Benefit Solutions',
   'Centene Dental Services',
+  'Cigna Dental DHMO',
+  'Delta Dental Premier',
+  'Dental Health Alliance',
   'Envolve Dental',
   'Equitable',
   'GEHA',
@@ -45,7 +49,6 @@ export const childrensMedicaid = ['DentaQuest', 'MCNA'];
 
 export const notAccepted = [
   'Aflac',
-  'Cigna Dental DHMO',
   'DeltaCare USA',
   'Humana HMO',
   'MetLife HMO',

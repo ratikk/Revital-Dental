@@ -504,7 +504,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Emergency', 'Same-Day', 'Temple TX'],
     content: `<p>"Can I just walk in?" We see this question a lot.</p>
 <p>The short answer is: <strong>Please call us first!</strong> While we absolutely prioritize <a href="/services/emergency-dentistry">dental emergencies</a> at Revital Dental, calling ahead ensures we can prep a room for you immediately.</p>
-<h2>Our Same-Day Policy</h2>
+<h2>When to Call Right Away</h2>
 <p>If you are in Temple or Belton and experiencing:</p>
 <ul>
 <li>Severe tooth pain (throbbing/keeping you awake)</li>
@@ -512,7 +512,7 @@ export const blogPosts: BlogPost[] = [
 <li>A broken crown</li>
 <li>Swelling in the jaw</li>
 </ul>
-<p><strong>Call (254) 227-5777 immediately.</strong> We reserve spots in our daily schedule specifically for these situations. Even if you don't have an appointment, we will do everything possible to squeeze you in for relief.</p>
+<p><strong>Call (254) 227-5777 immediately.</strong> Same-day visits may be available, depending on how urgent it is and our schedule. Tell us what is happening and we will let you know how soon we can see you.</p>
 <p>Not sure if it can wait? Read our guide to the <a href="/blog/signs-you-need-emergency-dentist-temple-tx">signs you need an emergency dentist</a>.</p>
 <h2>What if it's after hours?</h2>
 <p>Call (254) 227-5777 and follow the instructions on our recorded message. <strong>Don't wait for a call back in an emergency.</strong> If you have swelling that affects breathing or swallowing, bleeding that won't stop, or a serious injury to the face or head, call 911 or go to the nearest emergency room.</p>`

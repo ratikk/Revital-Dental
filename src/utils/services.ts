@@ -71,7 +71,7 @@ export const services = {
     items: [
       {
         name: "Emergency Dentistry",
-        description: "Fast relief for severe toothaches, broken teeth, and dental accidents. Same-day appointments available.",
+        description: "Fast relief for severe toothaches, broken teeth, and dental accidents. Same-day visits may be available.",
         href: "/services/emergency-dentistry",
         icon: "🚑"
       },
