@@ -1,4 +1,61 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
+// Reviewer photo, or their initial when the photo is missing or fails to load.
+function ReviewerPhoto({ src, name }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return (
+    <span className="w-10 h-10 flex-shrink-0 rounded-full bg-primary-100 text-primary-700 font-bold flex items-center justify-center" aria-hidden="true">
+      {(name || '?').trim().charAt(0).toUpperCase()}
+    </span>
+  );
+  return (
+    <img
+      src={src}
+      alt=""
+      width="40"
+      height="40"
+      className="w-10 h-10 flex-shrink-0 rounded-full object-cover"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+// Review text, clamped to four lines. The button appears only when text is cut off.
+function ReviewText({ text, name }) {
+  const ref = useRef(null);
+  const [expanded, setExpanded] = useState(false);
+  const [isLong, setIsLong] = useState(false);
+
+  useEffect(() => {
+    if (expanded) return undefined;
+    const measure = () => {
+      const el = ref.current;
+      if (el) setIsLong(el.scrollHeight > el.clientHeight + 1);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [text, expanded]);
+
+  if (!text) return <div className="flex-grow" />;
+  return (
+    <div className="flex-grow mb-4">
+      <p ref={ref} className={`text-gray-600 text-sm italic whitespace-pre-line ${expanded ? '' : 'line-clamp-4'}`}>"{text}"</p>
+      {(isLong || expanded) && (
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          aria-label={`${expanded ? 'Read less' : 'Read more'} of the review by ${name}`}
+          className="mt-2 text-primary-600 text-sm font-medium underline"
+        >
+          {expanded ? 'Read less' : 'Read more'}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function GoogleReviews({ apiUrl, mapLink }) {
   const [reviews, setReviews] = useState([]);
@@ -99,9 +156,6 @@ export default function GoogleReviews({ apiUrl, mapLink }) {
       {/* ✅ AI Summary Section (Removed Animation to fix disappearing issue) */}
       {aiSummary && (
         <div className="bg-gradient-to-br from-primary-50 to-white p-8 rounded-2xl border border-primary-100 shadow-sm relative overflow-hidden mb-10">
-          <div className="absolute top-0 right-0 opacity-10 transform translate-x-4 -translate-y-4">
-            <svg className="w-32 h-32 text-primary-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
-          </div>
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-4">
               <span className="bg-primary-600 text-white text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wider">AI summary</span>
@@ -120,15 +174,7 @@ export default function GoogleReviews({ apiUrl, mapLink }) {
         {reviews.slice(0, visibleCount).map((review, index) => (
           <div key={index} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
             <div className="flex items-center gap-3 mb-4">
-              {review.profile_photo_url && (
-                <img
-                  src={review.profile_photo_url}
-                  alt=""
-                  className="w-10 h-10 rounded-full object-cover"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-              )}
+              <ReviewerPhoto src={review.profile_photo_url} name={review.author_name} />
               <div>
                 <h4 className="font-bold text-gray-900 text-sm">{review.author_name}</h4>
                 <div className="flex text-yellow-400 text-sm" role="img" aria-label={`${Math.round(review.rating)} out of 5 stars`}>
@@ -137,17 +183,9 @@ export default function GoogleReviews({ apiUrl, mapLink }) {
                 </div>
               </div>
             </div>
-            <p className="text-gray-600 text-sm italic mb-4 flex-grow line-clamp-4">"{review.text}"</p>
+            <ReviewText text={review.text} name={review.author_name} />
             <div className="mt-auto text-xs text-gray-500 font-medium">
               {review.relative_time_description}
-              {review.author_url && (
-                <>
-                  {' · '}
-                  <a href={review.author_url} target="_blank" rel="noopener noreferrer" className="text-primary-600 underline" aria-label={`See ${review.author_name}'s review on Google`}>
-                    See on Google
-                  </a>
-                </>
-              )}
             </div>
           </div>
         ))}
