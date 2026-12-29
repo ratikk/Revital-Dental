@@ -1,0 +1,67 @@
+---
+// "Will my plan cover this?": a next step for each way of paying. Sits above
+// the insurance list on the financing page; articles link here (#coverage).
+import { clinicInfo } from '../utils/clinicInfo';
+const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
+
+const options = [
+  {
+    icon: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.8-7.5 9.5-4.3-1.7-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.5"/>',
+    heading: 'I have dental insurance',
+    copy: "Have your insurance card handy. We'll check your benefits for free and explain what your plan may cover.",
+    link: { text: 'Call to Verify Benefits', href: tel },
+  },
+  {
+    icon: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/>',
+    heading: "I'm paying out of pocket",
+    copy: "We'll go over your written estimate before treatment, so you can plan for the cost.",
+    link: { text: 'Ask About Costs', href: '/contact' },
+  },
+  {
+    icon: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+    heading: "I'd like to pay over time",
+    copy: 'Explore the payment plans available through Cherry and CareCredit, if approved.',
+    link: { text: 'See Financing Options', href: '#payment-plans' },
+  },
+];
+---
+
+<section class="po" id="coverage" aria-labelledby="po-title">
+  <h2 id="po-title">Will my plan cover this?</h2>
+  <p class="po-intro">Pick how you plan to pay, and we'll help you with the next step.</p>
+  <div class="po-grid">
+    {options.map((option, i) => (
+      <article class:list={['po-card', i === 0 && 'po-main']}>
+        <h3>
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={option.icon} />
+          {option.heading}
+        </h3>
+        <p>{option.copy}</p>
+        <a href={option.link.href}>{option.link.text}</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+  .po { --deep: #134e4a; --teal: #2c7a7b; max-width: 1248px; margin: 0 auto 64px; scroll-margin-top: 140px; }
+  .po h2 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); }
+  .po p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .po .po-intro { margin: 10px 0 24px; }
+  .po-grid { display: grid; gap: 16px; }
+  .po-card { display: flex; flex-direction: column; padding: 24px; background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; }
+  .po-main { background: #e3f4f1; border-color: #9fd0cb; }
+  .po h3 { display: flex; align-items: center; gap: 14px; margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--deep); }
+  .po h3 svg { flex: none; color: var(--teal); }
+  .po-card p { margin: 12px 0 22px; }
+  .po-card a { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: auto; padding: 8px 20px; border: 1px solid var(--teal); border-radius: 12px; color: #1f5f60; font-weight: 600; text-align: center; transition: background-color .2s; }
+  .po-card a:hover { background: #e3f4f1; }
+  .po .po-main a { min-height: 60px; background: var(--teal); color: #fff; font-size: 1.125rem; font-weight: 700; }
+  .po .po-main a:hover { background: var(--deep); }
+  .po-card a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 900px) {
+    .po-grid { grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; }
+    .po-card { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .po-card a { transition: none; } }
+</style>

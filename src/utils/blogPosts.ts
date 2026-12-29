@@ -125,9 +125,9 @@ export const blogPosts: BlogPost[] = [
 <li>Any waiting period for major work</li>
 <li>Whether your plan covers a tooth you lost before your coverage began</li>
 </ul>
-<p>Call us with your insurance card handy and we'll check your benefits for free. You can also see the <a href="/financing#insurance">plans we accept</a>.</p>
+<p>Call us with your insurance card handy and we'll check your benefits for free. You can also <a href="/financing#coverage">find your next step and see the plans we accept</a>.</p>
 <h2>Paying Over Time</h2>
-<p>An implant takes several months from start to finish, so ask us when each payment is due. If you'd rather pay monthly, we accept <a href="/financing">Cherry and CareCredit</a>. Both need approval, and rates and terms vary, so read them before you sign.</p>
+<p>An implant takes several months from start to finish, so ask us when each payment is due. If you'd rather pay monthly, we accept <a href="/financing#payment-plans">Cherry and CareCredit</a>. Both need approval, and rates and terms vary, so read them before you sign.</p>
 <h2>Is an Implant the Right Choice for You?</h2>
 <p>An implant stands on its own, so the teeth beside it don't have to be reshaped. It is also surgery, and it needs time to heal. Bone usually takes three to six months to join to the post, and it can take longer.</p>
 <p>Tell us if you smoke or have diabetes. Smoking can slow healing, and diabetes that isn't well controlled raises the risk of infection. Other risks include infection around the implant, nerve damage that causes numbness, and an implant that doesn't join to the bone. We'll go over how these apply to you, and what your options would be if an implant didn't heal, before you start.</p>
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
 <li><strong>Ceramic braces:</strong> $5,834</li>
 <li><strong>Metal braces:</strong> $6,343</li>
 </ul>
-<p>These are not our prices, and your cost may be higher or lower. Many dental plans pay for part of orthodontic treatment, but some limit coverage for adults. We offer a complimentary benefits check, and <a href="/financing">CareCredit and Cherry</a> can spread the cost into monthly payments.</p>
+<p>These are not our prices, and your cost may be higher or lower. Many dental plans pay for part of orthodontic treatment, but some limit coverage for adults. We offer a <a href="/financing#coverage">free benefits check</a>, and <a href="/financing#payment-plans">CareCredit and Cherry</a> can spread the cost into monthly payments.</p>
 <h2>When Braces May Be the Better Fit</h2>
 <p>Invisalign works well for many adults, but not for everyone. Braces may suit you better if:</p>
 <ul>

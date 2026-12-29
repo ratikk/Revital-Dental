@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Button from '../components/Button.astro';
 import Insurance from '../components/Insurance.astro';
+import PayOptions from '../components/PayOptions.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 
 const breadcrumbItems = [
@@ -60,11 +61,14 @@ const breadcrumbItems = [
         </p>
       </section>
 
+      <!-- Next step for each way of paying -->
+      <PayOptions />
+
       <!-- Insurance -->
       <Insurance full />
 
       <!-- Financing Options (CareCredit / Cherry) -->
-      <section class="mb-20 max-w-5xl mx-auto" data-aos="fade-up">
+      <section id="payment-plans" class="scroll-mt-36 mb-20 max-w-5xl mx-auto" data-aos="fade-up">
         <h2 class="text-3xl font-bold font-heading text-gray-800 mb-10 text-center">Flexible Payment Plans</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
