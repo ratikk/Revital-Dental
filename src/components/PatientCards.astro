@@ -17,10 +17,12 @@ interface Props {
   photoPosition?: string;
   /** Crop for wide screens, when it needs to differ. */
   photoPositionWide?: string;
+  /** Tall photo of a standing person: more height, and beside the text on wide screens. */
+  tall?: boolean;
   /** Emergency and services pages: the solid button calls the office instead of booking. */
   urgent?: boolean;
 }
-const { title, cards, photo, photoAlt = '', photoPosition = '50% 20%', photoPositionWide = photoPosition, urgent = false } = Astro.props;
+const { title, cards, photo, photoAlt = '', photoPosition = '50% 20%', photoPositionWide = photoPosition, tall = false, urgent = false } = Astro.props;
 const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
 
 const icons: Record<Icon, string> = {
@@ -38,7 +40,7 @@ const icons: Record<Icon, string> = {
 };
 ---
 
-<section class:list={['pc', urgent && 'pc-urgent', cards.length === 2 && 'pc-two', !photo && 'pc-even']} aria-labelledby="pc-title">
+<section class:list={['pc', urgent && 'pc-urgent', tall && 'pc-tall', cards.length === 2 && 'pc-two', !photo && 'pc-even']} aria-labelledby="pc-title">
   <div class="pc-wrap">
     <h2 id="pc-title">{title}</h2>
     <div class="pc-grid">
@@ -102,6 +104,12 @@ const icons: Record<Icon, string> = {
     .pc.pc-even .pc-card:not(.pc-main) .pc-link { margin-top: auto; }
     .pc-urgent .pc-photo { height: 300px; }
     .pc-urgent .pc-solid { width: auto; padding: 0 40px; }
+  }
+  .pc.pc-tall .pc-photo { height: auto; aspect-ratio: 1 / 1.08; }
+  @media (min-width: 1100px) {
+    .pc-tall .pc-main { flex-direction: row; height: 100%; min-height: 480px; }
+    .pc.pc-tall .pc-photo { width: 47%; flex: none; aspect-ratio: auto; height: 0; min-height: 100%; }
+    .pc-tall .pc-main .pc-body { flex: 1; justify-content: center; padding: 28px 32px; }
   }
   @media (prefers-reduced-motion: reduce) { .pc * { transition: none !important; } }
 </style>
