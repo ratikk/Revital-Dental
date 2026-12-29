@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { clinicInfo } from '../utils/clinicInfo';
 import { TEAM_IMAGES } from '../utils/images';
+import TeamPhoto from '../components/TeamPhoto.astro';
 import officeWall from '../assets/images/about/dr-sangeeta-action-2.jpg';
 
 const teamMembers = [
@@ -133,6 +134,8 @@ const personSchema = teamMembers.map((m) => ({
           ))}
         </div>
       </section>
+
+      <TeamPhoto />
 
       <!-- SECTION 2: Our Philosophy -->
       <section class="mb-20" data-aos="fade-up">

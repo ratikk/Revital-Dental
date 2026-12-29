@@ -1,0 +1,33 @@
+---
+// The whole team, on the About page after the doctors. Everyone in the photo
+// must agree to be on the website; replace it when the team changes.
+import { Image } from 'astro:assets';
+import { clinicInfo } from '../utils/clinicInfo';
+import team from '../assets/images/about/team.jpg';
+---
+
+<section class="tp" aria-labelledby="tp-title">
+  <Image src={team} alt="Five smiling Revital Dental team members in scrubs and work clothes, standing under the office sign." widths={[400, 800, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" />
+  <div class="tp-body">
+    <h2 id="tp-title">The team you'll meet</h2>
+    <p>From your first hello to the end of your visit, we're here to help. Ask us anything, and tell us if something would make your visit easier.</p>
+    <a href={clinicInfo.booking.url} target="_blank" rel="noopener noreferrer">Book a Visit</a>
+  </div>
+</section>
+
+<style is:global>
+  .tp { --deep: #134e4a; --teal: #2c7a7b; margin-bottom: 80px; background: #e3f4f1; border-radius: 20px; overflow: hidden; }
+  .tp img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tp-body { padding: 24px; }
+  .tp h2 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.17; letter-spacing: -.02em; color: var(--deep); text-wrap: balance; }
+  .tp p { margin: 14px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .tp a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 22px; padding: 0 26px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; transition: background-color .2s; }
+  .tp a:hover { background: var(--deep); }
+  .tp a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (max-width: 599px) { .tp a { width: 100%; } }
+  @media (min-width: 1024px) {
+    .tp { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
+    .tp-body { padding: 40px 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tp a { transition: none; } }
+</style>
