@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import VisitReviews from '../components/VisitReviews.astro';
 import GoogleReviews from '../components/GoogleReviews';
 import { clinicInfo } from '../utils/clinicInfo';
 import { REVIEWS_ENDPOINT } from '../utils/reviewsEndpoint';
@@ -41,7 +42,9 @@ const pageDescription = `See what our patients are saying about their experience
     </div>
   </div>
 
-  <div class="py-16 bg-white">
+  <VisitReviews />
+
+  <div id="all-reviews" class="py-16 bg-white scroll-mt-24">
     <div class="container mx-auto px-4">
       
       <!-- Introduction (Kept short to get to reviews faster) -->

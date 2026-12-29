@@ -1,0 +1,62 @@
+---
+// "What patients say about their visits": three real Google reviews, by concern.
+import { featuredReviews } from '../utils/featuredReviews';
+import { clinicInfo } from '../utils/clinicInfo';
+
+const reviews = [featuredReviews.comfort, featuredReviews.options, featuredReviews.quickly];
+---
+
+<section class="vr" aria-labelledby="vr-title">
+  <div class="vr-wrap">
+    <h2 id="vr-title">What patients say about their visits</h2>
+    <p class="vr-intro">We picked these from our Google reviews. Follow the links to read each one in full.</p>
+    <div class="vr-grid">
+      {reviews.map((review) => (
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={review.icon} />
+            {review.heading}
+          </h3>
+          <blockquote cite={review.url}>“{review.quote}”</blockquote>
+          <p class="vr-by">{review.name}</p>
+          <a href={review.url} target="_blank" rel="noopener noreferrer" aria-label={`Read the full review by ${review.name} on Google`}>Read the full review on Google</a>
+        </article>
+      ))}
+    </div>
+    <p class="vr-links">
+      <a class="vr-main" href={clinicInfo.booking.url} target="_blank" rel="noopener noreferrer">Book Your First Visit</a>
+      <a class="vr-second" href="#all-reviews">Read More Reviews</a>
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  .vr { --deep: #134e4a; --teal: #2c7a7b; background: #fcf7ee; padding: 56px 0; }
+  .vr-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .vr h2 { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); text-wrap: balance; }
+  .vr p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+  .vr .vr-intro { margin: 10px 0 24px; }
+  .vr-grid { display: grid; gap: 16px; }
+  .vr article { display: flex; flex-direction: column; padding: 24px; background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; }
+  .vr h3 { display: flex; align-items: center; gap: 14px; margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--deep); text-wrap: balance; }
+  .vr h3 svg { flex: none; color: var(--teal); }
+  .vr blockquote { margin: 16px 0 14px; padding: 0; border: 0; font-size: 1.1875rem; font-style: normal; line-height: 1.55; color: #1f2937; }
+  .vr .vr-by { margin-top: auto; font-weight: 600; }
+  .vr article a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; color: #1f5f60; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .vr article a:hover { color: var(--deep); }
+  .vr .vr-links { display: grid; gap: 12px; margin-top: 28px; }
+  .vr-links a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 28px; border: 1px solid var(--teal); border-radius: 12px; font-weight: 600; transition: background-color .2s; }
+  .vr .vr-main { background: var(--teal); color: #fff; }
+  .vr .vr-main:hover { background: var(--deep); }
+  .vr .vr-second { color: #1f5f60; }
+  .vr .vr-second:hover { background: #e3f4f1; }
+  .vr a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 640px) { .vr .vr-links { display: flex; } }
+  @media (min-width: 960px) {
+    .vr { padding: 72px 0; }
+    .vr-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .vr article { padding: 28px; }
+    .vr h3 { min-height: 2.6em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vr-links a { transition: none; } }
+</style>

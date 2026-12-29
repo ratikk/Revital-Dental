@@ -14,11 +14,13 @@ interface Props {
   intro?: string;
   points: { icon: Icon; heading: string; copy: string }[];
   bookText: string;
+  /** A real review from featuredReviews.ts, shown beside the heading. */
+  review?: { quote: string; name: string; url: string };
   photo: ImageMetadata;
   /** Crop on phones, where only a thin edge of the photo shows. */
   photoPosition?: string;
 }
-const { title, accent, intro, points, bookText, photo, photoPosition = 'center' } = Astro.props;
+const { title, accent, intro, points, bookText, review, photo, photoPosition = 'center' } = Astro.props;
 const tel = `tel:+1${clinicInfo.phone.replace(/\D/g, '')}`;
 
 const icons: Record<Icon, string> = {
@@ -34,8 +36,18 @@ const icons: Record<Icon, string> = {
 <section class="gc" aria-labelledby="gc-title">
   <Image src={photo} alt="" widths={[600, 1000, 1360]} sizes="(min-width: 1280px) 1248px, 100vw" class="gc-bg" style={`--pos:${photoPosition}`} />
   <div class="gc-panel">
-    <h2 id="gc-title">{title} <span>{accent}</span></h2>
-    {intro && <p class="gc-intro">{intro}</p>}
+    <div class:list={[review && 'gc-top']}>
+      <div>
+        <h2 id="gc-title">{title} <span>{accent}</span></h2>
+        {intro && <p class="gc-intro">{intro}</p>}
+      </div>
+      {review && (
+        <figure class="gc-review">
+          <blockquote cite={review.url}>“{review.quote}”</blockquote>
+          <figcaption>{review.name}, <a href={review.url} target="_blank" rel="noopener noreferrer">Google review</a></figcaption>
+        </figure>
+      )}
+    </div>
     <ul>
       {points.map((point) => (
         <li>
@@ -65,6 +77,11 @@ const icons: Record<Icon, string> = {
   .gc h2 span { display: block; color: var(--mint); }
   .gc p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: #fff; }
   .gc .gc-intro { margin-top: 14px; font-size: 1.1875rem; max-width: 36em; }
+  .gc-review { margin: 22px 0 0; padding: 18px 20px; border-radius: 16px; background: rgba(255, 255, 255, .12); color: #fff; }
+  .gc-review blockquote { margin: 0; padding: 0; border: 0; font-size: 1.125rem; font-style: normal; line-height: 1.55; }
+  .gc-review figcaption { margin-top: 6px; font-size: 1rem; }
+  .gc-review a { display: inline-block; padding: 10px 0; color: var(--mint); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .gc-review a:focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; }
   .gc ul { list-style: none; margin: 26px 0 0; padding: 0; }
   .gc li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, .4); }
   .gc li svg { color: var(--mint); }
@@ -80,6 +97,8 @@ const icons: Record<Icon, string> = {
     .gc { padding: 56px 64px; }
     .gc .gc-bg { object-position: center; }
     .gc-panel { padding: 44px 48px; }
+    .gc-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+    .gc-review { margin: 0; padding: 22px 26px; }
     .gc ul { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
     .gc li { display: block; padding: 4px 28px; border-top: 0; text-align: center; }
     .gc li + li { border-left: 1px solid rgba(255, 255, 255, .5); }

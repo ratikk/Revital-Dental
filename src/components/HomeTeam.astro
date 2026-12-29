@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import { TEAM_IMAGES } from '../utils/images';
 import GlassCard from './GlassCard.astro';
+import { featuredReviews } from '../utils/featuredReviews';
 import frontDesk from '../assets/images/office/front-desk.jpg';
 import { REVIEWS_ENDPOINT } from '../utils/reviewsEndpoint';
 ---
@@ -40,6 +41,7 @@ import { REVIEWS_ENDPOINT } from '../utils/reviewsEndpoint';
         photo={frontDesk}
         photoPosition="72% 50%"
         bookText="Book Online"
+        review={featuredReviews.comfort}
         points={[
           { icon: 'clock', heading: "When we're open", copy: 'Monday, Tuesday, Thursday and Friday, 8:30 AM to 4:30 PM. Wednesday and Saturday by appointment.' },
           { icon: 'pin', heading: 'Where to find us', copy: '4311 S 31st Street, Suite 145, in Temple.' },
