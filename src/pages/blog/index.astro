@@ -6,6 +6,8 @@ import type { BlogPost } from '../../utils/blogPosts';
 const blogPosts = allPosts.filter(p => !p.draft);
 import { Image } from 'astro:assets';
 import PatientCards from '../../components/PatientCards.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { indexFor } from '../../utils/blogSearch';
 import { clinicInfo } from '../../utils/clinicInfo';
 
 const pageTitle = "Revital Dental Blog";
@@ -57,10 +59,26 @@ const categories = ['All', ...topics.filter((name) => blogPosts.some((p) => filt
   <section class="bg-white pt-14 pb-10">
     <div class="bl-wrap">
       <h2 class="bl-sub">All articles</h2>
+      <form class="bl-search" id="blog-search" role="search">
+        <label for="blog-query">Find an answer</label>
+        <div class="bl-controls">
+          <input type="text" inputmode="search" enterkeyhint="search" id="blog-query" name="q" autocomplete="off" placeholder="Try “implant cost” or “broken crown”" />
+          <button type="submit" class="bl-go">Search articles</button>
+          <button type="button" class="bl-clear" id="blog-clear" hidden>Clear search</button>
+        </div>
+      </form>
+      <p class="sr-only" role="status" id="blog-status"></p>
       <div class="bl-filters" role="group" aria-label="Filter articles by topic" id="category-filters">
         {categories.map((cat, index) => (
           <button type="button" data-category={cat} class="category-btn" aria-pressed={index === 0 ? 'true' : 'false'}>{cat}</button>
         ))}
+      </div>
+      <div class="gd-row bl-guides">
+        <GuideCard
+          heading="Want to understand a treatment?"
+          copy="Explore step-by-step guides that explain how dental treatments work and what to expect along the way."
+          link={{ text: 'Browse Treatment Guides', href: '/patient-education#treatment-guides' }}
+        />
       </div>
     </div>
   </section>
@@ -69,15 +87,17 @@ const categories = ['All', ...topics.filter((name) => blogPosts.some((p) => filt
   <section class="pb-24 bg-white">
     <div class="bl-wrap">
       {blogPosts.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12" id="blog-grid">
+        <>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="blog-grid">
           {blogPosts.map((post: BlogPost) => (
             <article 
-              class="blog-post-item flex flex-col group" 
+              class="blog-post-item bl-card flex flex-col group"
               data-filters={filtersFor(post).join("|")}
+              data-search={indexFor(post.title, post.excerpt, ...filtersFor(post), ...(post.tags ?? []))}
               data-aos="fade-up"
             >
               
-              <a href={`/blog/${post.id}`} class="block w-full overflow-hidden rounded-lg mb-6 aspect-[3/2]">
+              <a href={`/blog/${post.id}`} class="block w-full overflow-hidden rounded-xl mb-5 aspect-[3/2]">
                 {post.image ? (
                   typeof post.image === 'object' && 'src' in post.image ? (
                     <Image
@@ -103,7 +123,7 @@ const categories = ['All', ...topics.filter((name) => blogPosts.some((p) => filt
                 )}
               </a>
 
-              <div>
+              <div class="px-3 pb-3">
                 <div class="text-sm text-primary-700 font-semibold mb-2">
                   {post.category}
                 </div>
@@ -119,6 +139,12 @@ const categories = ['All', ...topics.filter((name) => blogPosts.some((p) => filt
             </article>
           ))}
         </div>
+        <div class="bl-none" id="blog-none" hidden>
+          <h3>No articles match your search</h3>
+          <p>Try a shorter search or choose a different topic.</p>
+          <button type="button" class="bl-go" id="blog-all">Show all articles</button>
+        </div>
+        </>
       ) : (
         <div class="text-center py-20">
           <p class="text-gray-500 text-lg">No articles found.</p>
@@ -129,40 +155,77 @@ const categories = ['All', ...topics.filter((name) => blogPosts.some((p) => filt
 </Layout>
 
 <script>
-  // Simple Client-Side Filtering Script
-  document.addEventListener('DOMContentLoaded', () => {
-    const buttons = document.querySelectorAll('.category-btn');
-    const posts = document.querySelectorAll('.blog-post-item');
+  import { matches } from '../../utils/blogSearch';
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  const form = document.getElementById('blog-search') as HTMLFormElement;
+  const input = document.getElementById('blog-query') as HTMLInputElement;
+  const clear = document.getElementById('blog-clear') as HTMLButtonElement;
+  const none = document.getElementById('blog-none') as HTMLElement;
+  const status = document.getElementById('blog-status') as HTMLElement;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.category-btn')];
+  const posts = [...document.querySelectorAll<HTMLElement>('.blog-post-item')];
+  let topic = 'All';
+  let query = '';
 
-        // Filter posts
-        const filter = (btn as HTMLElement).dataset.category;
-        
-        posts.forEach(post => {
-          const postFilters = ((post as HTMLElement).dataset.filters || '').split('|');
-          
-          if (filter === 'All' || postFilters.includes(filter || '')) {
-            (post as HTMLElement).style.display = 'flex';
-            // AOS measured scroll positions before filtering, so a post that
-            // moves up would stay transparent. Mark it as already animated.
-            (post as HTMLElement).classList.add('aos-animate');
-            (post as HTMLElement).classList.remove('hidden');
-          } else {
-            (post as HTMLElement).style.display = 'none';
-          }
-        });
-      });
-    });
+  // The search and the topic always apply together.
+  function show() {
+    let count = 0;
+    for (const post of posts) {
+      const inTopic = topic === 'All' || (post.dataset.filters || '').split('|').includes(topic);
+      const visible = inTopic && matches(post.dataset.search || '', query);
+      post.style.display = visible ? '' : 'none';
+      // AOS measured scroll positions before filtering, so a post that moves up
+      // would stay transparent. Mark it as already animated.
+      if (visible) { post.classList.add('aos-animate'); count += 1; }
+    }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.category === topic)));
+    none.hidden = count > 0;
+    clear.hidden = !query && !input.value;
+    status.textContent = count === 0 ? 'No articles match your search' : `${count} ${count === 1 ? 'article' : 'articles'} shown`;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    query = input.value.trim();
+    show();
+    // Close the phone keyboard so the results can be seen.
+    if (matchMedia('(pointer: coarse)').matches) input.blur();
   });
+  input.addEventListener('input', () => {
+    clear.hidden = !query && !input.value;
+    // Emptying the box by hand does the same as "Clear search".
+    if (!input.value && query) { query = ''; show(); }
+  });
+  clear.addEventListener('click', () => { input.value = ''; query = ''; show(); input.focus(); });
+  document.getElementById('blog-all')!.addEventListener('click', () => {
+    input.value = ''; query = ''; topic = 'All'; show();
+    buttons[0].focus();
+  });
+  buttons.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.category || 'All'; show(); }));
 </script>
 
 <style>
   .bl-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
   .bl-title { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; color: #084878; max-width: 18em; text-wrap: balance; }
   .bl-sub { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; color: #084878; }
+  .bl-search { margin-top: 18px; }
+  .bl-search label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 1.0625rem; color: #1f2937; }
+  .bl-controls { display: grid; gap: 10px; }
+  .bl-controls input { width: 100%; min-height: 52px; padding: 0 18px; border: 1px solid #6f8fb8; border-radius: 12px; background: #fff; font-size: 1.0625rem; color: #1f2937; }
+  .bl-controls input::placeholder { color: #5b6675; opacity: 1; }
+  .bl-controls input:focus { outline: 3px solid #a9c4e6; outline-offset: 0; border-color: #2f5fae; box-shadow: none; }
+  .bl-go { min-height: 52px; padding: 0 26px; border-radius: 12px; background: #2f5fae; color: #fff; font-weight: 600; transition: background-color .2s; }
+  .bl-go:hover { background: #084878; }
+  .bl-clear { min-height: 52px; padding: 0 14px; color: #2a559c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .bl-clear:hover { color: #084878; }
+  .bl-clear[hidden], .bl-none[hidden] { display: none; }
+  .bl-go:focus-visible, .bl-clear:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .bl-guides { margin-top: 24px; }
+  .bl-card { padding: 10px; background: #f2f7fc; border: 1px solid #d5e2f0; border-radius: 20px; }
+  .bl-none { padding: 40px 24px; border: 1px solid #d5e2f0; border-radius: 20px; text-align: center; }
+  .bl-none h3 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.375rem; color: #084878; }
+  .bl-none p { margin: 8px 0 20px; font-size: 1.0625rem; color: #374151; }
+  @media (min-width: 768px) { .bl-controls { grid-template-columns: minmax(0, 560px) auto auto; justify-content: start; } }
   .bl-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .category-btn { min-height: 44px; padding: 0 18px; border: 1px solid #bfd3ea; border-radius: 999px; background: #fff; color: #084878; font-weight: 600; font-size: .9375rem; transition: background-color .2s; }
   .category-btn:hover { background: #e6f0fa; }

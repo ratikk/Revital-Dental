@@ -1,0 +1,28 @@
+---
+// A light card that points to a treatment guide: a row on wide screens, with
+// the link below the copy on phones. Used on the blog list and in articles.
+interface Props { heading: string; copy: string; link: { text: string; href: string }; level?: 'h2' | 'h3' }
+const { heading, copy, link, level: Heading = 'h3' } = Astro.props;
+---
+
+<aside class="gd" aria-label={heading}>
+  <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.9 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.1 8.5 1.7 2-1.6 5-2 8.5-1.7V4.8C17 4.5 14 4.9 12 6.5zM12 6.5v13.4"/></svg>
+  <div class="gd-text">
+    <Heading class="gd-head">{heading}</Heading>
+    <p>{copy}</p>
+  </div>
+  <a href={link.href}>{link.text}</a>
+</aside>
+
+<style is:global>
+  .gd { display: grid; gap: 14px; padding: 22px; background: #e6f0fa; border-radius: 20px; }
+  .gd svg { display: none; color: #3f8f2c; }
+  .gd .gd-head { margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: #084878; text-wrap: balance; }
+  .gd p { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.55; color: #374151; max-width: 62ch; }
+  .gd a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 1px solid #2f5fae; border-radius: 12px; background: #fff; color: #2a559c; font-size: 1rem; line-height: 1.4; font-weight: 600; text-align: center; transition: background-color .2s, color .2s; }
+  .gd a:hover { background: #2f5fae; color: #fff; }
+  .gd a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  @media (min-width: 640px) { .gd { grid-template-columns: 36px 1fr; column-gap: 20px; } .gd svg { display: block; } .gd a { grid-column: 2; justify-self: start; } }
+  @media (min-width: 900px) { .gd-row .gd { grid-template-columns: 36px 1fr auto; align-items: center; column-gap: 24px; padding: 20px 28px; } .gd-row .gd a { grid-column: auto; white-space: nowrap; } }
+  @media (prefers-reduced-motion: reduce) { .gd a { transition: none; } }
+</style>

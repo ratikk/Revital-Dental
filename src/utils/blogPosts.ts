@@ -57,6 +57,8 @@ export interface BlogPost {
   faq?: { question: string; answer: string }[];
   /** Three jump links shown after the first paragraph. */
   quickAnswers?: QuickAnswer[];
+  /** Card linking to a treatment guide, placed just before the section with id `before`. */
+  guide?: { before: string; heading: string; copy: string; link: { text: string; href: string } };
   /** Clinician who approved the final text. Shown as "Clinically reviewed by". */
   reviewedBy?: string;
   /** true = kept in the repo but NOT built, listed, or in the sitemap.
@@ -87,6 +89,12 @@ export const blogPosts: BlogPost[] = [
     category: 'Costs & Insurance',
     image: dental6,
     tags: ['Implants', 'Costs', 'Insurance', 'Temple TX'],
+    guide: {
+      before: 'what-changes-the-cost',
+      heading: 'What happens during implant treatment?',
+      copy: 'See how treatment goes from your first consultation through healing and getting your final crown.',
+      link: { text: 'Read the Dental Implant Guide', href: '/patient-education/dental-implants-guide' },
+    },
     quickAnswers: [
       { icon: 'list', heading: "What's included in my estimate?", copy: 'See the three parts of an implant tooth, and what else may be listed.', target: 'whats-included' },
       { icon: 'change', heading: 'What could change my cost?', copy: 'Find out which extra procedures can affect the total.', target: 'what-changes-the-cost' },
@@ -211,7 +219,7 @@ export const blogPosts: BlogPost[] = [
     reviewedBy: 'Dr. Sangeeta Gantayat, DMD', // approved 2026-08-30
     category: 'Emergencies',
     image: dental5,
-    tags: ['Emergency', 'Patient Guide', 'Temple TX'],
+    tags: ['Emergency', 'Lost Crown', 'Patient Guide', 'Temple TX'],
     faq: [
       { question: 'Should I go to the ER or a dentist for a toothache?', answer: 'For most toothaches, broken teeth, lost fillings, and gum infections, a dentist is the right call because the ER can usually only manage pain and infection temporarily. Go to the emergency room or call 911 for swelling that makes it hard to breathe or swallow, uncontrolled bleeding, major facial trauma, or loss of consciousness.' },
       { question: 'How quickly does a knocked-out tooth need to be seen?', answer: 'As quickly as possible, ideally within 30 to 60 minutes. Handle the tooth by the crown, keep it moist in milk or a tooth-preservation solution (not plain water), and call the dentist immediately. Do not try to re-insert a knocked-out baby tooth.' },
@@ -588,7 +596,7 @@ export const blogPosts: BlogPost[] = [
     author: 'Dr. Gantayat',
     category: 'Emergencies',
     image: dental2,
-    tags: ['Emergency', 'Same-Day', 'Temple TX'],
+    tags: ['Emergency', 'Broken Crown', 'Same-Day', 'Temple TX'],
     content: `<p>"Can I just walk in?" We see this question a lot.</p>
 <p>The short answer is: <strong>Please call us first!</strong> While we absolutely prioritize <a href="/services/emergency-dentistry">dental emergencies</a> at Revital Dental, calling ahead ensures we can prep a room for you immediately.</p>
 <h2>When to Call Right Away</h2>

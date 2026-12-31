@@ -4,6 +4,7 @@ import Hero from '../../components/Hero.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { blogPosts } from '../../utils/blogPosts';
 import QuickAnswers from '../../components/QuickAnswers.astro';
+import GuideCard from '../../components/GuideCard.astro';
 import { clinicInfo } from '../../utils/clinicInfo';
 import { Image } from 'astro:assets';
 import { HERO_IMAGES } from '../../utils/images'; // Use a generic image for the header background
@@ -27,6 +28,12 @@ for (const q of quick) {
 const introEnd = quick.length ? post.content.indexOf('</p>') + 4 : 0;
 const intro = post.content.slice(0, introEnd);
 const body = post.content.slice(introEnd);
+
+// The guide card sits just before the section it names. A missing one stops the build.
+const guideAt = post.guide ? body.search(new RegExp(`<h2[^>]*id="${post.guide.before}"`)) : body.length;
+if (guideAt < 0) throw new Error(`${post.id}: no section with id "${post.guide!.before}"`);
+const beforeGuide = body.slice(0, guideAt);
+const afterGuide = body.slice(guideAt);
 
 const breadcrumbItems = [
   { label: 'Home', href: '/' },
@@ -155,7 +162,13 @@ const ogImage = isAstroImage
             <QuickAnswers items={quick} />
           </>
         )}
-        <div class="prose prose-lg prose-primary mx-auto text-gray-700" set:html={body} />
+        <div class="prose prose-lg prose-primary mx-auto text-gray-700" set:html={beforeGuide} />
+        {post.guide && (
+          <>
+            <div class="text-lg max-w-[65ch] mx-auto my-10"><GuideCard heading={post.guide.heading} copy={post.guide.copy} link={post.guide.link} /></div>
+            <div class="prose prose-lg prose-primary mx-auto text-gray-700" set:html={afterGuide} />
+          </>
+        )}
 
         {/* FAQ accordion (visible only; no FAQPage JSON-LD — Google retired FAQ rich results in 2026) */}
         {post.faq && post.faq.length > 0 && (
