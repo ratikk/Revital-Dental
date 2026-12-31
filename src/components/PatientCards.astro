@@ -126,5 +126,13 @@ const icons: Record<Icon, string> = {
     .pc.pc-tall .pc-photo { width: 47%; flex: none; aspect-ratio: auto; height: 0; min-height: 100%; }
     .pc-tall .pc-main .pc-body { flex: 1; justify-content: center; padding: 28px 32px; }
   }
+  .pc.pc-two.pc-tall .pc-photo { aspect-ratio: 1 / 1; }
+  /* Two cards: a smaller photo in its own shape, so the whole picture shows beside the text. */
+  @media (min-width: 640px) and (max-width: 899px), (min-width: 1100px) {
+    .pc-two.pc-tall .pc-main { flex-direction: row; min-height: 420px; }
+    .pc.pc-two.pc-tall .pc-photo { width: 283px; flex: none; aspect-ratio: auto; height: 0; min-height: 100%; }
+    .pc-two.pc-tall .pc-main .pc-body { flex: 1; justify-content: center; }
+    .pc-two.pc-tall .pc-solid { width: auto; padding: 0 24px; }
+  }
   @media (prefers-reduced-motion: reduce) { .pc * { transition: none !important; } }
 </style>
