@@ -141,7 +141,7 @@ export default function GoogleReviews({ apiUrl, mapLink }) {
       {overall && (
         <div className="text-center">
           <p className="text-4xl font-bold text-gray-900">
-            {overall.rating.toFixed(1)} <span className="text-yellow-500" aria-hidden="true">★</span>
+            {overall.rating.toFixed(1)} <span className="text-[#3f8f2c]" aria-hidden="true">★</span>
             <span className="sr-only"> out of 5 stars</span>
           </p>
           <p className="text-gray-600 mt-1">
@@ -177,7 +177,7 @@ export default function GoogleReviews({ apiUrl, mapLink }) {
               <ReviewerPhoto src={review.profile_photo_url} name={review.author_name} />
               <div>
                 <h4 className="font-bold text-gray-900 text-sm">{review.author_name}</h4>
-                <div className="flex text-yellow-400 text-sm" role="img" aria-label={`${Math.round(review.rating)} out of 5 stars`}>
+                <div className="flex text-[#3f8f2c] text-sm" role="img" aria-label={`${Math.round(review.rating)} out of 5 stars`}>
                   {'★'.repeat(Math.round(review.rating))}
                   <span className="text-gray-300">{'★'.repeat(5 - Math.round(review.rating))}</span>
                 </div>

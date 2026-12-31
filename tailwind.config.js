@@ -4,30 +4,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ✅ REVITAL THEME (Restored from Old Website)
+        // Taken from the logo: navy lettering and blue tooth. The logo's green is
+        // used for small touches only (#3f8f2c on light, #b5e07f on navy).
         primary: {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6', // Teal Base
-          600: '#2C7A7B', // Deep Teal - trustworthy, calming
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
+          50: '#f0f6fc',
+          100: '#dce9f7',
+          200: '#bdd5f0',
+          300: '#8fb6e3',
+          400: '#5f92d3',
+          500: '#3d71c1',
+          600: '#2f5fae', // Buttons and links
+          700: '#2a559c',
+          800: '#154c86',
+          900: '#084878', // Headings and page banners
         },
         secondary: {
-          50: '#E6FFFA', // Soft Blue - clean, medical
-          100: '#b2f5ea',
-          200: '#81e6d9',
-          300: '#4fd1c7',
-          400: '#38b2ac',
-          500: '#E6FFFA', 
-          600: '#2c7a7b',
-          700: '#285e61',
-          800: '#234e52',
-          900: '#1d4044',
+          50: '#f2f7fc',
+          100: '#e6f0fa',
+          200: '#d5e2f0',
+          300: '#a9c4e6',
+          400: '#6f97cc',
+          500: '#e6f0fa',
+          600: '#2f5fae',
+          700: '#2a559c',
+          800: '#154c86',
+          900: '#084878',
         },
         accent: {
           50: '#fffbeb',

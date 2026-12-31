@@ -71,19 +71,19 @@ const icons: Record<Icon, string> = {
 </section>
 
 <style is:global>
-  .pc { --deep: #134e4a; --teal: #2c7a7b; background: #fbf7ee; padding: 56px 0; }
+  .pc { --deep: #084878; --blue: #2f5fae; background: #f2f7fc; padding: 56px 0; }
   .pc-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
   .pc h2 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; letter-spacing: -.02em; color: var(--deep); margin: 0 0 24px; text-wrap: balance; }
   .pc-grid { display: grid; gap: 16px; }
-  .pc-card { background: #fff; border: 1px solid #e8dfcc; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .pc-card { background: #fff; border: 1px solid #d5e2f0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
   .pc .pc-photo { display: block; width: 100%; height: 240px; object-fit: cover; object-position: var(--pos); }
   .pc-body { padding: 24px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
   .pc h3 { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.27; color: var(--deep); }
-  .pc h3 svg { flex: none; color: var(--teal); }
+  .pc h3 svg { flex: none; color: #3f8f2c; }
   .pc-body p { margin: 10px 0 16px; font-size: 1.0625rem; line-height: 1.6; color: #374151; max-width: 34em; }
-  .pc .pc-solid { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; transition: background-color .2s; }
+  .pc .pc-solid { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 600; transition: background-color .2s; }
   .pc .pc-solid:hover { background: var(--deep); }
-  .pc .pc-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: #1f5f60; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .pc .pc-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: #2a559c; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .pc .pc-solid + .pc-link { margin-top: 6px; }
   .pc .pc-link:hover { color: var(--deep); text-decoration-thickness: 2px; }
   .pc a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
@@ -92,7 +92,7 @@ const icons: Record<Icon, string> = {
   .pc-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; }
   .pc-four .pc-main { background: #fef2f2; border-color: #f0b4b4; }
   .pc-four h3 { text-wrap: balance; }
-  .pc-four .pc-main h3 svg { color: #b91c1c; }
+  .pc-four .pc-main h3 svg, .pc-urgent .pc-main h3 svg { color: #b91c1c; }
   .pc-note { margin: 20px 0 0; font-size: 1.0625rem; line-height: 1.6; color: #1f2937; }
   @media (max-width: 899px) { .pc-urgent .pc-photo { order: 2; } }
   @media (min-width: 900px) {

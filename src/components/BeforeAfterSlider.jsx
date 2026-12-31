@@ -10,7 +10,7 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, beforeLabel
         leftImageLabel={beforeLabel}
         rightImageLabel={afterLabel}
         sliderLineWidth={2}
-        sliderLineColor="#6B46C1"
+        sliderLineColor="#2f5fae"
         handleSize={40}
         hover
       />
